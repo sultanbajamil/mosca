@@ -205,3 +205,21 @@ test('a suppression without a reason is still honoured', () => {
   assert.deepEqual(findings, []);
   assert.equal(suppressed, 1);
 });
+
+test('verified PQC API calls emit positive controls across languages', () => {
+  const js = scanSource("const { publicKey } = ml_kem768.keygen();", 'javascript', 'pqc.js');
+  assert.equal(js.length, 1);
+  assert.equal(js[0].algorithm, 'ml-kem-768');
+  assert.equal(js[0].primitive, 'key-agreement');
+  assert.equal(js[0].positive, true);
+
+  const py = scanSource('kem = oqs.KeyEncapsulation("ML-KEM-768")', 'python', 'pqc.py');
+  assert.equal(py.length, 1);
+  assert.equal(py[0].algorithm, 'ml-kem-768');
+  assert.equal(py[0].positive, true);
+
+  const go = scanSource('dk, err := mlkem.GenerateKey768()', 'go', 'pqc.go');
+  assert.equal(go.length, 1);
+  assert.equal(go[0].algorithm, 'ml-kem-768');
+  assert.equal(go[0].positive, true);
+});

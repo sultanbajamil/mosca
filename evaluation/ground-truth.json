@@ -1,0 +1,487 @@
+{
+  "version": "1.0.0",
+  "description": "MOSCA v4.0.0 labeled ground-truth evaluation corpus (44 cases across source, config, artifact and dependency layers, including tricky decoys and positive PQC controls).",
+  "cases": [
+    {
+      "id": "src-js-md5",
+      "file": "source/js/legacy_hash.js",
+      "layer": "source",
+      "language": "javascript",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "md5"
+      ],
+      "category": "broken-hash",
+      "rationale": "Node.js crypto.createHash with MD5 literal"
+    },
+    {
+      "id": "src-js-rsa-2048",
+      "file": "source/js/keygen.js",
+      "layer": "source",
+      "language": "javascript",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "rsa-2048"
+      ],
+      "category": "quantum-broken-asymmetric",
+      "rationale": "Node.js generateKeyPairSync RSA with modulusLength 2048"
+    },
+    {
+      "id": "src-js-aes128-cbc",
+      "file": "source/js/cipher.js",
+      "layer": "source",
+      "language": "javascript",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "aes-128-cbc"
+      ],
+      "category": "grover-weakened-symmetric",
+      "rationale": "AES-128-CBC cipher instantiation"
+    },
+    {
+      "id": "src-js-tls-floor",
+      "file": "source/js/tls_server.js",
+      "layer": "source",
+      "language": "javascript",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "tls-1.0"
+      ],
+      "category": "legacy-protocol",
+      "rationale": "TLSv1 minimum protocol version in Node TLS options"
+    },
+    {
+      "id": "src-ts-webcrypto",
+      "file": "source/ts/webcrypto.ts",
+      "layer": "source",
+      "language": "typescript",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "sha1",
+        "ecdsa"
+      ],
+      "category": "broken-hash-and-ecdsa",
+      "rationale": "WebCrypto SHA-1 digest and ECDSA key generation"
+    },
+    {
+      "id": "src-py-hash-rsa",
+      "file": "source/py/auth.py",
+      "layer": "source",
+      "language": "python",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "sha1",
+        "rsa-1024"
+      ],
+      "category": "broken-hash-and-small-rsa",
+      "rationale": "Python hashlib.sha1 and cryptography RSA 1024-bit generation"
+    },
+    {
+      "id": "src-py-des-arc4",
+      "file": "source/py/legacy_cipher.py",
+      "layer": "source",
+      "language": "python",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "des",
+        "rc4"
+      ],
+      "category": "broken-symmetric",
+      "rationale": "PyCryptodome DES and ARC4 ciphers"
+    },
+    {
+      "id": "src-py-jwt-rs256",
+      "file": "source/py/tokens.py",
+      "layer": "source",
+      "language": "python",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "rsa"
+      ],
+      "category": "quantum-broken-signature",
+      "rationale": "PyJWT RS256 token signing"
+    },
+    {
+      "id": "src-go-md5-rsa",
+      "file": "source/go/crypto.go",
+      "layer": "source",
+      "language": "go",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "md5",
+        "rsa-2048"
+      ],
+      "category": "broken-hash-and-rsa",
+      "rationale": "Go md5.New() and rsa.GenerateKey with 2048 bits"
+    },
+    {
+      "id": "src-go-tls-cap",
+      "file": "source/go/tls_cap.go",
+      "layer": "source",
+      "language": "go",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "tls-1.2"
+      ],
+      "category": "protocol-ceiling",
+      "rationale": "Go tls.Config MaxVersion capped at TLS 1.2 preventing hybrid KEX"
+    },
+    {
+      "id": "src-java-md5-rsa",
+      "file": "source/java/Signer.java",
+      "layer": "source",
+      "language": "java",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "md5",
+        "rsa"
+      ],
+      "category": "broken-hash-and-rsa",
+      "rationale": "Java MessageDigest MD5 and KeyPairGenerator RSA"
+    },
+    {
+      "id": "src-rs-rsa-sha1",
+      "file": "source/rs/legacy.rs",
+      "layer": "source",
+      "language": "rust",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "rsa",
+        "sha1"
+      ],
+      "category": "quantum-broken-rsa-and-sha1",
+      "rationale": "Rust rsa crate and sha1::Sha1"
+    },
+    {
+      "id": "src-c-evp-rc4",
+      "file": "source/c/openssl_legacy.c",
+      "layer": "source",
+      "language": "c",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "md5",
+        "rc4"
+      ],
+      "category": "broken-c-crypto",
+      "rationale": "OpenSSL EVP_md5() and RC4_set_key"
+    },
+    {
+      "id": "src-cs-md5-rsa",
+      "file": "source/cs/Auth.cs",
+      "layer": "source",
+      "language": "csharp",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "md5",
+        "rsa"
+      ],
+      "category": "broken-dotnet-crypto",
+      "rationale": ".NET MD5.Create() and RSA.Create()"
+    },
+    {
+      "id": "src-tn-js-comments",
+      "file": "source/js/decoy_comments.js",
+      "layer": "source",
+      "language": "javascript",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "comment-decoy",
+      "rationale": "MD5/RC4/RSA mentioned only in single-line and block comments"
+    },
+    {
+      "id": "src-tn-js-safe-crypto",
+      "file": "source/js/safe_modern.js",
+      "layer": "source",
+      "language": "javascript",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "safe-classical-primitives",
+      "rationale": "SHA-384 and AES-256-GCM are quantum-safe and classically strong"
+    },
+    {
+      "id": "src-tn-js-identifiers",
+      "file": "source/js/decoy_identifiers.js",
+      "layer": "source",
+      "language": "javascript",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "identifier-decoy",
+      "rationale": "Variable names and log strings mentioning md5/rsa/ecdsa without API calls"
+    },
+    {
+      "id": "src-tn-js-pqc-positive",
+      "file": "source/js/pqc_kem.js",
+      "layer": "source",
+      "language": "javascript",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "pqc-positive-control",
+      "rationale": "Verified ML-KEM-768 call emits positive control, zero actionable vulnerabilities"
+    },
+    {
+      "id": "src-tn-py-comments-and-sha384",
+      "file": "source/py/safe_module.py",
+      "layer": "source",
+      "language": "python",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "docstring-decoy-and-safe-hash",
+      "rationale": "Docstring mentions hashlib.md5; executable code uses hashlib.sha384"
+    },
+    {
+      "id": "src-tn-py-oqs-pqc",
+      "file": "source/py/pqc_kem.py",
+      "layer": "source",
+      "language": "python",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "pqc-positive-control",
+      "rationale": "liboqs-python KeyEncapsulation with ML-KEM-768 is a positive control"
+    },
+    {
+      "id": "src-tn-go-tls13-sha512",
+      "file": "source/go/safe_tls.go",
+      "layer": "source",
+      "language": "go",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "safe-tls-and-hash",
+      "rationale": "Go TLS MinVersion TLS 1.3 and sha512.New() are safe"
+    },
+    {
+      "id": "src-tn-go-pqc",
+      "file": "source/go/pqc_kem.go",
+      "layer": "source",
+      "language": "go",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "pqc-positive-control",
+      "rationale": "Go mlkem.GenerateKey768() is a positive PQC control"
+    },
+    {
+      "id": "src-tn-java-sha384",
+      "file": "source/java/SafeHash.java",
+      "layer": "source",
+      "language": "java",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "safe-hash",
+      "rationale": "Java SHA-384 MessageDigest is quantum-safe"
+    },
+    {
+      "id": "src-tn-c-sha256-comment",
+      "file": "source/c/safe.c",
+      "layer": "source",
+      "language": "c",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "comment-decoy-and-safe-hash",
+      "rationale": "EVP_md5 in comment ignored; EVP_sha256() is safe"
+    },
+    {
+      "id": "cfg-tp-nginx-legacy",
+      "file": "config/nginx-legacy.conf",
+      "layer": "config",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "tls-1.0",
+        "rc4"
+      ],
+      "category": "legacy-proxy-policy",
+      "rationale": "nginx allowing TLSv1 and RC4-SHA"
+    },
+    {
+      "id": "cfg-tp-sshd-weak",
+      "file": "config/sshd_config",
+      "layer": "config",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "dh",
+        "hmac-sha1"
+      ],
+      "category": "legacy-ssh-daemon",
+      "rationale": "sshd offering diffie-hellman-group1-sha1 and hmac-sha1"
+    },
+    {
+      "id": "cfg-tp-openssl-sha1",
+      "file": "config/openssl.cnf",
+      "layer": "config",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "sha1",
+        "tls-1.0"
+      ],
+      "category": "legacy-openssl-policy",
+      "rationale": "OpenSSL config with sha1 default digest and TLSv1 MinProtocol"
+    },
+    {
+      "id": "cfg-tp-terraform-kms",
+      "file": "config/kms.tf",
+      "layer": "config",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "rsa-2048"
+      ],
+      "category": "iac-classical-kms",
+      "rationale": "Terraform AWS KMS key using RSA_2048"
+    },
+    {
+      "id": "cfg-tp-istio-tls",
+      "file": "config/istio-gateway.yaml",
+      "layer": "config",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "tls-1.0"
+      ],
+      "category": "service-mesh-legacy-tls",
+      "rationale": "Istio gateway allowing TLSv1_0"
+    },
+    {
+      "id": "cfg-tn-nginx-pqc",
+      "file": "config/nginx-pqc.conf",
+      "layer": "config",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "hardened-pqc-proxy",
+      "rationale": "nginx configured for TLS 1.3 and X25519MLKEM768"
+    },
+    {
+      "id": "cfg-tn-nginx-negated",
+      "file": "config/nginx-negated.conf",
+      "layer": "config",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "negated-cipher-decoy",
+      "rationale": "Negated !aNULL:!MD5 with TLS 1.2/1.3 must not trigger NULL or MD5 findings"
+    },
+    {
+      "id": "cfg-tn-sshd-pqc",
+      "file": "config/pqc/sshd_config",
+      "layer": "config",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "hardened-pqc-ssh",
+      "rationale": "sshd offering only PQC hybrid KEX and SHA-2 MACs"
+    },
+    {
+      "id": "cfg-tn-openssl-hardened",
+      "file": "config/hardened/openssl.cnf",
+      "layer": "config",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "hardened-openssl-policy",
+      "rationale": "OpenSSL config enforcing MinProtocol = TLSv1.3 and sha384"
+    },
+    {
+      "id": "cfg-tn-non-config-yaml",
+      "file": "config/app-settings.yaml",
+      "layer": "config",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "non-crypto-yaml",
+      "rationale": "Generic application YAML without cryptographic directives"
+    },
+    {
+      "id": "art-tp-jwk-rsa",
+      "file": "artifacts/jwks.json",
+      "layer": "artifact",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "rsa-2048"
+      ],
+      "category": "jwk-rsa-2048",
+      "rationale": "JWKS with RSA-2048 signing key"
+    },
+    {
+      "id": "art-tp-ssh-rsa-pub",
+      "file": "artifacts/authorized_keys",
+      "layer": "artifact",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "ssh-rsa"
+      ],
+      "category": "legacy-ssh-authorized-key",
+      "rationale": "authorized_keys containing legacy ssh-rsa key"
+    },
+    {
+      "id": "art-tp-jose-jwt",
+      "file": "artifacts/session.jwt",
+      "layer": "artifact",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "rsa"
+      ],
+      "category": "compact-jose-header",
+      "rationale": "Compact JWT with RS256 header"
+    },
+    {
+      "id": "art-tp-rsa-pem",
+      "file": "artifacts/legacy-public.pem",
+      "layer": "artifact",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "rsa-1024"
+      ],
+      "category": "weak-rsa-pem",
+      "rationale": "1024-bit RSA SPKI PEM file on disk"
+    },
+    {
+      "id": "art-tn-plain-json",
+      "file": "artifacts/manifest.json",
+      "layer": "artifact",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "non-jwk-json",
+      "rationale": "Regular JSON config without kty/keys"
+    },
+    {
+      "id": "art-tn-plain-text",
+      "file": "artifacts/readme.txt",
+      "layer": "artifact",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "non-crypto-text",
+      "rationale": "Plain text file without PEM/DER/JOSE/SSH headers"
+    },
+    {
+      "id": "dep-tp-npm-nodersa",
+      "file": "deps/npm-vuln/package-lock.json",
+      "layer": "dependency",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "rsa"
+      ],
+      "category": "quantum-vulnerable-npm-dep",
+      "rationale": "npm lockfile pinning node-rsa"
+    },
+    {
+      "id": "dep-tp-py-pycryptodome",
+      "file": "deps/py-vuln/requirements.txt",
+      "layer": "dependency",
+      "expected": "tp",
+      "expectedAlgorithms": [
+        "rsa"
+      ],
+      "category": "quantum-vulnerable-pypi-dep",
+      "rationale": "requirements.txt pinning pycryptodome"
+    },
+    {
+      "id": "dep-tn-npm-pqc",
+      "file": "deps/npm-pqc/package-lock.json",
+      "layer": "dependency",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "pqc-ready-npm-dep",
+      "rationale": "@noble/post-quantum is a positive quantum-safe control, not a vulnerability"
+    },
+    {
+      "id": "dep-tn-npm-clean",
+      "file": "deps/npm-clean/package-lock.json",
+      "layer": "dependency",
+      "expected": "tn",
+      "expectedAlgorithms": [],
+      "category": "non-crypto-npm-dep",
+      "rationale": "Utility dependency without cryptographic surface"
+    }
+  ]
+}

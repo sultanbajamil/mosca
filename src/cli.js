@@ -32,8 +32,9 @@ import { buildBenchmarkHtml } from './report/benchmark-html.js';
 import { RULE_COUNT } from './rules/source.js';
 import { CONFIG_RULES } from './rules/config.js';
 import { ALGORITHMS, lookup } from './rules/algorithms.js';
+import { runFullEvaluation, renderLatexTables } from './evaluation.js';
 
-const VERSION = '3.1.0';
+const VERSION = '4.0.0';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 
@@ -67,6 +68,9 @@ export function parseArgs(argv) {
     'snapshot',
     'concurrency',
     'timeout',
+    'corpus',
+    'ground-truth',
+    'latex',
   ]);
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -110,6 +114,7 @@ ${c.bold('USAGE')}
   mosca ikev2 <host...>            Probe IPsec gateways for RFC 9370 hybrid key exchange
   mosca pcap <file.pcap>           Harvest TLS and SSH handshakes from a recorded capture
   mosca benchmark [options]        Scan the global PQC readiness benchmark
+  mosca eval [options]             Run ground-truth accuracy, throughput and sensitivity evaluation
   mosca fix [path]                 Propose a patch for automatic fixes and advisories for the rest
   mosca explain <algorithm>        Explain an algorithm and its migration path
   mosca demo                       Scan the bundled vulnerable example
@@ -127,7 +132,7 @@ ${c.bold('SCAN OPTIONS')}
   --out <dir>             Output directory (default: ./mosca-report)
   --format <list>         html,json,cbom,sarif,term,mermaid  (default: html,term)
   --fail-on <severity>    Exit 1 at or above: low|medium|high|critical
-  --compliance <id>       Compliance report: cnsa2 | nist-2030 | pci-dss | hipaa | all
+  --compliance <id>       Compliance report: cnsa2 | nist-2030 | pci-dss | hipaa | bsi-tr-02102 | eu-pqc-roadmap | all
   --fail-on-compliance <id>
                           Exit 1 when the selected standard fails
   --fix                   Write a proposed patch and print the fix plan
@@ -216,6 +221,8 @@ export async function main(argv = process.argv.slice(2)) {
         return await runPcap(args);
       case 'benchmark':
         return await runBenchmarkCommand(args);
+      case 'eval':
+        return await runEvalCommand(args);
       case 'fix':
         return await runFix(args, args._[1] || '.');
       case 'explain':
@@ -854,6 +861,49 @@ async function runBenchmarkCommand(args) {
     console.log(c.gray('  Artefacts written:'));
     for (const file of written) console.log(`    ${c.cyan('•')} ${file}`);
     console.log('');
+  }
+  return 0;
+}
+
+// ---------------------------------------------------------------------------
+// eval
+// ---------------------------------------------------------------------------
+
+async function runEvalCommand(args) {
+  const quiet = Boolean(args.quiet || args.json);
+  if (!quiet) printBanner(VERSION);
+
+  const corpusRoot = path.resolve(args.corpus || path.join(PROJECT_ROOT, 'evaluation', 'corpus'));
+  const groundTruthPath = path.resolve(args['ground-truth'] || path.join(PROJECT_ROOT, 'evaluation', 'ground-truth.json'));
+  if (!fs.existsSync(groundTruthPath)) {
+    console.error(c.red(`  Ground truth not found: ${groundTruthPath}`));
+    return 2;
+  }
+
+  const result = await runFullEvaluation({ projectRoot: PROJECT_ROOT, corpusRoot, groundTruthPath });
+  const latex = renderLatexTables(result);
+
+  if (args.json && !args.out) {
+    console.log(JSON.stringify(result, null, 2));
+    return 0;
+  }
+
+  const outDir = path.resolve(args.out || path.join(PROJECT_ROOT, 'evaluation'));
+  fs.mkdirSync(outDir, { recursive: true });
+  const jsonFile = path.join(outDir, 'results.json');
+  const texFile = path.resolve(args.latex || path.join(outDir, 'tables.tex'));
+  fs.mkdirSync(path.dirname(texFile), { recursive: true });
+  fs.writeFileSync(jsonFile, JSON.stringify(result, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(texFile, latex, 'utf8');
+
+  if (!quiet) {
+    const o = result.corpus.overall;
+    console.log(c.bold('  EMPIRICAL EVALUATION') + '\n');
+    console.log(`  Corpus cases    ${c.bold(String(result.corpus.totalCases))}  (TP=${o.tp} FP=${o.fp} FN=${o.fn} TN=${o.tn})`);
+    console.log(`  Precision       ${c.green(o.precision.toFixed(3))}   Recall ${c.green(o.recall.toFixed(3))}   F1 ${c.green(o.f1.toFixed(3))}   FPR ${o.fpr.toFixed(3)}`);
+    console.log(`  Throughput      ${c.bold(String(result.performance.filesPerSec))} files/s  (${result.performance.meanMs} ms mean · ${result.performance.peakRssMb} MB RSS)`);
+    console.log(`  Results JSON    ${c.cyan(jsonFile)}`);
+    console.log(`  LaTeX tables    ${c.cyan(texFile)}\n`);
   }
   return 0;
 }

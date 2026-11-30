@@ -28,6 +28,12 @@
 import { lookup, replacementFor, QUANTUM, CLASSICAL } from '../rules/algorithms.js';
 import { shelfLifeFor, resolveCrqcYear } from '../config.js';
 import { fingerprint } from './baseline.js';
+import {
+  hndlBreachProbability,
+  estateExposureCurve,
+  medianCrqcYear,
+  THREAT_MODELS,
+} from './stochastic.js';
 
 export const SEVERITY_ORDER = { info: 0, low: 1, medium: 2, high: 3, critical: 4 };
 export const SEVERITY_LABEL = { 0: 'info', 1: 'low', 2: 'medium', 3: 'high', 4: 'critical' };
@@ -135,6 +141,13 @@ export function analyse({ findings, endpoints = [], sshEndpoints = [], capturedS
   const yearsToCRQC = Math.max(0, crqcYear - currentYear);
   const weights = config.weights;
   const liveEndpoints = [...endpoints, ...sshEndpoints];
+  const threatModel =
+    config.threatModel ||
+    (config.scenario === 'aggressive'
+      ? 'aggressive'
+      : config.scenario === 'conservative'
+        ? 'conservative'
+        : 'gri-consensus');
 
   // ------------------------------------------------------------------ counts
   const algorithmCounts = new Map();
@@ -194,6 +207,15 @@ export function analyse({ findings, endpoints = [], sshEndpoints = [], capturedS
       enriched.quantum === 'safe' && (enriched.classical === 'strong' || enriched.classical === 'acceptable');
     const positive = Boolean(f.positive || inherentlySafe);
     enriched.positive = positive;
+    enriched.mosca.hndlProbability =
+      positive || enriched.quantum === 'safe'
+        ? 0
+        : hndlBreachProbability({
+            anchorYear,
+            shelfLife: shelf.years,
+            migrationLeadTime: enriched.leadTime,
+            model: threatModel,
+          });
     enriched.score = positive ? 0 : scoreFinding(enriched, { weights, yearsToCRQC });
     let severity = positive ? 'info' : severityFromScore(enriched.score, enriched);
     // Internet-facing and long-lived data escalates one band.
@@ -306,6 +328,13 @@ export function analyse({ findings, endpoints = [], sshEndpoints = [], capturedS
     capturedSessions.map((s) => `${s.server?.name || s.server?.ip || 'unknown'}:${s.server?.port ?? ''}`),
   );
 
+  const activeProbItems = items.filter((i) => !i.positive && i.quantum !== 'safe');
+  const probs = activeProbItems.map((i) => i.mosca?.hndlProbability ?? 0);
+  const meanHndlProbability =
+    probs.length === 0 ? 0 : Math.round((probs.reduce((s, p) => s + p, 0) / probs.length) * 10000) / 10000;
+  const maxHndlProbability = probs.length === 0 ? 0 : Math.max(...probs);
+  const modelMeta = THREAT_MODELS[threatModel] || THREAT_MODELS['gri-consensus'];
+
   const summary = {
     generatedAt: now.toISOString(),
     crqcYear,
@@ -336,6 +365,18 @@ export function analyse({ findings, endpoints = [], sshEndpoints = [], capturedS
     duplicateOccurrences,
     migrationSpread: uniqueMigrationSites === 0 ? 0 : Math.round((rawOccurrences / uniqueMigrationSites) * 100) / 100,
     sensitivity: computeSensitivity(items, currentYear),
+    stochastic: {
+      model: modelMeta.id,
+      label: modelMeta.label,
+      medianCrqcYear: medianCrqcYear(modelMeta.id),
+      meanHndlProbability,
+      maxHndlProbability,
+      curve: estateExposureCurve(items, {
+        startYear: currentYear,
+        endYear: Math.max(2045, currentYear + 15),
+        model: modelMeta.id,
+      }),
+    },
     topRisk: items.find((i) => !i.positive) || null,
   };
 

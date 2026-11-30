@@ -271,7 +271,7 @@ export async function runBenchmark({
   timeout = DEFAULT_TIMEOUT,
   crqcYear = 2033,
   now = new Date(),
-  toolVersion = '3.1.0',
+  toolVersion = '4.0.0',
   generatedAt = null,
 } = {}) {
   const currentYear = now.getUTCFullYear();
@@ -318,7 +318,7 @@ export function liveProbes() {
     probeTls: async (target, { timeout }) =>
       normaliseTls(await inspectEndpoint(`${target.host}${target.port ? `:${target.port}` : ''}`, { timeout, legacy: false })),
     probeSsh: async (target, { timeout }) =>
-      normaliseSsh(await probeSsh({ host: target.host, port: target.sshPort || 22, timeout, clientVersion: 'MOSCA_3.1' })),
+      normaliseSsh(await probeSsh({ host: target.host, port: target.sshPort || 22, timeout, clientVersion: 'MOSCA_4.0' })),
   };
 }
 
@@ -339,7 +339,7 @@ export function replayBenchmark(snapshot) {
     crqcYear: snapshot.crqcYear || 2033,
     now: snapshot.generatedAt ? new Date(snapshot.generatedAt) : new Date(),
     generatedAt: snapshot.generatedAt,
-    toolVersion: snapshot.toolVersion || '3.1.0',
+    toolVersion: snapshot.toolVersion || '4.0.0',
   });
 }
 

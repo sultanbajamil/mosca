@@ -22,6 +22,7 @@
     { "name": "Citi", "host": "citigroup.com", "sector": "finance" },
     { "name": "HSBC", "host": "hsbc.com", "sector": "finance" },
     { "name": "Barclays", "host": "barclays.com", "sector": "finance" },
+    { "name": "Deutsche Bank", "host": "deutsche-bank.de", "sector": "finance" },
     { "name": "PayPal", "host": "paypal.com", "sector": "finance" },
     { "name": "Stripe", "host": "stripe.com", "sector": "finance" },
     { "name": "Visa", "host": "visa.com", "sector": "finance" },
@@ -39,6 +40,7 @@
     { "name": "NIST", "host": "nist.gov", "sector": "government" },
     { "name": "CISA", "host": "cisa.gov", "sector": "government" },
     { "name": "European Union", "host": "europa.eu", "sector": "government" },
+    { "name": "BSI (Germany)", "host": "bsi.bund.de", "sector": "government" },
     { "name": "GOV.UK", "host": "gov.uk", "sector": "government" },
     { "name": "The White House", "host": "whitehouse.gov", "sector": "government" },
     { "name": "United Nations", "host": "un.org", "sector": "government" },
@@ -50,6 +52,7 @@
     { "name": "Microsoft", "host": "microsoft.com", "sector": "technology" },
     { "name": "Apple", "host": "apple.com", "sector": "technology" },
     { "name": "Meta", "host": "meta.com", "sector": "technology" },
+    { "name": "SAP", "host": "sap.com", "sector": "technology" },
     { "name": "OpenAI", "host": "openai.com", "sector": "technology" },
     { "name": "Anthropic", "host": "anthropic.com", "sector": "technology" },
 
@@ -93,6 +96,10 @@
     { "name": "Harvard", "host": "harvard.edu", "sector": "education" },
     { "name": "Stanford", "host": "stanford.edu", "sector": "education" },
     { "name": "University of Oxford", "host": "ox.ac.uk", "sector": "education" },
-    { "name": "University of Cambridge", "host": "cam.ac.uk", "sector": "education" }
+    { "name": "University of Cambridge", "host": "cam.ac.uk", "sector": "education" },
+    { "name": "TU Munich (TUM)", "host": "tum.de", "sector": "education" },
+    { "name": "RWTH Aachen", "host": "rwth-aachen.de", "sector": "education" },
+    { "name": "KIT Karlsruhe", "host": "kit.edu", "sector": "education" },
+    { "name": "TU Darmstadt", "host": "tu-darmstadt.de", "sector": "education" }
   ]
 }

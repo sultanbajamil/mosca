@@ -362,10 +362,80 @@ export const ALGORITHMS = {
   frodokem: {
     id: 'frodokem',
     label: 'FrodoKEM',
+    primitives: ['key-agreement', 'pke'],
+    quantum: Q.SAFE,
+    classical: C.STRONG,
+    standard: 'BSI TR-02102-1 / ISO/IEC DIS 20085',
+    note: 'Conservative unstructured LWE KEM recommended by German BSI TR-02102-1.',
+  },
+  'frodokem-640': {
+    id: 'frodokem-640',
+    label: 'FrodoKEM-640',
+    primitives: ['key-agreement', 'pke'],
+    quantum: Q.SAFE,
+    classical: C.STRONG,
+    standard: 'BSI TR-02102-1 / ISO/IEC DIS 20085',
+  },
+  'frodokem-976': {
+    id: 'frodokem-976',
+    label: 'FrodoKEM-976',
+    primitives: ['key-agreement', 'pke'],
+    quantum: Q.SAFE,
+    classical: C.STRONG,
+    standard: 'BSI TR-02102-1 / ISO/IEC DIS 20085',
+  },
+  'frodokem-1344': {
+    id: 'frodokem-1344',
+    label: 'FrodoKEM-1344',
+    primitives: ['key-agreement', 'pke'],
+    quantum: Q.SAFE,
+    classical: C.STRONG,
+    standard: 'BSI TR-02102-1 / ISO/IEC DIS 20085',
+  },
+  'classic-mceliece': {
+    id: 'classic-mceliece',
+    label: 'Classic McEliece',
+    primitives: ['key-agreement', 'pke'],
+    quantum: Q.SAFE,
+    classical: C.STRONG,
+    standard: 'BSI TR-02102-1 / ISO/IEC DIS 20085',
+    note: 'Conservative code-based KEM recommended by German BSI TR-02102-1 for high-assurance environments.',
+  },
+  xmss: {
+    id: 'xmss',
+    label: 'XMSS (stateful hash-based)',
+    primitives: ['signature'],
+    quantum: Q.SAFE,
+    classical: C.STRONG,
+    standard: 'RFC 8391 / NIST SP 800-208 / BSI TR-02102-1',
+    note: 'Stateful hash-based signature scheme approved by BSI TR-02102-1 and NIST SP 800-208.',
+  },
+  lms: {
+    id: 'lms',
+    label: 'LMS / HSS (stateful hash-based)',
+    primitives: ['signature'],
+    quantum: Q.SAFE,
+    classical: C.STRONG,
+    standard: 'RFC 8554 / NIST SP 800-208 / BSI TR-02102-1',
+    note: 'Stateful hash-based signature scheme approved by BSI TR-02102-1 and NIST SP 800-208.',
+  },
+  secp256r1mlkem768: {
+    id: 'secp256r1mlkem768',
+    label: 'SecP256r1MLKEM768 (hybrid)',
     primitives: ['key-agreement'],
     quantum: Q.SAFE,
     classical: C.STRONG,
-    note: 'Conservative, large keys. ISO/IEC 18033-2 candidate, not NIST-standardised.',
+    standard: 'draft-ietf-tls-ecdhe-mlkem / BSI TR-02102-2',
+    note: 'NIST P-256 + ML-KEM-768 hybrid key exchange for TLS 1.3.',
+  },
+  secp384r1mlkem1024: {
+    id: 'secp384r1mlkem1024',
+    label: 'SecP384r1MLKEM1024 (hybrid)',
+    primitives: ['key-agreement'],
+    quantum: Q.SAFE,
+    classical: C.STRONG,
+    standard: 'draft-ietf-tls-ecdhe-mlkem / BSI TR-02102-2',
+    note: 'NIST P-384 + ML-KEM-1024 high-assurance hybrid key exchange for TLS 1.3.',
   },
   hqc: {
     id: 'hqc',
@@ -1008,6 +1078,18 @@ const ALIASES = {
   'x25519-mlkem768': 'x25519mlkem768',
   'x25519kyber768': 'x25519kyber768draft00',
   'x25519-kyber768draft00': 'x25519kyber768draft00',
+  'secp256r1-mlkem768': 'secp256r1mlkem768',
+  'p256-mlkem768': 'secp256r1mlkem768',
+  'secp384r1-mlkem1024': 'secp384r1mlkem1024',
+  'p384-mlkem1024': 'secp384r1mlkem1024',
+  frodokem640: 'frodokem-640',
+  frodokem976: 'frodokem-976',
+  frodokem1344: 'frodokem-1344',
+  mceliece: 'classic-mceliece',
+  'classic-mceliece6960119': 'classic-mceliece',
+  'hss-lms': 'lms',
+  hss: 'lms',
+  'xmss-sha2': 'xmss',
   // ssh wire names
   'curve25519-sha256': 'x25519',
   'curve25519-sha256@libssh.org': 'x25519',
@@ -1104,7 +1186,7 @@ export function replacementFor(algo, primitive) {
     if (algo.id === 'rsa' || algo.id.startsWith('rsa-') || algo.id === 'ecdsa' || algo.id === 'ed25519' || algo.id === 'dsa' || algo.id === 'secp256k1' || algo.id === 'ssh-rsa') {
       return 'ml-dsa-65';
     }
-    if (algo.id.startsWith('slh-dsa') || algo.id.startsWith('ml-dsa')) return algo.id;
+    if (algo.id.startsWith('slh-dsa') || algo.id.startsWith('ml-dsa') || algo.id === 'xmss' || algo.id === 'lms') return algo.id;
   }
 
   if (primitive === 'key-agreement' || primitive === 'pke') {
@@ -1112,7 +1194,16 @@ export function replacementFor(algo, primitive) {
       return 'x25519mlkem768';
     }
     if (algo.id === 'rsa' || algo.id.startsWith('rsa-')) return 'ml-kem-768';
-    if (algo.id.startsWith('ml-kem') || algo.id.startsWith('x25519mlkem')) return algo.id;
+    if (
+      algo.id.startsWith('ml-kem') ||
+      algo.id.startsWith('x25519mlkem') ||
+      algo.id.startsWith('secp256r1mlkem') ||
+      algo.id.startsWith('secp384r1mlkem') ||
+      algo.id.startsWith('frodokem') ||
+      algo.id === 'classic-mceliece'
+    ) {
+      return algo.id;
+    }
   }
 
   return algo.replacement || null;

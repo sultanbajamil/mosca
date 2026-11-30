@@ -163,18 +163,20 @@ export function scanSourceContentDetailed({ content, rel, language }) {
       }
 
       const algo = resolveAlgorithm(rule, match);
+      const primitive = typeof rule.primitive === 'function' ? rule.primitive(match) : rule.primitive;
       const rawLine = (lines[line] || '').trim().slice(0, MAX_SNIPPET);
       findings.push({
         id: rule.id,
         kind: 'source',
-        title: `${algo.label} — ${describePrimitive(rule.primitive)}`,
+        title: `${algo.label} — ${describePrimitive(primitive)}`,
         algorithm: algo.id,
         algorithmLabel: algo.label,
-        primitive: rule.primitive,
+        primitive,
         location: { file: rel, line: line + 1, column },
         snippet: rawLine,
         matched: match[0].slice(0, MAX_SNIPPET),
         confidence: rule.confidence || 'medium',
+        ...(rule.positive ? { positive: true } : {}),
         note: rule.note || algo.note || null,
         language,
       });

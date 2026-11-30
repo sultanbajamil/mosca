@@ -15,7 +15,7 @@ const WORDMARK = `
   ██║ ╚═╝ ██║╚██████╔╝███████║╚██████╗██║  ██║
   ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝╚═╝  ╚═╝`;
 
-export function printBanner(version = '3.1.0') {
+export function printBanner(version = '4.0.0') {
   const lines = WORDMARK.split('\n');
   for (const line of lines) {
     // Vertical gradient from cyan to magenta.

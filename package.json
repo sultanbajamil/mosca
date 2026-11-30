@@ -1,7 +1,7 @@
 {
   "name": "mosca-pqc",
-  "version": "3.1.0",
-  "description": "MOSCA — CI-native post-quantum exposure scanner. Finds quantum-vulnerable crypto in source, config, artifacts and dependencies; probes TLS, SSH, STARTTLS, QUIC and IKEv2; harvests recorded TLS/SSH handshakes from PCAP/PCAPNG; benchmarks global PQC readiness by sector; gates on CNSA 2.0, NIST 2030, PCI DSS and HIPAA; explains remediations; and emits CycloneDX CBOM, SARIF, Mermaid and dynamic SVG badges.",
+  "version": "4.0.0",
+  "description": "MOSCA: CI-native post-quantum exposure scanner and HNDL risk engine. Finds quantum-vulnerable crypto in source, config, artifacts (X.509, PKCS#8, CSR, JWK, JOSE) and dependencies; probes TLS, SSH, STARTTLS, QUIC and IKEv2; harvests PCAP/PCAPNG handshakes; benchmarks PQC readiness by sector; gates on CNSA 2.0, NIST 2030, PCI DSS, HIPAA, BSI TR-02102 and EU PQC Roadmap; runs accuracy and sensitivity evaluation; and emits CycloneDX CBOM, SARIF, Mermaid and SVG badges.",
   "type": "module",
   "bin": {
     "mosca": "bin/mosca.js"
@@ -12,6 +12,8 @@
     "./pcap": "./src/net/pcap.js",
     "./benchmark": "./src/benchmark.js",
     "./badge": "./src/report/badge.js",
+    "./stochastic": "./src/analysis/stochastic.js",
+    "./evaluation": "./src/evaluation.js",
     "./package.json": "./package.json"
   },
   "files": [
@@ -20,8 +22,13 @@
     "action.yml",
     "benchmarks/targets.json",
     "benchmarks/snapshot.json",
+    "CITATION.cff",
     "docs/METHODOLOGY.md",
     "docs/ARCHITECTURE.md",
+    "docs/EVALUATION.md",
+    "evaluation/ground-truth.json",
+    "evaluation/results.json",
+    "evaluation/tables.tex",
     "docs/logo.svg",
     "docs/state-of-pqc.html",
     "docs/state-of-pqc.svg",
@@ -57,6 +64,7 @@
     "fix": "node bin/mosca.js fix",
     "explain": "node bin/mosca.js explain",
     "validate": "node scripts/validate-artifacts.js",
+    "eval": "node scripts/run-evaluation.js",
     "check": "node scripts/check-zero-deps.js && node --test"
   },
   "keywords": [

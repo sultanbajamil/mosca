@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use MOSCA in security audits, research, or PQC migration planning, please cite it using this metadata."
+title: "MOSCA: CI-Native Post-Quantum Exposure Scanner and Stochastic HNDL Risk Engine"
+version: 4.0.0
+date-released: 2026-11-30
+license: MIT
+repository-code: "https://github.com/sultanbajamil/mosca"
+url: "https://sultanbajamil.github.io/mosca/"
+abstract: >-
+  MOSCA is a zero-dependency static, infrastructural, and protocol-level post-quantum
+  cryptography (PQC) exposure scanner. It combines regex-based multi-language code
+  analysis across 16 languages, configuration auditing, cryptographic artefact inspection
+  (X.509, PKCS#8, PKCS#10 CSR, JWK/JWKS, compact JOSE, OpenSSH), lockfile intelligence,
+  passive PCAP/PCAPNG handshake harvesting, and raw wire-level protocol probes (TLS 1.3
+  X25519MLKEM768, SSH, STARTTLS, QUIC, IKEv2 RFC 9370) with both deterministic and
+  stochastic Weibull-calibrated Mosca's inequality risk modelling, one-at-a-time weight
+  sensitivity analysis, and compliance gates for CNSA 2.0, NIST IR 8547, PCI DSS v4.0,
+  HIPAA, German BSI TR-02102, and the EU Coordinated PQC Implementation Roadmap.
+authors:
+  - alias: sultanbajamil
+    name: Sultan Bajamil
+keywords:
+  - post-quantum cryptography
+  - harvest-now-decrypt-later
+  - cryptographic bill of materials
+  - CBOM
+  - SARIF
+  - BSI TR-02102
+  - EU PQC Roadmap
+  - ML-KEM
+  - ML-DSA
+  - software security

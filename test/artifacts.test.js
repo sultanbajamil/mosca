@@ -18,7 +18,9 @@ import {
   scanDerArtifact,
   scanJwkContent,
   scanSshKeyContent,
+  scanJoseContent,
   parsePkcs8Algorithm,
+  parseCsrAlgorithm,
   parseOpenSshPrivateKey,
 } from '../src/scan/artifacts.js';
 
@@ -190,4 +192,70 @@ test('the directory scan sees files the default ignore list hides', () => {
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+function derTlv(tag, value) {
+  const len = value.length;
+  const header =
+    len < 128
+      ? Buffer.from([tag, len])
+      : len < 256
+        ? Buffer.from([tag, 0x81, len])
+        : Buffer.from([tag, 0x82, len >> 8, len & 0xff]);
+  return Buffer.concat([header, value]);
+}
+
+test('parseCsrAlgorithm and scanArtifactFile extract PKCS#10 CSR key and signature metadata', () => {
+  const spkiDer = crypto.createPublicKey(rsaPublic).export({ type: 'spki', format: 'der' });
+  const version = derTlv(0x02, Buffer.from([0x00]));
+  // CN=example.com
+  const cnAttr = derTlv(0x30, Buffer.concat([
+    Buffer.from([0x06, 0x03, 0x55, 0x04, 0x03]),
+    derTlv(0x0c, Buffer.from('example.com', 'utf8')),
+  ]));
+  const subject = derTlv(0x30, derTlv(0x31, cnAttr));
+  const attrs = derTlv(0xa0, Buffer.alloc(0));
+  const cri = derTlv(0x30, Buffer.concat([version, subject, spkiDer, attrs]));
+  // sha256WithRSAEncryption OID 1.2.840.113549.1.1.11 + NULL
+  const sigAlg = derTlv(
+    0x30,
+    Buffer.concat([
+      Buffer.from([0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x0b]),
+      Buffer.from([0x05, 0x00]),
+    ]),
+  );
+  const sigBits = derTlv(0x03, Buffer.from([0x00, 0xaa, 0xbb]));
+  const csrDer = derTlv(0x30, Buffer.concat([cri, sigAlg, sigBits]));
+  const csrPem = `-----BEGIN CERTIFICATE REQUEST-----\n${csrDer.toString('base64').match(/.{1,64}/g).join('\n')}\n-----END CERTIFICATE REQUEST-----\n`;
+
+  const info = parseCsrAlgorithm(csrDer);
+  assert.equal(info.algorithm, 'rsa-1024');
+  assert.equal(info.bits, 1024);
+  assert.equal(info.signatureAlgoId, 'rsa');
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mosca-csr-'));
+  try {
+    const file = path.join(tmp, 'service.csr');
+    fs.writeFileSync(file, csrPem);
+    const found = scanArtifactFile(file, 'service.csr');
+    assert.equal(found.length, 1);
+    assert.equal(found[0].id, 'artifact-csr');
+    assert.equal(found[0].algorithm, 'rsa-1024');
+    assert.equal(found[0].artifact.type, 'csr');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('scanJoseContent inspects compact JWS/JWT headers without leaking payload', () => {
+  const rsHeader = b64url(Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT', kid: 'k1' })));
+  const noneHeader = b64url(Buffer.from(JSON.stringify({ alg: 'none', typ: 'JWT' })));
+  const payload = b64url(Buffer.from(JSON.stringify({ secret: 'TOP_SECRET_USER_DATA' })));
+  const content = `${rsHeader}.${payload}.sig\n${noneHeader}.${payload}.\n`;
+  const findings = scanJoseContent(content, 'tokens/sample.jwt');
+  assert.equal(findings.length, 2);
+  assert.equal(findings[0].id, 'artifact-jose');
+  assert.equal(findings[0].algorithm, 'rsa');
+  assert.equal(findings[1].algorithm, 'none');
+  assert.ok(!JSON.stringify(findings).includes('TOP_SECRET_USER_DATA'));
 });

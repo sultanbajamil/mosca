@@ -52,7 +52,7 @@ function fmtDate(iso) {
 }
 
 /** Build the complete standalone page. */
-export function buildBenchmarkHtml({ benchmark, title = 'The State of Post-Quantum Readiness', subtitle = '', toolVersion = '3.1.0', repository = 'https://github.com/sultanbajamil/mosca' }) {  const data = {
+export function buildBenchmarkHtml({ benchmark, title = 'The State of Post-Quantum Readiness', subtitle = '', toolVersion = '4.0.0', repository = 'https://github.com/sultanbajamil/mosca' }) {  const data = {
     title,
     subtitle,
     generatedAt: benchmark.generatedAt,

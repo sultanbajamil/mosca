@@ -70,7 +70,7 @@ test('SARIF carries compliance results and per-finding controls', () => {
 
   assert.deepEqual(
     run.properties.compliance.map((c) => c.standard),
-    ['cnsa2', 'nist-2030', 'pci-dss', 'hipaa'],
+    ['cnsa2', 'nist-2030', 'pci-dss', 'hipaa', 'bsi-tr-02102', 'eu-pqc-roadmap'],
   );
   assert.ok(run.properties.compliance.every((c) => c.status === 'fail'));
 
@@ -114,9 +114,13 @@ test('HTML renders compliance, simulator, chains and supply chain', () => {
 
   assert.match(html, /id="compliance"/);
   assert.match(html, /id="simulator"/);
+  assert.match(html, /id="stochastic"/);
+  assert.match(html, /id="stochastic-crqc-line"/);
   assert.match(html, /id="chains"/);
   assert.match(html, /id="supply-chain"/);
   assert.match(html, /CNSA 2\.0/);
+  assert.match(html, /BSI TR-02102/);
+  assert.match(html, /EU PQC Roadmap/);
   assert.match(html, /Example CA/);
   assert.match(html, /exceeds the 14 KB initial window/);
   assert.match(html, /node-forge/);

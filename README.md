@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/sultanbajamil/mosca/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sultanbajamil/mosca/actions/workflows/ci.yml/badge.svg"></a>
   <a href="scripts/check-zero-deps.js"><img alt="runtime dependencies: 0" src="https://img.shields.io/badge/dependencies-0-brightgreen"></a>
-  <a href="test/"><img alt="tests: 231" src="https://img.shields.io/badge/tests-231-brightgreen"></a>
+  <a href="test/"><img alt="tests: 244" src="https://img.shields.io/badge/tests-244-brightgreen"></a>
   <a href="package.json"><img alt="node: >= 20" src="https://img.shields.io/badge/node-%E2%89%A520-339933"></a>
   <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://sultanbajamil.github.io/mosca/"><img alt="live report" src="https://img.shields.io/badge/live%20report-open-8b5cf6"></a>
@@ -44,7 +44,7 @@ If a hospital must keep patient records secret for 25 years, and a cryptographic
 
 MOSCA turns that theorem into an operating system for migration: a score, a ranked inventory, a baseline gate, a bill of materials, a fix plan, a passive capture audit, and a sector benchmark you can put in front of a board.
 
-**The uncomfortable headline from our own benchmark:** across **68 publicly reachable endpoints in 10 sectors**, only **60.3%** negotiate a post-quantum hybrid key exchange. At a 2033 CRQC, **41.2%** of observed endpoints carry data that stays secret longer than the machine takes to arrive. Energy trails at **C**; technology leads at **A+**. [Read the full benchmark →](https://sultanbajamil.github.io/mosca/state-of-pqc.html)
+**The uncomfortable headline from our own benchmark:** across **74 observed endpoints in 10 sectors**, **56.8%** negotiate a post-quantum hybrid key exchange. At a 2033 CRQC, **44.6%** of observed endpoints carry data that stays secret longer than the machine takes to arrive. [Read the full benchmark →](https://sultanbajamil.github.io/mosca/state-of-pqc.html)
 
 ---
 
@@ -62,6 +62,16 @@ MOSCA turns that theorem into an operating system for migration: a score, a rank
 | Global sector benchmark with an interactive CRQC slider | no | no | **yes** |
 | Dynamic QRI/HNDL SVG badges generated locally | no | no | **yes** |
 | Zero runtime dependencies, pure ESM, Node ≥ 20 | rarely | rarely | **yes** |
+
+### What v4.0 adds
+
+| Area | What it does |
+| --- | --- |
+| **Stochastic Weibull HNDL** | Models CRQC arrival uncertainty with GRI-calibrated Weibull distributions (`gri-consensus`, `aggressive`, `conservative`), computing per-finding breach probabilities $P_{\text{HNDL}}$, 2026-2045 exposure curves, and $\pm 20\%$ OAT weight sensitivity (`src/analysis/stochastic.js`). |
+| **BSI TR-02102 & EU Roadmap** | Adds compliance gates for **BSI TR-02102** (3000-bit classical RSA floor, hybrid PQC KEX, PQC signatures) and **EU PQC Roadmap** (`--compliance bsi-tr-02102` / `eu-pqc-roadmap`). |
+| **PQC Registry & Detection** | Adds `FrodoKEM-640/976/1344`, `Classic McEliece`, `XMSS`, `LMS`, `SecP256r1MLKEM768`, PKCS#10 CSR parsing, compact JOSE/JWT header inspection, and positive PQC API rules (`@noble/post-quantum`, `liboqs-python`, `crypto/mlkem`, Java `KEM`). |
+| **Evaluation & LaTeX (`mosca eval`)** | Evaluates Precision/Recall/F1 against a 44-case ground-truth corpus (`Precision=1.000, Recall=1.000, F1=1.000`), measures throughput (**548.45 files/s**, **27.35 ms** mean), and writes `booktabs` LaTeX tables (`evaluation/tables.tex`). |
+| **Expanded benchmark** | Updates the live target list to 76 endpoints across 10 sectors; documented in [`docs/EVALUATION.md`](docs/EVALUATION.md) with citation metadata in [`CITATION.cff`](CITATION.cff). |
 
 ### What v3.1 adds
 
@@ -187,6 +197,7 @@ mosca quic <host...>            # probe QUIC / HTTP/3
 mosca ikev2 <host...>           # probe IPsec gateways for RFC 9370 hybrid KEX
 mosca pcap <file...>            # harvest recorded TLS/SSH sessions from PCAP/PCAPNG
 mosca benchmark [options]       # global sector readiness benchmark
+mosca eval [options]            # accuracy, throughput, sensitivity & LaTeX tables
 mosca fix [path]                # propose a patch, plus manual advisories
 mosca explain <algorithm>       # why an algorithm is exposed and what replaces it
 mosca demo                      # scan the bundled vulnerable estate
@@ -445,7 +456,8 @@ The report renders Mosca's inequality as a timeline. Drag the CRQC line and ever
 
 - a **crypto-agility simulator** that re-scores the estate as you move the CRQC year, scale migration speed and assume a hybrid-key-exchange rollout;
 - an **X.509 chain tree** for every inspected TLS endpoint, with the weakest link highlighted and the projected post-quantum flight size against the 14 KB initial congestion window;
-- **compliance cards** for CNSA 2.0, NIST 2030, PCI DSS and HIPAA, naming each failed control and its remediation;
+- **compliance cards** for CNSA 2.0, NIST 2030, PCI DSS, HIPAA, German BSI TR-02102 and the EU PQC Roadmap, naming each failed control and its remediation;
+- an interactive **stochastic Weibull CRQC & HNDL risk curve** (`src/analysis/stochastic.js`) synchronised with the CRQC slider;
 - a **captured-session section** with the recording time, negotiated KEX and the Mosca inequality anchored to that date;
 - a **cryptographic supply-chain table** of lockfile packages and an **on-disk artefact table** (PEM, DER, JWK, OpenSSH);
 - the findings table with severity and "new since baseline" filters, TLS, SSH, STARTTLS, QUIC and IKEv2 endpoint cards, a CRQC sensitivity strip, the algorithm inventory and the phased roadmap.
@@ -503,18 +515,19 @@ node bin/mosca.js demo --tls cloudflare.com,github.com,en.wikipedia.org,example.
 
 ---
 
-## Development
+## Development & Evaluation
 
 ```bash
-npm run check   # zero-dependency guard + 231 tests
+npm run check   # zero-dependency guard + test suite
 npm test        # node:test only
+npm run eval    # ground-truth accuracy, throughput, sensitivity & LaTeX tables
 npm run demo
 npm run benchmark:replay
 ```
 
-No build step, no transpiler, no test framework to install. The suite covers the algorithm registry invariants, rule true/false positives, DER X.509 parsing against a real certificate, ClientHello construction and ServerHello parsing, RFC 9001 QUIC Initial key derivation against the Appendix A.1 vectors, the STARTTLS and IKEv2 wire formats, X.509 chain analysis, lockfile parsing, artefact scanning, constant propagation, all four compliance standards, the fix planner, the risk model, PCAP/PCAPNG parsing with generated binary fixtures, the benchmark engine, badge rendering, every report format and an end-to-end scan.
+No build step, no transpiler, no test framework to install. The suite covers the algorithm registry invariants, rule true/false positives, DER X.509 parsing against a real certificate, PKCS#10 CSR and JOSE/JWT parsing, ClientHello construction and ServerHello parsing, RFC 9001 QUIC Initial key derivation against the Appendix A.1 vectors, the STARTTLS and IKEv2 wire formats, X.509 chain analysis, lockfile parsing, artefact scanning, constant propagation, all six compliance standards (CNSA 2.0, NIST 2030, PCI DSS v4.0, HIPAA, German BSI TR-02102, EU PQC Roadmap), the stochastic Weibull risk model & OAT sensitivity, the evaluation harness & LaTeX generator, the fix planner, PCAP/PCAPNG parsing with generated binary fixtures, the benchmark engine, badge rendering, every report format and an end-to-end scan.
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the module map and wire-format details, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to add a rule.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the module map and wire-format details, [`docs/EVALUATION.md`](docs/EVALUATION.md) for the corpus and sensitivity evaluation, [`CITATION.cff`](CITATION.cff) for citation metadata, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to add a rule.
 
 ---
 
@@ -549,4 +562,4 @@ MIT. See [`LICENSE`](LICENSE).
 
 ## References
 
-FIPS 203, FIPS 204, FIPS 205 · NIST IR 8547 (draft) · RFC 8446, RFC 8996 · `draft-ietf-tls-ecdhe-mlkem` · RFC 4253, RFC 8308 · RFC 9001 · RFC 9370 · CycloneDX 1.6 · SARIF 2.1.0 · CNSA 2.0 · Mosca, *Cybersecurity, an adversary's view* (2018).
+FIPS 203, FIPS 204, FIPS 205 · NIST IR 8547 (draft) · BSI TR-02102-1/-2 · EU Recommendation 2024/1101 · RFC 8446, RFC 8996 · `draft-ietf-tls-ecdhe-mlkem` · RFC 4253, RFC 8308 · RFC 9001 · RFC 9370 · CycloneDX 1.6 · SARIF 2.1.0 · CNSA 2.0 · Global Risk Institute Quantum Threat Timeline · Mosca, *Cybersecurity, an adversary's view* (2018).

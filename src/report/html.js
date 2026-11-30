@@ -173,7 +173,7 @@ function renderFindings(items) {
         </td>
         <td class="mono loc">${esc(loc)}</td>
         <td class="mono">${replacement ? `<span class="repl">${esc(replacement)}</span>` : '<span class="muted">—</span>'}</td>
-        <td class="num mono" title="Mosca inequality">${i.mosca ? esc(i.mosca.inequality) : '—'}</td>
+        <td class="num mono" title="Mosca inequality">${i.mosca ? `<div>${esc(i.mosca.inequality)}</div>${i.mosca.hndlProbability ? `<div class="f-note">${(i.mosca.hndlProbability * 100).toFixed(0)}% P(HNDL)</div>` : ''}` : '—'}</td>
       </tr>`;
     })
     .join('');
@@ -326,6 +326,86 @@ function renderSensitivity(rows) {
     )
     .join('');
   return `<div class="sens">${cells}<div class="sens-note">Findings inside the Mosca window under each CRQC assumption.</div></div>`;
+}
+
+function renderStochasticCurve(analysis) {
+  const st = analysis?.summary?.stochastic;
+  if (!st || !Array.isArray(st.curve) || st.curve.length < 2) return '';
+  const curve = st.curve;
+  const W = 760;
+  const H = 200;
+  const padL = 46;
+  const padR = 20;
+  const padT = 18;
+  const padB = 30;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const minY = curve[0].year;
+  const maxY = curve[curve.length - 1].year;
+  const maxActionable = Math.max(1, ...curve.map((c) => c.exposedTotalCount || 0));
+
+  const xFor = (year) => padL + ((year - minY) / Math.max(1, maxY - minY)) * plotW;
+  const yForPct = (p) => padT + (1 - Math.max(0, Math.min(1, p))) * plotH;
+
+  const cdfPoints = curve.map((c) => `${xFor(c.year).toFixed(1)},${yForPct(c.crqcProbability).toFixed(1)}`).join(' ');
+  const expPoints = curve
+    .map((c) => `${xFor(c.year).toFixed(1)},${yForPct((c.exposedTotalCount || 0) / maxActionable).toFixed(1)}`)
+    .join(' ');
+  const cdfArea = `${padL},${padT + plotH} ${cdfPoints} ${xFor(maxY).toFixed(1)},${padT + plotH}`;
+
+  const gridLines = [0, 0.25, 0.5, 0.75, 1]
+    .map((p) => {
+      const y = yForPct(p).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,.07)" stroke-dasharray="3 4"/>
+        <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#5d6a82" font-size="10" font-family="ui-monospace,monospace">${Math.round(p * 100)}%</text>`;
+    })
+    .join('');
+
+  const yearTicks = curve
+    .filter((c) => c.year === minY || c.year === maxY || c.year % 5 === 0)
+    .map((c) => {
+      const x = xFor(c.year).toFixed(1);
+      return `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#8b9ab5" font-size="10" font-family="ui-monospace,monospace">${c.year}</text>`;
+    })
+    .join('');
+
+  const crqcX = xFor(Math.min(maxY, Math.max(minY, analysis.summary.crqcYear || 2033))).toFixed(1);
+  const medianX = xFor(Math.min(maxY, Math.max(minY, st.medianCrqcYear))).toFixed(1);
+
+  return `<div class="stochastic-card" id="stochastic">
+    <div class="stochastic-head">
+      <div>
+        <h3>Stochastic Weibull CRQC &amp; HNDL Risk Curve</h3>
+        <p class="muted">Continuous CRQC arrival distribution <code>F_Z(t)</code> calibrated to <b>${esc(st.label)}</b> vs. share of estate violating Mosca’s inequality across ${minY}–${maxY}.</p>
+      </div>
+      <div class="stochastic-stats mono">
+        <span>Median CRQC <b>${st.medianCrqcYear}</b></span>
+        <span>Mean P(HNDL) <b>${fmtPct((st.meanHndlProbability || 0) * 100)}</b></span>
+        <span>Max P(HNDL) <b>${fmtPct((st.maxHndlProbability || 0) * 100)}</b></span>
+      </div>
+    </div>
+    <svg class="stochastic-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Stochastic Weibull CRQC cumulative probability curve">
+      <defs>
+        <linearGradient id="cdfFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.01"/>
+        </linearGradient>
+      </defs>
+      ${gridLines}
+      ${yearTicks}
+      <polygon points="${cdfArea}" fill="url(#cdfFill)"/>
+      <polyline points="${cdfPoints}" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linejoin="round"/>
+      <polyline points="${expPoints}" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+      <line x1="${medianX}" y1="${padT}" x2="${medianX}" y2="${padT + plotH}" stroke="#34d399" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <line id="stochastic-crqc-line" x1="${crqcX}" y1="${padT}" x2="${crqcX}" y2="${padT + plotH}" stroke="#f87171" stroke-width="1.8" data-min="${minY}" data-max="${maxY}" data-padl="${padL}" data-plotw="${plotW}"/>
+    </svg>
+    <div class="timeline-legend">
+      <span><i class="sw" style="background:#22d3ee"></i> CRQC arrival CDF P(Z ≤ t)</span>
+      <span><i class="sw" style="background:#a78bfa"></i> Estate exposed share</span>
+      <span><i class="sw" style="background:#34d399"></i> Median CRQC (${st.medianCrqcYear})</span>
+      <span><i class="sw sw-crqc"></i> Selected CRQC assumption</span>
+    </div>
+  </div>`;
 }
 
 function renderAlgorithms(algorithms) {
@@ -502,7 +582,7 @@ function renderArtifacts(artifacts) {
 /**
  * @param {{analysis:object, meta:object, endpoints?:object[], projectName?:string, toolVersion?:string, cbom?:object}} input
  */
-export function buildHtmlReport({ analysis, meta, endpoints = [], projectName = 'project', toolVersion = '1.0.0', cbom = null }) {
+export function buildHtmlReport({ analysis, meta, endpoints = [], projectName = 'project', toolVersion = '4.0.0', cbom = null }) {
   const s = analysis.summary;
   const sshEndpoints = analysis.sshEndpoints || [];
   const capturedSessions = analysis.capturedSessions || [];
@@ -734,6 +814,13 @@ table.findings tbody tr:hover{background:rgba(255,255,255,.025)}
 .sens-value{font-size:28px;font-weight:700;line-height:1.15;margin:4px 0}
 .sens-sub{font-size:10.5px;color:var(--faint)}
 .sens-note{grid-column:1/-1;font-size:11px;color:var(--faint);padding:2px 2px 0}
+.stochastic-card{margin-top:20px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.stochastic-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.stochastic-head h3{margin:0 0 4px;font-size:15px}
+.stochastic-head p{margin:0;font-size:12.5px;max-width:68ch}
+.stochastic-stats{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--muted)}
+.stochastic-stats b{color:var(--accent)}
+.stochastic-svg{width:100%;height:auto;display:block}
 .repl{color:var(--green)}
 .empty{padding:40px;text-align:center;color:var(--faint);border:1px dashed var(--border-2);border-radius:14px;font-size:13px}
 
@@ -925,6 +1012,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
     </div>
     ${renderTimeline(analysis.items, s)}
     ${renderSensitivity(s.sensitivity)}
+    ${renderStochasticCurve(analysis)}
   </section>
 
   <section id="simulator">
@@ -1043,6 +1131,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
           <li><b>draft-ietf-tls-ecdhe-mlkem</b> — Hybrid ECDHE-MLKEM key agreement for TLS 1.3</li>
           <li><b>CycloneDX 1.6</b> — Cryptography Bill of Materials</li>
           <li><b>CNSA 2.0</b> — NSA Commercial National Security Algorithm Suite</li>
+          <li><b>BSI TR-02102-1/-2</b>: German Federal Office for Information Security Cryptographic Guidelines</li>
+          <li><b>EU PQC Roadmap</b>: European Commission Coordinated PQC Transition (2024/1101)</li>
         </ul>
       </div>
     </div>
@@ -1078,6 +1168,13 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
       document.querySelectorAll('.tl-crqc').forEach(function(el){ el.style.left = pct + '%'; });
       if (axisLabel) axisLabel.style.left = pct + '%';
       if (yearLabel) yearLabel.textContent = year;
+      var sLine = document.getElementById('stochastic-crqc-line');
+      if (sLine) {
+        var sMin = Number(sLine.dataset.min), sMax = Number(sLine.dataset.max), sPadL = Number(sLine.dataset.padl), sPlotW = Number(sLine.dataset.plotw);
+        var sx = sPadL + ((Math.min(sMax, Math.max(sMin, year)) - sMin) / Math.max(1, sMax - sMin)) * sPlotW;
+        sLine.setAttribute('x1', sx.toFixed(1));
+        sLine.setAttribute('x2', sx.toFixed(1));
+      }
       var exposed = 0;
       rows.forEach(function(row){
         var shelf = Number(row.dataset.shelf);

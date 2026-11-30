@@ -1,0 +1,1294 @@
+{
+  "generatedAt": "2026-11-30T20:55:03.027Z",
+  "corpus": {
+    "corpusVersion": "1.0.0",
+    "totalCases": 44,
+    "overall": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "tn": 19,
+      "total": 44,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "fpr": 0,
+      "accuracy": 1
+    },
+    "byLayer": {
+      "source": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10,
+        "total": 24,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "config": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "total": 10,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "artifact": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "total": 6,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "dependency": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "total": 4,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      }
+    },
+    "byLanguage": {
+      "javascript": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "total": 8,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "typescript": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "total": 1,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "python": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "total": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "go": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "total": 4,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "java": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "total": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "rust": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "total": 1,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "c": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "total": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      },
+      "csharp": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "total": 1,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0,
+        "accuracy": 1
+      }
+    },
+    "verdicts": [
+      {
+        "id": "src-js-md5",
+        "file": "source/js/legacy_hash.js",
+        "layer": "source",
+        "language": "javascript",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "md5"
+        ],
+        "detectedAlgorithms": [
+          "md5"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Node.js crypto.createHash with MD5 literal"
+      },
+      {
+        "id": "src-js-rsa-2048",
+        "file": "source/js/keygen.js",
+        "layer": "source",
+        "language": "javascript",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "rsa-2048"
+        ],
+        "detectedAlgorithms": [
+          "rsa-2048"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Node.js generateKeyPairSync RSA with modulusLength 2048"
+      },
+      {
+        "id": "src-js-aes128-cbc",
+        "file": "source/js/cipher.js",
+        "layer": "source",
+        "language": "javascript",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "aes-128-cbc"
+        ],
+        "detectedAlgorithms": [
+          "aes-128-cbc"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "AES-128-CBC cipher instantiation"
+      },
+      {
+        "id": "src-js-tls-floor",
+        "file": "source/js/tls_server.js",
+        "layer": "source",
+        "language": "javascript",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "tls-1.0"
+        ],
+        "detectedAlgorithms": [
+          "tls-1.0"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "TLSv1 minimum protocol version in Node TLS options"
+      },
+      {
+        "id": "src-ts-webcrypto",
+        "file": "source/ts/webcrypto.ts",
+        "layer": "source",
+        "language": "typescript",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "sha1",
+          "ecdsa"
+        ],
+        "detectedAlgorithms": [
+          "ecdsa",
+          "sha1"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "WebCrypto SHA-1 digest and ECDSA key generation"
+      },
+      {
+        "id": "src-py-hash-rsa",
+        "file": "source/py/auth.py",
+        "layer": "source",
+        "language": "python",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "sha1",
+          "rsa-1024"
+        ],
+        "detectedAlgorithms": [
+          "sha1",
+          "rsa",
+          "rsa-1024"
+        ],
+        "totalRawFindings": 3,
+        "actionableCount": 3,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Python hashlib.sha1 and cryptography RSA 1024-bit generation"
+      },
+      {
+        "id": "src-py-des-arc4",
+        "file": "source/py/legacy_cipher.py",
+        "layer": "source",
+        "language": "python",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "des",
+          "rc4"
+        ],
+        "detectedAlgorithms": [
+          "des",
+          "rc4"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "PyCryptodome DES and ARC4 ciphers"
+      },
+      {
+        "id": "src-py-jwt-rs256",
+        "file": "source/py/tokens.py",
+        "layer": "source",
+        "language": "python",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "rsa"
+        ],
+        "detectedAlgorithms": [
+          "rsa"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "PyJWT RS256 token signing"
+      },
+      {
+        "id": "src-go-md5-rsa",
+        "file": "source/go/crypto.go",
+        "layer": "source",
+        "language": "go",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "md5",
+          "rsa-2048"
+        ],
+        "detectedAlgorithms": [
+          "rsa-2048",
+          "md5"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Go md5.New() and rsa.GenerateKey with 2048 bits"
+      },
+      {
+        "id": "src-go-tls-cap",
+        "file": "source/go/tls_cap.go",
+        "layer": "source",
+        "language": "go",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "tls-1.2"
+        ],
+        "detectedAlgorithms": [
+          "tls-1.2"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Go tls.Config MaxVersion capped at TLS 1.2 preventing hybrid KEX"
+      },
+      {
+        "id": "src-java-md5-rsa",
+        "file": "source/java/Signer.java",
+        "layer": "source",
+        "language": "java",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "md5",
+          "rsa"
+        ],
+        "detectedAlgorithms": [
+          "rsa",
+          "md5"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Java MessageDigest MD5 and KeyPairGenerator RSA"
+      },
+      {
+        "id": "src-rs-rsa-sha1",
+        "file": "source/rs/legacy.rs",
+        "layer": "source",
+        "language": "rust",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "rsa",
+          "sha1"
+        ],
+        "detectedAlgorithms": [
+          "rsa",
+          "sha1"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Rust rsa crate and sha1::Sha1"
+      },
+      {
+        "id": "src-c-evp-rc4",
+        "file": "source/c/openssl_legacy.c",
+        "layer": "source",
+        "language": "c",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "md5",
+          "rc4"
+        ],
+        "detectedAlgorithms": [
+          "md5",
+          "rc4"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "OpenSSL EVP_md5() and RC4_set_key"
+      },
+      {
+        "id": "src-cs-md5-rsa",
+        "file": "source/cs/Auth.cs",
+        "layer": "source",
+        "language": "csharp",
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "md5",
+          "rsa"
+        ],
+        "detectedAlgorithms": [
+          "rsa",
+          "md5"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": ".NET MD5.Create() and RSA.Create()"
+      },
+      {
+        "id": "src-tn-js-comments",
+        "file": "source/js/decoy_comments.js",
+        "layer": "source",
+        "language": "javascript",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 0,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "MD5/RC4/RSA mentioned only in single-line and block comments"
+      },
+      {
+        "id": "src-tn-js-safe-crypto",
+        "file": "source/js/safe_modern.js",
+        "layer": "source",
+        "language": "javascript",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 2,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "SHA-384 and AES-256-GCM are quantum-safe and classically strong"
+      },
+      {
+        "id": "src-tn-js-identifiers",
+        "file": "source/js/decoy_identifiers.js",
+        "layer": "source",
+        "language": "javascript",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 0,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Variable names and log strings mentioning md5/rsa/ecdsa without API calls"
+      },
+      {
+        "id": "src-tn-js-pqc-positive",
+        "file": "source/js/pqc_kem.js",
+        "layer": "source",
+        "language": "javascript",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Verified ML-KEM-768 call emits positive control, zero actionable vulnerabilities"
+      },
+      {
+        "id": "src-tn-py-comments-and-sha384",
+        "file": "source/py/safe_module.py",
+        "layer": "source",
+        "language": "python",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Docstring mentions hashlib.md5; executable code uses hashlib.sha384"
+      },
+      {
+        "id": "src-tn-py-oqs-pqc",
+        "file": "source/py/pqc_kem.py",
+        "layer": "source",
+        "language": "python",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "liboqs-python KeyEncapsulation with ML-KEM-768 is a positive control"
+      },
+      {
+        "id": "src-tn-go-tls13-sha512",
+        "file": "source/go/safe_tls.go",
+        "layer": "source",
+        "language": "go",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Go TLS MinVersion TLS 1.3 and sha512.New() are safe"
+      },
+      {
+        "id": "src-tn-go-pqc",
+        "file": "source/go/pqc_kem.go",
+        "layer": "source",
+        "language": "go",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Go mlkem.GenerateKey768() is a positive PQC control"
+      },
+      {
+        "id": "src-tn-java-sha384",
+        "file": "source/java/SafeHash.java",
+        "layer": "source",
+        "language": "java",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Java SHA-384 MessageDigest is quantum-safe"
+      },
+      {
+        "id": "src-tn-c-sha256-comment",
+        "file": "source/c/safe.c",
+        "layer": "source",
+        "language": "c",
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "EVP_md5 in comment ignored; EVP_sha256() is safe"
+      },
+      {
+        "id": "cfg-tp-nginx-legacy",
+        "file": "config/nginx-legacy.conf",
+        "layer": "config",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "tls-1.0",
+          "rc4"
+        ],
+        "detectedAlgorithms": [
+          "tls-1.0",
+          "rc4"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "nginx allowing TLSv1 and RC4-SHA"
+      },
+      {
+        "id": "cfg-tp-sshd-weak",
+        "file": "config/sshd_config",
+        "layer": "config",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "dh",
+          "hmac-sha1"
+        ],
+        "detectedAlgorithms": [
+          "dh",
+          "hmac-sha1"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "sshd offering diffie-hellman-group1-sha1 and hmac-sha1"
+      },
+      {
+        "id": "cfg-tp-openssl-sha1",
+        "file": "config/openssl.cnf",
+        "layer": "config",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "sha1",
+          "tls-1.0"
+        ],
+        "detectedAlgorithms": [
+          "sha1",
+          "tls-1.0"
+        ],
+        "totalRawFindings": 2,
+        "actionableCount": 2,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "OpenSSL config with sha1 default digest and TLSv1 MinProtocol"
+      },
+      {
+        "id": "cfg-tp-terraform-kms",
+        "file": "config/kms.tf",
+        "layer": "config",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "rsa-2048"
+        ],
+        "detectedAlgorithms": [
+          "rsa-2048"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Terraform AWS KMS key using RSA_2048"
+      },
+      {
+        "id": "cfg-tp-istio-tls",
+        "file": "config/istio-gateway.yaml",
+        "layer": "config",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "tls-1.0"
+        ],
+        "detectedAlgorithms": [
+          "tls-1.0"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Istio gateway allowing TLSv1_0"
+      },
+      {
+        "id": "cfg-tn-nginx-pqc",
+        "file": "config/nginx-pqc.conf",
+        "layer": "config",
+        "language": null,
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "nginx configured for TLS 1.3 and X25519MLKEM768"
+      },
+      {
+        "id": "cfg-tn-nginx-negated",
+        "file": "config/nginx-negated.conf",
+        "layer": "config",
+        "language": null,
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 0,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Negated !aNULL:!MD5 with TLS 1.2/1.3 must not trigger NULL or MD5 findings"
+      },
+      {
+        "id": "cfg-tn-sshd-pqc",
+        "file": "config/pqc/sshd_config",
+        "layer": "config",
+        "language": null,
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "sshd offering only PQC hybrid KEX and SHA-2 MACs"
+      },
+      {
+        "id": "cfg-tn-openssl-hardened",
+        "file": "config/hardened/openssl.cnf",
+        "layer": "config",
+        "language": null,
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 0,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "OpenSSL config enforcing MinProtocol = TLSv1.3 and sha384"
+      },
+      {
+        "id": "cfg-tn-non-config-yaml",
+        "file": "config/app-settings.yaml",
+        "layer": "config",
+        "language": null,
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 0,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Generic application YAML without cryptographic directives"
+      },
+      {
+        "id": "art-tp-jwk-rsa",
+        "file": "artifacts/jwks.json",
+        "layer": "artifact",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "rsa-2048"
+        ],
+        "detectedAlgorithms": [
+          "rsa-2048"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "JWKS with RSA-2048 signing key"
+      },
+      {
+        "id": "art-tp-ssh-rsa-pub",
+        "file": "artifacts/authorized_keys",
+        "layer": "artifact",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "ssh-rsa"
+        ],
+        "detectedAlgorithms": [
+          "ssh-rsa"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "authorized_keys containing legacy ssh-rsa key"
+      },
+      {
+        "id": "art-tp-jose-jwt",
+        "file": "artifacts/session.jwt",
+        "layer": "artifact",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "rsa"
+        ],
+        "detectedAlgorithms": [
+          "rsa"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "Compact JWT with RS256 header"
+      },
+      {
+        "id": "art-tp-rsa-pem",
+        "file": "artifacts/legacy-public.pem",
+        "layer": "artifact",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "rsa-1024"
+        ],
+        "detectedAlgorithms": [
+          "rsa-1024"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "1024-bit RSA SPKI PEM file on disk"
+      },
+      {
+        "id": "art-tn-plain-json",
+        "file": "artifacts/manifest.json",
+        "layer": "artifact",
+        "language": null,
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 0,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Regular JSON config without kty/keys"
+      },
+      {
+        "id": "art-tn-plain-text",
+        "file": "artifacts/readme.txt",
+        "layer": "artifact",
+        "language": null,
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 0,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Plain text file without PEM/DER/JOSE/SSH headers"
+      },
+      {
+        "id": "dep-tp-npm-nodersa",
+        "file": "deps/npm-vuln/package-lock.json",
+        "layer": "dependency",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "rsa"
+        ],
+        "detectedAlgorithms": [
+          "rsa"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "npm lockfile pinning node-rsa"
+      },
+      {
+        "id": "dep-tp-py-pycryptodome",
+        "file": "deps/py-vuln/requirements.txt",
+        "layer": "dependency",
+        "language": null,
+        "expected": "tp",
+        "expectedAlgorithms": [
+          "rsa"
+        ],
+        "detectedAlgorithms": [
+          "rsa"
+        ],
+        "totalRawFindings": 1,
+        "actionableCount": 1,
+        "outcome": "tp",
+        "passed": true,
+        "rationale": "requirements.txt pinning pycryptodome"
+      },
+      {
+        "id": "dep-tn-npm-pqc",
+        "file": "deps/npm-pqc/package-lock.json",
+        "layer": "dependency",
+        "language": null,
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 1,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "@noble/post-quantum is a positive quantum-safe control, not a vulnerability"
+      },
+      {
+        "id": "dep-tn-npm-clean",
+        "file": "deps/npm-clean/package-lock.json",
+        "layer": "dependency",
+        "language": null,
+        "expected": "tn",
+        "expectedAlgorithms": [],
+        "detectedAlgorithms": [],
+        "totalRawFindings": 0,
+        "actionableCount": 0,
+        "outcome": "tn",
+        "passed": true,
+        "rationale": "Utility dependency without cryptographic surface"
+      }
+    ]
+  },
+  "performance": {
+    "target": "vulnerable-app",
+    "iterations": 5,
+    "filesScanned": 15,
+    "findingsCount": 56,
+    "meanMs": 27.82,
+    "stdDevMs": 15.83,
+    "p95Ms": 58.92,
+    "minMs": 16.36,
+    "maxMs": 58.92,
+    "filesPerSec": 539.18,
+    "peakRssMb": 58.59
+  },
+  "demoEstate": {
+    "totalFindings": 56,
+    "actionable": 51,
+    "qri": 23.9,
+    "effortDays": 27,
+    "uniqueMigrationSites": 51,
+    "deterministicSensitivity": [
+      {
+        "year": 2029,
+        "yearsToCRQC": 3,
+        "exposedItems": 51,
+        "exposedShare": 100,
+        "totalActionable": 51
+      },
+      {
+        "year": 2033,
+        "yearsToCRQC": 7,
+        "exposedItems": 51,
+        "exposedShare": 100,
+        "totalActionable": 51
+      },
+      {
+        "year": 2038,
+        "yearsToCRQC": 12,
+        "exposedItems": 8,
+        "exposedShare": 15.7,
+        "totalActionable": 51
+      },
+      {
+        "year": 2045,
+        "yearsToCRQC": 19,
+        "exposedItems": 0,
+        "exposedShare": 0,
+        "totalActionable": 51
+      }
+    ],
+    "stochastic": {
+      "model": "gri-consensus",
+      "label": "GRI Consensus (Weibull)",
+      "medianCrqcYear": 2037,
+      "meanHndlProbability": 0.4303,
+      "maxHndlProbability": 0.8798,
+      "curve": [
+        {
+          "year": 2026,
+          "crqcProbability": 0,
+          "crqcAnnualDensity": 0,
+          "exposedConfidentialityCount": 19,
+          "exposedTotalCount": 51,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2027,
+          "crqcProbability": 0.0022,
+          "crqcAnnualDensity": 0.0022,
+          "exposedConfidentialityCount": 19,
+          "exposedTotalCount": 51,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2028,
+          "crqcProbability": 0.0116,
+          "crqcAnnualDensity": 0.0094,
+          "exposedConfidentialityCount": 19,
+          "exposedTotalCount": 51,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2029,
+          "crqcProbability": 0.0303,
+          "crqcAnnualDensity": 0.0187,
+          "exposedConfidentialityCount": 19,
+          "exposedTotalCount": 51,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2030,
+          "crqcProbability": 0.0595,
+          "crqcAnnualDensity": 0.0292,
+          "exposedConfidentialityCount": 19,
+          "exposedTotalCount": 51,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2031,
+          "crqcProbability": 0.0995,
+          "crqcAnnualDensity": 0.04,
+          "exposedConfidentialityCount": 19,
+          "exposedTotalCount": 51,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2032,
+          "crqcProbability": 0.1498,
+          "crqcAnnualDensity": 0.0503,
+          "exposedConfidentialityCount": 19,
+          "exposedTotalCount": 51,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2033,
+          "crqcProbability": 0.2094,
+          "crqcAnnualDensity": 0.0596,
+          "exposedConfidentialityCount": 19,
+          "exposedTotalCount": 51,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2034,
+          "crqcProbability": 0.2765,
+          "crqcAnnualDensity": 0.0671,
+          "exposedConfidentialityCount": 19,
+          "exposedTotalCount": 51,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2035,
+          "crqcProbability": 0.3491,
+          "crqcAnnualDensity": 0.0726,
+          "exposedConfidentialityCount": 11,
+          "exposedTotalCount": 37,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2036,
+          "crqcProbability": 0.4248,
+          "crqcAnnualDensity": 0.0757,
+          "exposedConfidentialityCount": 1,
+          "exposedTotalCount": 8,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2037,
+          "crqcProbability": 0.501,
+          "crqcAnnualDensity": 0.0762,
+          "exposedConfidentialityCount": 1,
+          "exposedTotalCount": 8,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2038,
+          "crqcProbability": 0.5754,
+          "crqcAnnualDensity": 0.0744,
+          "exposedConfidentialityCount": 1,
+          "exposedTotalCount": 8,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2039,
+          "crqcProbability": 0.6458,
+          "crqcAnnualDensity": 0.0704,
+          "exposedConfidentialityCount": 1,
+          "exposedTotalCount": 5,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2040,
+          "crqcProbability": 0.7106,
+          "crqcAnnualDensity": 0.0648,
+          "exposedConfidentialityCount": 1,
+          "exposedTotalCount": 5,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2041,
+          "crqcProbability": 0.7685,
+          "crqcAnnualDensity": 0.0579,
+          "exposedConfidentialityCount": 1,
+          "exposedTotalCount": 5,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2042,
+          "crqcProbability": 0.8188,
+          "crqcAnnualDensity": 0.0503,
+          "exposedConfidentialityCount": 1,
+          "exposedTotalCount": 5,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2043,
+          "crqcProbability": 0.8614,
+          "crqcAnnualDensity": 0.0426,
+          "exposedConfidentialityCount": 1,
+          "exposedTotalCount": 3,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2044,
+          "crqcProbability": 0.8963,
+          "crqcAnnualDensity": 0.0349,
+          "exposedConfidentialityCount": 0,
+          "exposedTotalCount": 0,
+          "expectedHndlLossIndex": 0.384
+        },
+        {
+          "year": 2045,
+          "crqcProbability": 0.9243,
+          "crqcAnnualDensity": 0.028,
+          "exposedConfidentialityCount": 0,
+          "exposedTotalCount": 0,
+          "expectedHndlLossIndex": 0.384
+        }
+      ]
+    }
+  },
+  "threatComparison": [
+    {
+      "model": "aggressive",
+      "label": "Aggressive CRQC (early fault-tolerant arrival)",
+      "medianCrqcYear": 2032.3,
+      "cdf2030": 0.2219,
+      "cdf2033": 0.5765,
+      "cdf2038": 0.9399,
+      "meanHndlProbability": 0.8212,
+      "maxHndlProbability": 0.9984
+    },
+    {
+      "model": "gri-consensus",
+      "label": "GRI Consensus (Weibull)",
+      "medianCrqcYear": 2037,
+      "cdf2030": 0.0595,
+      "cdf2033": 0.2094,
+      "cdf2038": 0.5754,
+      "meanHndlProbability": 0.4303,
+      "maxHndlProbability": 0.8798
+    },
+    {
+      "model": "conservative",
+      "label": "Conservative CRQC (extended horizon)",
+      "medianCrqcYear": 2041.2,
+      "cdf2030": 0.0213,
+      "cdf2033": 0.0882,
+      "cdf2038": 0.3127,
+      "meanHndlProbability": 0.2263,
+      "maxHndlProbability": 0.6321
+    }
+  ],
+  "oatSensitivity": {
+    "delta": 0.2,
+    "baseMeanScore": 55.4,
+    "baseCritHigh": 39,
+    "baseQri": 23.9,
+    "factors": [
+      {
+        "weight": "quantum",
+        "baseWeight": 0.4,
+        "delta": 0.2,
+        "lowMeanScore": 53,
+        "baseMeanScore": 55.4,
+        "highMeanScore": 57.4,
+        "maxScoreSwing": 2.4,
+        "lowCritHigh": 39,
+        "baseCritHigh": 39,
+        "highCritHigh": 39,
+        "rankStable": true
+      },
+      {
+        "weight": "durability",
+        "baseWeight": 0.2,
+        "delta": 0.2,
+        "lowMeanScore": 56.6,
+        "baseMeanScore": 55.4,
+        "highMeanScore": 54.3,
+        "maxScoreSwing": 1.2,
+        "lowCritHigh": 39,
+        "baseCritHigh": 39,
+        "highCritHigh": 37,
+        "rankStable": false
+      },
+      {
+        "weight": "breadth",
+        "baseWeight": 0.15,
+        "delta": 0.2,
+        "lowMeanScore": 55.9,
+        "baseMeanScore": 55.4,
+        "highMeanScore": 55,
+        "maxScoreSwing": 0.5,
+        "lowCritHigh": 39,
+        "baseCritHigh": 39,
+        "highCritHigh": 39,
+        "rankStable": true
+      },
+      {
+        "weight": "classical",
+        "baseWeight": 0.15,
+        "delta": 0.2,
+        "lowMeanScore": 55.6,
+        "baseMeanScore": 55.4,
+        "highMeanScore": 55.2,
+        "maxScoreSwing": 0.2,
+        "lowCritHigh": 39,
+        "baseCritHigh": 39,
+        "highCritHigh": 39,
+        "rankStable": true
+      },
+      {
+        "weight": "surface",
+        "baseWeight": 0.1,
+        "delta": 0.2,
+        "lowMeanScore": 55.7,
+        "baseMeanScore": 55.4,
+        "highMeanScore": 55.1,
+        "maxScoreSwing": 0.3,
+        "lowCritHigh": 39,
+        "baseCritHigh": 39,
+        "highCritHigh": 39,
+        "rankStable": true
+      }
+    ]
+  },
+  "complianceMatrix": [
+    {
+      "id": "cnsa2",
+      "label": "CNSA 2.0",
+      "authority": "NSA / CISA",
+      "status": "fail",
+      "score": 25,
+      "violationCount": 28,
+      "passedControls": 1,
+      "totalControls": 4
+    },
+    {
+      "id": "nist-2030",
+      "label": "NIST 2030 transition",
+      "authority": "NIST IR 8547",
+      "status": "fail",
+      "score": 0,
+      "violationCount": 37,
+      "passedControls": 0,
+      "totalControls": 4
+    },
+    {
+      "id": "pci-dss",
+      "label": "PCI DSS v4.0",
+      "authority": "PCI SSC",
+      "status": "fail",
+      "score": 40,
+      "violationCount": 18,
+      "passedControls": 2,
+      "totalControls": 5
+    },
+    {
+      "id": "hipaa",
+      "label": "HIPAA Security Rule",
+      "authority": "HHS / OCR",
+      "status": "fail",
+      "score": 0,
+      "violationCount": 38,
+      "passedControls": 0,
+      "totalControls": 4
+    },
+    {
+      "id": "bsi-tr-02102",
+      "label": "BSI TR-02102",
+      "authority": "BSI (Germany)",
+      "status": "fail",
+      "score": 16.7,
+      "violationCount": 39,
+      "passedControls": 1,
+      "totalControls": 6
+    },
+    {
+      "id": "eu-pqc-roadmap",
+      "label": "EU PQC Roadmap",
+      "authority": "European Commission / NIS Cooperation Group",
+      "status": "fail",
+      "score": 20,
+      "violationCount": 52,
+      "passedControls": 1,
+      "totalControls": 5
+    }
+  ]
+}

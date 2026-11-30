@@ -37,8 +37,8 @@ if (json) {
   if (!Array.isArray(json.analysis.summary.sensitivity) || json.analysis.summary.sensitivity.length !== 4) {
     failures.push('summary.sensitivity must contain four CRQC scenarios');
   }
-  if (!Array.isArray(json.analysis.compliance) || json.analysis.compliance.length !== 4) {
-    failures.push('analysis.compliance must contain the four standards');
+  if (!Array.isArray(json.analysis.compliance) || json.analysis.compliance.length !== 6) {
+    failures.push('analysis.compliance must contain all six standards');
   }
   if (!json.analysis.dependencies || !Array.isArray(json.analysis.dependencies.packages)) {
     failures.push('analysis.dependencies.packages is missing');
@@ -83,8 +83,8 @@ if (sarif) {
   if (!Array.isArray(sarif.runs) || sarif.runs.length === 0) failures.push('SARIF has no runs');
   const run = sarif.runs?.[0];
   if (run?.tool?.driver?.name !== 'MOSCA') failures.push('SARIF driver name must be MOSCA');
-  if (!Array.isArray(run?.properties?.compliance) || run.properties.compliance.length !== 4) {
-    failures.push('SARIF run properties must contain the four compliance results');
+  if (!Array.isArray(run?.properties?.compliance) || run.properties.compliance.length !== 6) {
+    failures.push('SARIF run properties must contain all six compliance results');
   }
   for (const result of run?.results || []) {
     if (!result.ruleId?.startsWith('mosca/')) failures.push(`SARIF ruleId ${result.ruleId} lacks the mosca/ prefix`);

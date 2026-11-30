@@ -71,8 +71,9 @@ export function* children(buf, node) {
   while (p < node.valueEnd) {
     const child = readTLV(buf, p);
     yield child;
-    p = child.end;
-    if (child.length === 0 && child.end === p) break;
+    const next = child.end;
+    if (next <= p) break;
+    p = next;
   }
 }
 

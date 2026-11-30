@@ -46,14 +46,14 @@ what makes the tool auditable and the tests fast.
 | `src/cli.js` | Command grammar, output orchestration, exit codes |
 | `src/index.js` | `scan()` pipeline and `exitCode()` |
 | `src/config.js` | Defaults, scenarios, merge, data-class matching |
-| `src/rules/algorithms.js` | 92-entry algorithm registry, aliases, replacements |
-| `src/rules/source.js` | 148 source rules across 16 languages |
+| `src/rules/algorithms.js` | 100-entry algorithm registry (including FrodoKEM, Classic McEliece, XMSS, LMS), aliases, replacements |
+| `src/rules/source.js` | 156 source rules across 16 languages (including verified PQC API positive controls) |
 | `src/rules/config.js` | 62 rules for IaC, edge proxies, nginx, Apache, sshd, OpenSSL, Java, Kubernetes |
 | `src/rules/crypto-packages.js` | Curated cryptographic package intelligence |
 | `src/scan/source.js` | Walker integration, comment stripping, match → finding |
 | `src/scan/constants.js` | Single-assignment constant propagation into crypto APIs |
 | `src/scan/config.js` | Config-file detection and rule application |
-| `src/scan/artifacts.js` | PEM, DER, JWK/JWKS, OpenSSH and `authorized_keys` metadata |
+| `src/scan/artifacts.js` | PEM, DER, PKCS#10 CSR, JWK/JWKS, compact JOSE/JWT, OpenSSH and `authorized_keys` metadata |
 | `src/scan/deps.js` | Eight lockfile parsers and package → finding mapping |
 | `src/net/clienthello.js` | Raw TLS ClientHello builder and ServerHello parser (TLS and QUIC) |
 | `src/net/x509.js` | Dependency-free DER/X.509 parser |
@@ -64,9 +64,11 @@ what makes the tool auditable and the tests fast.
 | `src/net/starttls.js` | SMTP, IMAP, POP3, PostgreSQL and LDAP STARTTLS upgrades |
 | `src/net/quic.js` | RFC 9001 Initial packet protection and QUIC response parsing |
 | `src/net/ikev2.js` | IKE_SA_INIT with RFC 9370 ADDKE transforms |
-| `src/analysis/risk.js` | Mosca inequality, scoring, aggregates, unique-site effort, sensitivity, roadmap |
+| `src/analysis/risk.js` | Mosca inequality, scoring, aggregates, unique-site effort, sensitivity, stochastic curve, roadmap |
+| `src/analysis/stochastic.js` | Weibull CRQC arrival CDF/PDF, per-item `P_HNDL`, estate exposure curves, OAT weight sensitivity |
 | `src/analysis/baseline.js` | Stable fingerprints, baseline build/load/apply, diff status |
-| `src/analysis/compliance.js` | CNSA 2.0, NIST 2030, PCI DSS and HIPAA controls |
+| `src/analysis/compliance.js` | CNSA 2.0, NIST 2030, PCI DSS, HIPAA, German BSI TR-02102 and EU PQC Roadmap controls |
+| `src/evaluation.js` | Ground-truth corpus evaluation, throughput benchmark, sensitivity & `booktabs` LaTeX generator |
 | `src/benchmark.js` | Sector benchmark engine, injected probes, HNDL by data lifetime |
 | `src/fix.js` | Fix planner, safe literal swaps, unified diff, advisories |
 | `src/report/terminal.js` | ANSI terminal report |

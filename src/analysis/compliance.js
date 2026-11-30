@@ -6,12 +6,14 @@
  * different question: "does this estate meet the standard we are certified
  * against, and if not, which line fails?".
  *
- * This module maps enriched findings onto four concrete regimes:
+ * This module maps enriched findings onto six concrete regimes:
  *
- *   cnsa2       NSA/CISA CNSA 2.0 (ML-KEM/ML-DSA, AES-256, SHA-384)
- *   nist-2030   NIST IR 8547 transition (RSA/ECC deprecated by 2030)
- *   pci-dss     PCI DSS v4.0 cryptography requirements (TLS 1.2+, no RC4/3DES)
- *   hipaa       HIPAA Security Rule encryption safeguards for ePHI
+ *   cnsa2           NSA/CISA CNSA 2.0 (ML-KEM/ML-DSA, AES-256, SHA-384)
+ *   nist-2030       NIST IR 8547 transition (RSA/ECC deprecated by 2030)
+ *   pci-dss         PCI DSS v4.0 cryptography requirements (TLS 1.2+, no RC4/3DES)
+ *   hipaa           HIPAA Security Rule encryption safeguards for ePHI
+ *   bsi-tr-02102    German BSI TR-02102-1/-2 (3000-bit RSA floor, hybrid PQC)
+ *   eu-pqc-roadmap  European Commission PQC Coordinated Implementation Roadmap
  *
  * Every control is a predicate over the unified finding stream. That keeps
  * the gate explainable: each failure names the finding, algorithm and
@@ -49,6 +51,12 @@ function isSmallRsa(item) {
   if (item.positive) return false;
   const match = /^rsa-(\d+)$/.exec(item.algorithm || '');
   return Boolean(match && Number(match[1]) < 2048);
+}
+
+function isBelowBsiRsa(item) {
+  if (item.positive) return false;
+  const match = /^rsa-(\d+)$/.exec(item.algorithm || '');
+  return Boolean(match && Number(match[1]) < 3000);
 }
 
 function isConfidentialityExposure(item) {
@@ -259,6 +267,124 @@ export const COMPLIANCE_STANDARDS = {
       },
     ],
   },
+
+  'bsi-tr-02102': {
+    id: 'bsi-tr-02102',
+    label: 'BSI TR-02102',
+    authority: 'BSI (Germany)',
+    deadline: 'RSA < 3000-bit deprecated after 2025; hybrid PQC transition active; critical PQC migration by 2030',
+    description:
+      'German Federal Office for Information Security (BSI) Technical Guideline TR-02102-1/-2. Mandates a 3000-bit RSA floor, prohibits legacy TLS/SSL and broken hashes/ciphers, and specifies hybrid PQC key exchange (ML-KEM, FrodoKEM, Classic McEliece) and PQC signatures.',
+    controls: [
+      {
+        id: 'bsi-tls-protocol',
+        label: 'TLS 1.2 or TLS 1.3 only (BSI TR-02102-2)',
+        requirement: 'SSLv2, SSLv3, TLS 1.0 and TLS 1.1 are not permitted.',
+        remediation: 'Enforce TLS 1.3 (preferred) or TLS 1.2 with PFS-only cipher suites.',
+        severity: 'required',
+        match: isLegacyTls,
+      },
+      {
+        id: 'bsi-hybrid-kex',
+        label: 'Hybrid PQC key exchange on endpoints',
+        requirement: 'Internet-facing TLS, SSH, QUIC and IKEv2 key establishment must migrate to hybrid PQC (ML-KEM, FrodoKEM or Classic McEliece).',
+        remediation: 'Enable X25519MLKEM768 or SecP256r1MLKEM768 on TLS listeners and mlkem768x25519-sha256 on OpenSSH.',
+        severity: 'required',
+        match: (item) => (item.kind === 'endpoint' || item.kind === 'captured-session') && item.primitive === 'key-agreement' && item.quantum === 'broken',
+      },
+      {
+        id: 'bsi-rsa-3000',
+        label: 'Classical RSA keys are at least 3000 bits',
+        requirement: 'BSI TR-02102-1 sets a 3000-bit minimum for RSA (RSA-2048 is below the 120-bit classical security threshold).',
+        remediation: 'Upgrade RSA-2048/1024/512 keys and certificates to >= 3072-bit RSA during transition and migrate to ML-DSA-65 / ML-KEM-768.',
+        severity: 'required',
+        match: isBelowBsiRsa,
+      },
+      {
+        id: 'bsi-symmetric',
+        label: 'Symmetric encryption excludes DES, 3DES, RC4 and NULL',
+        requirement: 'Only AES (128/192/256) or ChaCha20-Poly1305 are acceptable classically; AES-256 is preferred for long-term confidentiality.',
+        remediation: 'Replace DES, 3DES, RC4 and export ciphers with AES-256-GCM or ChaCha20-Poly1305.',
+        severity: 'required',
+        match: (item) => !item.positive && SYMMETRIC_WEAK.has(item.algorithm),
+      },
+      {
+        id: 'bsi-hash',
+        label: 'Collision-resistant hashing (no MD5 or SHA-1)',
+        requirement: 'BSI TR-02102-1 requires SHA-256, SHA-384, SHA-512 or SHA-3.',
+        remediation: 'Replace MD5 and SHA-1 with SHA-256 or SHA-384 and re-issue affected signatures.',
+        severity: 'required',
+        match: isBrokenHash,
+      },
+      {
+        id: 'bsi-pqc-signatures',
+        label: 'Digital signatures transition to ML-DSA / XMSS / LMS',
+        requirement: 'Long-lived code, firmware and PKI signatures should adopt ML-DSA, SLH-DSA, XMSS or LMS.',
+        remediation: 'Plan dual-signing with ML-DSA-65 or stateful hash-based signatures (XMSS/LMS) for firmware.',
+        severity: 'recommended',
+        match: (item) => !item.positive && item.primitive === 'signature' && item.quantum === 'broken',
+      },
+    ],
+  },
+
+  'eu-pqc-roadmap': {
+    id: 'eu-pqc-roadmap',
+    label: 'EU PQC Roadmap',
+    authority: 'European Commission / NIS Cooperation Group',
+    deadline: 'Inventory by 2026; high-risk infrastructure by 2030; broad transition by 2035',
+    description:
+      'Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography (EU Recommendation 2024/1101). Requires a cryptographic inventory (CBOM), elimination of broken primitives, protection of high-risk HNDL channels by 2030, and demonstrable crypto-agility.',
+    controls: [
+      {
+        id: 'eu-no-broken-crypto',
+        label: 'Eliminate classically broken primitives',
+        requirement: 'Remove MD5, SHA-1, RC4, 3DES, DES, legacy TLS (< 1.2) and sub-2048-bit RSA immediately.',
+        remediation: 'Upgrade legacy hashes, symmetric ciphers, TLS versions and weak RSA keys before PQC rollout.',
+        severity: 'required',
+        match: (item) =>
+          !item.positive &&
+          (isBrokenHash(item) || SYMMETRIC_WEAK.has(item.algorithm) || isLegacyTls(item) || isSmallRsa(item)),
+      },
+      {
+        id: 'eu-high-risk-kex',
+        label: 'High-risk key exchange protected against HNDL',
+        requirement: 'Critical infrastructure transport channels must deploy hybrid PQC key establishment by 2030.',
+        remediation: 'Enable hybrid ML-KEM key exchange across TLS, SSH, QUIC and IKEv2 endpoints.',
+        severity: 'required',
+        match: (item) => (item.kind === 'endpoint' || item.kind === 'captured-session') && item.primitive === 'key-agreement' && item.quantum === 'broken',
+      },
+      {
+        id: 'eu-hndl-exposure',
+        label: 'Long-lived confidential data is not inside the Mosca window',
+        requirement: 'Data whose confidentiality shelf life exceeds CRQC arrival requires urgent transition.',
+        remediation: 'Prioritise confidential data stores and external endpoints violating Mosca’s inequality.',
+        severity: 'required',
+        match: isConfidentialityExposure,
+      },
+      {
+        id: 'eu-signature-transition',
+        label: 'Asymmetric signatures have a PQC migration path',
+        requirement: 'PKI, code signing and identity tokens must migrate from RSA/ECDSA/EdDSA to PQC signatures by 2035.',
+        remediation: 'Introduce ML-DSA-65 or SLH-DSA alongside classical signatures during the transition period.',
+        severity: 'recommended',
+        match: (item) => !item.positive && item.primitive === 'signature' && item.quantum === 'broken',
+      },
+      {
+        id: 'eu-crypto-agility',
+        label: 'Cryptographic agility demonstrated in the estate',
+        requirement: 'An EU PQC transition requires at least one verified PQC capability when classical asymmetric debt exists.',
+        remediation: 'Deploy @noble/post-quantum, liboqs, or hybrid ML-KEM TLS groups to prove upgrade readiness.',
+        severity: 'recommended',
+        match: () => false,
+        evaluate: (items) => {
+          const hasClassicalDebt = items.some(asymmetricQuantumBroken);
+          if (!hasClassicalDebt) return [];
+          const hasPqc = items.some(isPqcControlPresent);
+          return hasPqc ? [] : [{ synthetic: 'eu-crypto-agility', title: 'No PQC capability detected to demonstrate EU transition agility' }];
+        },
+      },
+    ],
+  },
 };
 
 /** All standard ids in display order. */
@@ -269,6 +395,8 @@ export function resolveStandard(id) {
   if (!id) return null;
   const key = String(id).toLowerCase();
   if (key === 'all') return 'all';
+  if (key === 'bsi') return 'bsi-tr-02102';
+  if (key === 'eu') return 'eu-pqc-roadmap';
   return COMPLIANCE_STANDARDS[key] ? key : null;
 }
 

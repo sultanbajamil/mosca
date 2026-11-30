@@ -1,0 +1,3 @@
+[default_conf]
+default_md = sha384
+MinProtocol = TLSv1.3

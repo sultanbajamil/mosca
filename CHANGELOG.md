@@ -6,6 +6,57 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-11-30
+
+Adds stochastic Weibull HNDL modelling, OAT weight sensitivity analysis, BSI
+TR-02102 and EU PQC Roadmap compliance gates, conservative PQC algorithms,
+PKCS#10 CSR and compact JOSE/JWT header inspection, positive PQC API rules,
+the `mosca eval` ground-truth evaluation suite with LaTeX table export, and
+an expanded 76-target benchmark. Zero runtime dependencies preserved.
+
+### Added
+
+- **Stochastic Weibull Mosca risk model** (`src/analysis/stochastic.js`,
+  exported as `mosca-pqc/stochastic`). Models CRQC arrival $Z$ via GRI-calibrated
+  Weibull distributions (`gri-consensus`, `aggressive`, `conservative`),
+  attaches per-finding $P_{\text{HNDL}}$ and 2026-2045 exposure curves
+  (`summary.stochastic`), and implements one-at-a-time ($\pm 20\%$ OAT) weight
+  sensitivity (`oatWeightSensitivity()`).
+- **Interactive Stochastic Curve in HTML report** (`src/report/html.js`).
+  Self-contained inline SVG plotting CRQC arrival CDF $P(Z \le t)$ vs. estate
+  exposure across 2026-2045, synchronised with the CRQC slider.
+- **BSI TR-02102 and EU PQC Roadmap gates** (`src/analysis/compliance.js`).
+  - `bsi-tr-02102` (BSI TR-02102-1/-2): enforces the 3000-bit classical RSA
+    minimum, TLS 1.2/1.3, hybrid PQC key exchange, strong symmetric/hash
+    hygiene, and PQC signature readiness.
+  - `eu-pqc-roadmap` (EU Recommendation 2024/1101): enforces elimination of
+    classically broken crypto, hybrid KEX on critical channels, HNDL mitigation,
+    signature transition, and demonstrable crypto-agility.
+- **Conservative PQC algorithm registry** (`src/rules/algorithms.js`). Adds
+  `frodokem-640`, `frodokem-976`, `frodokem-1344`, `classic-mceliece`, `xmss`,
+  `lms`, `secp256r1mlkem768`, and `secp384r1mlkem1024`.
+- **Expanded artefact & source detection** (`src/scan/artifacts.js`,
+  `src/rules/source.js`, `src/scan/source.js`). Adds PKCS#10 CSR parsing
+  (`parseCsrAlgorithm`), metadata-only compact JWS/JWT header inspection
+  (`scanJoseContent`), PQC API positive controls (`js-pqc-noble`,
+  `py-oqs-pqc`, `java-pqc-kem`, `go-pqc-mlkem`), Python `from Crypto.Cipher`
+  short-form cipher detection, and Go `rsa.GenerateKey` bit-size extraction.
+- **Evaluation harness & LaTeX export** (`src/evaluation.js`,
+  `scripts/run-evaluation.js`, `mosca eval`, `evaluation/ground-truth.json`).
+  Measures confusion matrix, Precision, Recall, F1, FPR, throughput, OAT
+  sensitivity, and emits `evaluation/results.json` and `evaluation/tables.tex`.
+- **Expanded benchmark targets** (`benchmarks/targets.json`). Adds 7 targets
+  (BSI, TU Munich, RWTH Aachen, KIT Karlsruhe, TU Darmstadt, SAP, Deutsche Bank)
+  for 76 targets total across 10 sectors.
+- **Evaluation docs and citation metadata**: `CITATION.cff` and
+  `docs/EVALUATION.md`.
+
+### Changed
+
+- Version bumped to `4.0.0`; `action.yml`, `scripts/validate-artifacts.js`,
+  `docs/METHODOLOGY.md`, `docs/ARCHITECTURE.md`, and `README.md` updated for
+  the six compliance gates and stochastic HNDL model.
+
 ## [3.1.0] — 2026-11-10
 
 The evidence edition: passive capture harvesting, a replayable global benchmark

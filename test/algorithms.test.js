@@ -84,6 +84,14 @@ test('replacementFor respects how the primitive is used', () => {
   assert.equal(replacementFor(ALGORITHMS.ecdh, 'key-agreement'), 'x25519mlkem768');
   assert.equal(replacementFor(ALGORITHMS.ed25519, 'signature'), 'ml-dsa-65');
   assert.equal(replacementFor(ALGORITHMS['ml-kem-768'], 'pke'), 'ml-kem-768');
+  assert.equal(replacementFor(ALGORITHMS['frodokem-976'], 'pke'), 'frodokem-976');
+  assert.equal(replacementFor(ALGORITHMS['classic-mceliece'], 'key-agreement'), 'classic-mceliece');
+  assert.equal(replacementFor(ALGORITHMS.xmss, 'signature'), 'xmss');
+  assert.equal(replacementFor(ALGORITHMS.lms, 'signature'), 'lms');
+  assert.equal(replacementFor(ALGORITHMS.secp256r1mlkem768, 'key-agreement'), 'secp256r1mlkem768');
+  assert.equal(lookup('FrodoKEM-976').id, 'frodokem-976');
+  assert.equal(lookup('HSS-LMS').id, 'lms');
+  assert.equal(lookup('P256-MLKEM768').id, 'secp256r1mlkem768');
   assert.equal(replacementFor(ALGORITHMS.unknown, 'pke'), null);
 });
 

@@ -1,10 +1,10 @@
 {
   "title": "The State of Post-Quantum Readiness",
   "subtitle": "A benchmark of what publicly reachable endpoints actually negotiate, sector by sector, measured against how long each sector's data must stay secret.",
-  "generatedAt": "2026-11-10T01:47:24.049Z",
+  "generatedAt": "2026-11-30T20:02:20.931Z",
   "currentYear": 2026,
   "crqcYear": 2033,
-  "toolVersion": "3.1.0",
+  "toolVersion": "4.0.0",
   "targets": [
     {
       "name": "Airbus",
@@ -204,6 +204,38 @@
       "sector": "finance",
       "sectorName": "Finance",
       "dataLifetimeYears": 10,
+      "sshProbe": false,
+      "tls": {
+        "reachable": true,
+        "error": null,
+        "protocol": "TLS 1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "X25519MLKEM768",
+        "groupLabel": "X25519+ML-KEM-768",
+        "hybrid": true,
+        "serverPrefersHybrid": true,
+        "legacyTls": []
+      },
+      "ssh": {
+        "reachable": false,
+        "error": "SSH not probed",
+        "banner": null,
+        "software": null,
+        "hybrid": false,
+        "hybridAlgorithm": null,
+        "agreedKex": null,
+        "kexAlgorithms": [],
+        "hostKeyAlgorithms": [],
+        "encryption": [],
+        "macs": []
+      }
+    },
+    {
+      "name": "BSI (Germany)",
+      "host": "bsi.bund.de",
+      "sector": "government",
+      "sectorName": "Government",
+      "dataLifetimeYears": 25,
       "sshProbe": false,
       "tls": {
         "reachable": true,
@@ -615,38 +647,6 @@
       }
     },
     {
-      "name": "Microsoft",
-      "host": "microsoft.com",
-      "sector": "technology",
-      "sectorName": "Technology",
-      "dataLifetimeYears": 7,
-      "sshProbe": false,
-      "tls": {
-        "reachable": true,
-        "error": null,
-        "protocol": "TLS 1.3",
-        "cipher": "TLS_AES_256_GCM_SHA384",
-        "group": "X25519MLKEM768",
-        "groupLabel": "X25519+ML-KEM-768",
-        "hybrid": true,
-        "serverPrefersHybrid": true,
-        "legacyTls": []
-      },
-      "ssh": {
-        "reachable": false,
-        "error": "SSH not probed",
-        "banner": null,
-        "software": null,
-        "hybrid": false,
-        "hybridAlgorithm": null,
-        "agreedKex": null,
-        "kexAlgorithms": [],
-        "hostKeyAlgorithms": [],
-        "encryption": [],
-        "macs": []
-      }
-    },
-    {
       "name": "Microsoft Azure",
       "host": "azure.microsoft.com",
       "sector": "cloud",
@@ -844,6 +844,38 @@
       "sector": "healthcare",
       "sectorName": "Healthcare",
       "dataLifetimeYears": 25,
+      "sshProbe": false,
+      "tls": {
+        "reachable": true,
+        "error": null,
+        "protocol": "TLS 1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "X25519MLKEM768",
+        "groupLabel": "X25519+ML-KEM-768",
+        "hybrid": true,
+        "serverPrefersHybrid": true,
+        "legacyTls": []
+      },
+      "ssh": {
+        "reachable": false,
+        "error": "SSH not probed",
+        "banner": null,
+        "software": null,
+        "hybrid": false,
+        "hybridAlgorithm": null,
+        "agreedKex": null,
+        "kexAlgorithms": [],
+        "hostKeyAlgorithms": [],
+        "encryption": [],
+        "macs": []
+      }
+    },
+    {
+      "name": "SAP",
+      "host": "sap.com",
+      "sector": "technology",
+      "sectorName": "Technology",
+      "dataLifetimeYears": 7,
       "sshProbe": false,
       "tls": {
         "reachable": true,
@@ -1354,8 +1386,8 @@
         "error": null,
         "protocol": "TLS 1.2",
         "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
-        "group": "secp256r1",
-        "groupLabel": "P-256",
+        "group": null,
+        "groupLabel": null,
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -1482,8 +1514,8 @@
         "error": null,
         "protocol": "TLS 1.2",
         "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
-        "group": "secp256r1",
-        "groupLabel": "P-256",
+        "group": null,
+        "groupLabel": null,
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -1514,8 +1546,40 @@
         "error": null,
         "protocol": "TLS 1.2",
         "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
-        "group": "x25519",
-        "groupLabel": "X25519",
+        "group": null,
+        "groupLabel": null,
+        "hybrid": false,
+        "serverPrefersHybrid": false,
+        "legacyTls": []
+      },
+      "ssh": {
+        "reachable": false,
+        "error": "SSH not probed",
+        "banner": null,
+        "software": null,
+        "hybrid": false,
+        "hybridAlgorithm": null,
+        "agreedKex": null,
+        "kexAlgorithms": [],
+        "hostKeyAlgorithms": [],
+        "encryption": [],
+        "macs": []
+      }
+    },
+    {
+      "name": "Deutsche Bank",
+      "host": "deutsche-bank.de",
+      "sector": "finance",
+      "sectorName": "Finance",
+      "dataLifetimeYears": 10,
+      "sshProbe": false,
+      "tls": {
+        "reachable": true,
+        "error": null,
+        "protocol": "TLS 1.2",
+        "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+        "group": "secp256r1",
+        "groupLabel": "P-256",
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -1546,8 +1610,8 @@
         "error": null,
         "protocol": "TLS 1.2",
         "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
-        "group": "x25519",
-        "groupLabel": "X25519",
+        "group": null,
+        "groupLabel": null,
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -1651,8 +1715,8 @@
       "ssh": {
         "reachable": true,
         "error": null,
-        "banner": "SSH-2.0-c422e3f1",
-        "software": "c422e3f1",
+        "banner": "SSH-2.0-9f8779a8",
+        "software": "9f8779a8",
         "hybrid": true,
         "hybridAlgorithm": "mlkem768x25519-sha256",
         "agreedKex": "mlkem768x25519-sha256",
@@ -1699,38 +1763,6 @@
         "cipher": "TLS_AES_128_GCM_SHA256",
         "group": "x25519",
         "groupLabel": "X25519",
-        "hybrid": false,
-        "serverPrefersHybrid": false,
-        "legacyTls": []
-      },
-      "ssh": {
-        "reachable": false,
-        "error": "SSH not probed",
-        "banner": null,
-        "software": null,
-        "hybrid": false,
-        "hybridAlgorithm": null,
-        "agreedKex": null,
-        "kexAlgorithms": [],
-        "hostKeyAlgorithms": [],
-        "encryption": [],
-        "macs": []
-      }
-    },
-    {
-      "name": "HSBC",
-      "host": "hsbc.com",
-      "sector": "finance",
-      "sectorName": "Finance",
-      "dataLifetimeYears": 10,
-      "sshProbe": false,
-      "tls": {
-        "reachable": true,
-        "error": null,
-        "protocol": "TLS 1.2",
-        "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
-        "group": "secp256r1",
-        "groupLabel": "P-256",
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -1814,6 +1846,38 @@
       }
     },
     {
+      "name": "KIT Karlsruhe",
+      "host": "kit.edu",
+      "sector": "education",
+      "sectorName": "Education",
+      "dataLifetimeYears": 15,
+      "sshProbe": false,
+      "tls": {
+        "reachable": true,
+        "error": null,
+        "protocol": "TLS 1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "x25519",
+        "groupLabel": "X25519",
+        "hybrid": false,
+        "serverPrefersHybrid": false,
+        "legacyTls": []
+      },
+      "ssh": {
+        "reachable": false,
+        "error": "SSH not probed",
+        "banner": null,
+        "software": null,
+        "hybrid": false,
+        "hybridAlgorithm": null,
+        "agreedKex": null,
+        "kexAlgorithms": [],
+        "hostKeyAlgorithms": [],
+        "encryption": [],
+        "macs": []
+      }
+    },
+    {
       "name": "Mastercard",
       "host": "mastercard.com",
       "sector": "finance",
@@ -1825,8 +1889,8 @@
         "error": null,
         "protocol": "TLS 1.2",
         "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
-        "group": "secp256r1",
-        "groupLabel": "P-256",
+        "group": null,
+        "groupLabel": null,
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -1859,6 +1923,38 @@
         "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
         "group": "secp256r1",
         "groupLabel": "P-256",
+        "hybrid": false,
+        "serverPrefersHybrid": false,
+        "legacyTls": []
+      },
+      "ssh": {
+        "reachable": false,
+        "error": "SSH not probed",
+        "banner": null,
+        "software": null,
+        "hybrid": false,
+        "hybridAlgorithm": null,
+        "agreedKex": null,
+        "kexAlgorithms": [],
+        "hostKeyAlgorithms": [],
+        "encryption": [],
+        "macs": []
+      }
+    },
+    {
+      "name": "Microsoft",
+      "host": "microsoft.com",
+      "sector": "technology",
+      "sectorName": "Technology",
+      "dataLifetimeYears": 7,
+      "sshProbe": false,
+      "tls": {
+        "reachable": true,
+        "error": null,
+        "protocol": "TLS 1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": null,
+        "groupLabel": null,
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -1953,8 +2049,40 @@
         "error": null,
         "protocol": "TLS 1.2",
         "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
-        "group": "secp256r1",
-        "groupLabel": "P-256",
+        "group": null,
+        "groupLabel": null,
+        "hybrid": false,
+        "serverPrefersHybrid": false,
+        "legacyTls": []
+      },
+      "ssh": {
+        "reachable": false,
+        "error": "SSH not probed",
+        "banner": null,
+        "software": null,
+        "hybrid": false,
+        "hybridAlgorithm": null,
+        "agreedKex": null,
+        "kexAlgorithms": [],
+        "hostKeyAlgorithms": [],
+        "encryption": [],
+        "macs": []
+      }
+    },
+    {
+      "name": "RWTH Aachen",
+      "host": "rwth-aachen.de",
+      "sector": "education",
+      "sectorName": "Education",
+      "dataLifetimeYears": 15,
+      "sshProbe": false,
+      "tls": {
+        "reachable": true,
+        "error": null,
+        "protocol": "TLS 1.2",
+        "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+        "group": "secp384r1",
+        "groupLabel": "P-384",
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -2017,8 +2145,8 @@
         "error": null,
         "protocol": "TLS 1.2",
         "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
-        "group": "secp256r1",
-        "groupLabel": "P-256",
+        "group": null,
+        "groupLabel": null,
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -2115,6 +2243,70 @@
         "cipher": "TLS_AES_128_GCM_SHA256",
         "group": "x25519",
         "groupLabel": "X25519",
+        "hybrid": false,
+        "serverPrefersHybrid": false,
+        "legacyTls": []
+      },
+      "ssh": {
+        "reachable": false,
+        "error": "SSH not probed",
+        "banner": null,
+        "software": null,
+        "hybrid": false,
+        "hybridAlgorithm": null,
+        "agreedKex": null,
+        "kexAlgorithms": [],
+        "hostKeyAlgorithms": [],
+        "encryption": [],
+        "macs": []
+      }
+    },
+    {
+      "name": "TU Darmstadt",
+      "host": "tu-darmstadt.de",
+      "sector": "education",
+      "sectorName": "Education",
+      "dataLifetimeYears": 15,
+      "sshProbe": false,
+      "tls": {
+        "reachable": true,
+        "error": null,
+        "protocol": "TLS 1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "group": "x25519",
+        "groupLabel": "X25519",
+        "hybrid": false,
+        "serverPrefersHybrid": false,
+        "legacyTls": []
+      },
+      "ssh": {
+        "reachable": false,
+        "error": "SSH not probed",
+        "banner": null,
+        "software": null,
+        "hybrid": false,
+        "hybridAlgorithm": null,
+        "agreedKex": null,
+        "kexAlgorithms": [],
+        "hostKeyAlgorithms": [],
+        "encryption": [],
+        "macs": []
+      }
+    },
+    {
+      "name": "TU Munich (TUM)",
+      "host": "tum.de",
+      "sector": "education",
+      "sectorName": "Education",
+      "dataLifetimeYears": 15,
+      "sshProbe": false,
+      "tls": {
+        "reachable": true,
+        "error": null,
+        "protocol": "TLS 1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": null,
+        "groupLabel": null,
         "hybrid": false,
         "serverPrefersHybrid": false,
         "legacyTls": []
@@ -2238,7 +2430,39 @@
       "sshProbe": false,
       "tls": {
         "reachable": false,
-        "error": "connect ECONNREFUSED 204.74.99.103:443",
+        "error": "read ECONNRESET",
+        "protocol": null,
+        "cipher": null,
+        "group": null,
+        "groupLabel": null,
+        "hybrid": false,
+        "serverPrefersHybrid": false,
+        "legacyTls": []
+      },
+      "ssh": {
+        "reachable": false,
+        "error": "SSH not probed",
+        "banner": null,
+        "software": null,
+        "hybrid": false,
+        "hybridAlgorithm": null,
+        "agreedKex": null,
+        "kexAlgorithms": [],
+        "hostKeyAlgorithms": [],
+        "encryption": [],
+        "macs": []
+      }
+    },
+    {
+      "name": "HSBC",
+      "host": "hsbc.com",
+      "sector": "finance",
+      "sectorName": "Finance",
+      "dataLifetimeYears": 10,
+      "sshProbe": false,
+      "tls": {
+        "reachable": false,
+        "error": "handshake timed out after 4000ms",
         "protocol": null,
         "cipher": null,
         "group": null,

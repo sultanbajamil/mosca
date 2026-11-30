@@ -228,6 +228,20 @@ const javascript = [
     primitive: 'kdf',
     confidence: 'medium',
   },
+  {
+    id: 'js-pqc-noble',
+    re: /\b(ml_kem(?:512|768|1024)|ml_dsa(?:44|65|87)|slh_dsa_sha2_(?:128|192|256)[sf])\.(?:keygen|encapsulate|decapsulate|sign|verify)\s*\(/g,
+    algo: (m) => {
+      const raw = norm(m[1]);
+      if (raw.startsWith('ml-kem')) return `ml-kem-${raw.replace(/^ml-kem-?/, '')}`;
+      if (raw.startsWith('ml-dsa')) return `ml-dsa-${raw.replace(/^ml-dsa-?/, '')}`;
+      return raw.replace('slh-dsa-sha2-', 'slh-dsa-');
+    },
+    primitive: (m) => (m[1].startsWith('ml_kem') ? 'key-agreement' : 'signature'),
+    confidence: 'high',
+    positive: true,
+    note: 'Verified post-quantum primitive (@noble/post-quantum).',
+  },
 ];
 
 const typescript = javascript;
@@ -270,6 +284,13 @@ const python = [
     id: 'py-crypto-cipher',
     re: /(?:Crypto|Cryptodome)\.Cipher\.(AES|DES|DES3|ARC4|Blowfish)\.new/gi,
     algo: (m) => norm(m[1]),
+    primitive: 'symmetric',
+    confidence: 'high',
+  },
+  {
+    id: 'py-crypto-cipher-short',
+    re: /\b(DES|DES3|ARC4|Blowfish)\.new\s*\(/g,
+    algo: (m) => (m[1].toUpperCase() === 'DES3' ? '3des' : norm(m[1])),
     primitive: 'symmetric',
     confidence: 'high',
   },
@@ -355,6 +376,15 @@ const python = [
     primitive: 'symmetric',
     confidence: 'low',
   },
+  {
+    id: 'py-oqs-pqc',
+    re: /\boqs\.(KeyEncapsulation|Signature)\(\s*['"]([^'"]+)['"]/g,
+    algo: (m) => norm(m[2]),
+    primitive: (m) => (m[1] === 'KeyEncapsulation' ? 'key-agreement' : 'signature'),
+    confidence: 'high',
+    positive: true,
+    note: 'Verified post-quantum primitive via liboqs-python.',
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -423,6 +453,15 @@ const java = [
     confidence: 'high',
   },
   {
+    id: 'java-pqc-kem',
+    re: /\bKEM\.getInstance\(\s*"(ML-KEM(?:-(?:512|768|1024))?)"/g,
+    algo: (m) => (m[1].includes('-') && /\d/.test(m[1]) ? norm(m[1]) : 'ml-kem-768'),
+    primitive: 'key-agreement',
+    confidence: 'high',
+    positive: true,
+    note: 'Verified Java KEM post-quantum API.',
+  },
+  {
     id: 'java-mac',
     re: /Mac\.getInstance\(\s*"(HmacMD5|HmacSHA1|HmacSHA256|HmacSHA512)"\s*\)/g,
     algo: (m) => `hmac-${norm(m[1].replace('Hmac', ''))}`,
@@ -477,10 +516,11 @@ const kotlin = java;
 const go = [
   {
     id: 'go-rsa-generate',
-    re: /rsa\.Generate(?:MultiPrime)?Key\s*\(/g,
+    re: /rsa\.Generate(?:MultiPrime)?Key\s*\([^,)]*(?:,\s*(\d{3,5}))?/g,
     algo: 'rsa',
     primitive: 'pke',
     confidence: 'high',
+    bits: (m) => (m[1] ? Number(m[1]) : undefined),
   },
   {
     id: 'go-ecdsa-generate',
@@ -553,6 +593,21 @@ const go = [
     },
     primitive: 'signature',
     confidence: 'high',
+  },
+  {
+    id: 'go-pqc-mlkem',
+    re: /\b(mlkem\.(?:NewDecapsulationKey|GenerateKey)(?:768|1024)|mldsa(?:44|65|87)\.GenerateKey)\s*\(/g,
+    algo: (m) => {
+      if (m[1].includes('1024')) return 'ml-kem-1024';
+      if (m[1].includes('768')) return 'ml-kem-768';
+      if (m[1].includes('mldsa44')) return 'ml-dsa-44';
+      if (m[1].includes('mldsa87')) return 'ml-dsa-87';
+      return 'ml-dsa-65';
+    },
+    primitive: (m) => (m[1].startsWith('mlkem') ? 'key-agreement' : 'signature'),
+    confidence: 'high',
+    positive: true,
+    note: 'Verified Go post-quantum cryptography call.',
   },
 ];
 

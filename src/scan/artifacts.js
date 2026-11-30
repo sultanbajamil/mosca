@@ -19,6 +19,7 @@ import {
   parseCertificate,
   parseSubjectPublicKeyInfo,
   parsePkcs1RsaPublicKey,
+  sigAlgFromOid,
   readTLV,
   children,
   decodeOID,
@@ -300,6 +301,9 @@ function scanPem(content, rel, findings) {
             { rel, line, format: 'PEM', source: path.basename(rel) },
           ),
         );
+      } else if (label === 'CERTIFICATE REQUEST' || label === 'NEW CERTIFICATE REQUEST') {
+        const csr = parseCsrAlgorithm(der);
+        if (csr) findings.push(csrFinding(csr, { rel, line, format: 'PEM', source: path.basename(rel) }));
       } else if (label === 'OPENSSH PRIVATE KEY') {
         const info = parseOpenSshPrivateKey(der);
         if (info) {
@@ -316,6 +320,136 @@ function scanPem(content, rel, findings) {
       // A malformed or unsupported PEM block is not a finding.
     }
   }
+}
+
+/**
+ * Parse a PKCS#10 Certificate Signing Request (RFC 2986) for public key and
+ * signature algorithm metadata.
+ * @param {Buffer} der
+ */
+export function parseCsrAlgorithm(der) {
+  const root = readTLV(der, 0);
+  if (root.tag !== TAG.SEQUENCE) return null;
+  const rootKids = [...children(der, root)];
+  if (rootKids.length < 2) return null;
+  const cri = rootKids[0];
+  const sigAlgNode = rootKids[1];
+  if (cri.tag !== TAG.SEQUENCE || sigAlgNode.tag !== TAG.SEQUENCE) return null;
+  const criKids = [...children(der, cri)];
+  if (criKids.length < 3) return null;
+  const spkiNode = criKids[2];
+  const spki = parseSubjectPublicKeyInfo(der.subarray(spkiNode.start, spkiNode.end));
+  const sigKids = [...children(der, sigAlgNode)];
+  const sigOid = sigKids[0] && sigKids[0].tag === TAG.OID ? decodeOID(der, sigKids[0]) : null;
+  const sig = sigOid ? sigAlgFromOid(sigOid) : null;
+  const algorithm =
+    spki.algorithm === 'rsa' && spki.bits ? rsaVariant(spki.bits).id : spki.algorithm || 'unknown';
+  return {
+    algorithm,
+    label: spki.algorithmName || lookup(algorithm).label,
+    bits: spki.bits || null,
+    curve: spki.curve || null,
+    signatureAlgorithm: sig?.name || null,
+    signatureAlgoId: sig?.algo || null,
+  };
+}
+
+function csrFinding(info, { rel, line, format, source }) {
+  const bits = info.bits ? ` (${info.bits} bits)` : '';
+  return artifactFinding({
+    rel,
+    line,
+    id: 'artifact-csr',
+    title: `PKCS#10 CSR in ${source} requests ${lookup(info.algorithm).label}${bits}`,
+    algorithm: info.algorithm,
+    primitive: 'signature',
+    format,
+    artifactType: 'csr',
+    evidence: {
+      keyAlgorithm: info.algorithm,
+      keyBits: info.bits,
+      curve: info.curve,
+      signatureAlgorithm: info.signatureAlgorithm,
+    },
+    note: 'Certificate Signing Requests fix the key algorithm for the issued certificate. Transition CSRs to ML-DSA-65 or >= 3072-bit RSA (BSI TR-02102-1) before re-issuance.',
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Compact JOSE / JWS / JWT header inspection (metadata only; never payload)
+// ---------------------------------------------------------------------------
+
+function joseAlgInfo(alg) {
+  const upper = String(alg || '').trim().toUpperCase();
+  if (!upper) return null;
+  if (upper === 'NONE') {
+    // mosca-ignore-next-line -- finding metadata id, not a JWT signing call
+    return { algorithm: 'none', primitive: 'signature', label: 'Unauthenticated JWT (alg=none)' };
+  }
+  if (/^(?:RS|PS)(?:256|384|512)$/.test(upper)) {
+    return { algorithm: 'rsa', primitive: 'signature', label: `RSA JWS (${alg})` };
+  }
+  if (/^ES(?:256|384|512)$/.test(upper)) {
+    return { algorithm: 'ecdsa', primitive: 'signature', label: `ECDSA JWS (${alg})` };
+  }
+  if (upper === 'ES256K') {
+    return { algorithm: 'secp256k1', primitive: 'signature', label: 'secp256k1 JWS (ES256K)' };
+  }
+  if (upper === 'EDDSA') {
+    return { algorithm: 'ed25519', primitive: 'signature', label: 'EdDSA JWS' };
+  }
+  if (/^HS(?:256|384|512)$/.test(upper)) {
+    return { algorithm: 'hmac-sha256', primitive: 'mac', label: `HMAC JWS (${alg})` };
+  }
+  const resolved = lookup(alg);
+  if (resolved.id !== 'unknown') {
+    return { algorithm: resolved.id, primitive: resolved.primitives?.[0] || 'signature', label: resolved.label };
+  }
+  return null;
+}
+
+/**
+ * Inspect a compact JWS/JWT file by decoding ONLY the base64url header
+ * segment (never the payload or signature).
+ * @param {string} content
+ * @param {string} rel
+ */
+export function scanJoseContent(content, rel) {
+  const findings = [];
+  const lines = String(content).split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const token = lines[i].trim();
+    if (!token || token.startsWith('#')) continue;
+    const parts = token.split('.');
+    if (parts.length !== 3 || !parts[0]) continue;
+    try {
+      const b64 = parts[0].replace(/-/g, '+').replace(/_/g, '/');
+      const header = JSON.parse(Buffer.from(b64, 'base64').toString('utf8'));
+      if (!header || typeof header !== 'object' || !header.alg) continue;
+      const info = joseAlgInfo(header.alg);
+      if (!info) continue;
+      findings.push(
+        artifactFinding({
+          rel,
+          line: i + 1,
+          id: 'artifact-jose',
+          title: `JOSE token header in ${path.basename(rel)} uses ${info.label}`,
+          algorithm: info.algorithm,
+          primitive: info.primitive,
+          format: 'JOSE',
+          artifactType: 'jose',
+          evidence: { alg: String(header.alg), typ: header.typ ? String(header.typ) : null, kid: header.kid ? String(header.kid) : null },
+          note:
+            info.algorithm === 'none'
+              ? 'alg=none disables signature verification completely and is classically broken.'
+              : 'Long-lived identity tokens signed with classical asymmetric keys are vulnerable to quantum forgery. Plan migration to ML-DSA-65.',
+        }),
+      );
+    } catch {
+      /* not a valid compact JOSE header */
+    }
+  }
+  return findings;
 }
 
 /**
@@ -502,6 +636,11 @@ export function scanArtifactFile(file, rel) {
   if (ext === '.json') {
     const text = readTextFile(file, MAX_ARTIFACT_BYTES);
     return text == null ? [] : scanJwkContent(text, rel);
+  }
+
+  if (ext === '.jwt' || ext === '.jws' || ext === '.jose') {
+    const text = readTextFile(file, MAX_ARTIFACT_BYTES);
+    return text == null ? [] : scanJoseContent(text, rel);
   }
 
   if (ext === '.der' || ext === '.cer') {

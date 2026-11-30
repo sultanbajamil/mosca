@@ -224,6 +224,30 @@ controls with a predicate over enriched findings:
 | `nist-2030` | No RSA/ECC/DSA/EdDSA after 2030; removal by 2035 |
 | `pci-dss` | TLS ≥ 1.2, no RC4/3DES/DES, RSA ≥ 2048, no MD5/SHA-1, HNDL exposure |
 | `hipaa` | ePHI in transit and at rest, integrity, long-retention HNDL |
+| `bsi-tr-02102` | German BSI TR-02102-1/-2: TLS ≥ 1.2, hybrid PQC KEX, RSA ≥ 3000 bits, no DES/3DES/RC4, no MD5/SHA-1, PQC signatures |
+| `eu-pqc-roadmap` | European Commission 2024/1101: eliminate broken primitives, hybrid KEX on critical channels, HNDL mitigation, crypto-agility |
+
+## 7f. Stochastic Weibull CRQC model & OAT sensitivity
+
+Because the CRQC arrival year $Z$ is uncertain, v4.0.0 augments the deterministic threshold check with a continuous **Weibull CRQC arrival model** (`src/analysis/stochastic.js`) calibrated to Global Risk Institute (GRI) expert elicitations:
+
+```
+F_Z(t) = P(Z ≤ t) = 1 − exp( −(max(0, t − t0) / λ)^k )
+```
+
+| Model | $t_0$ | $\lambda$ | $k$ | Median CRQC Year |
+| --- | ---: | ---: | ---: | ---: |
+| `aggressive` | 2026 | 7.5 | 2.2 | 2032.3 |
+| `gri-consensus` (default) | 2026 | 12.8 | 2.4 | 2037.0 |
+| `conservative` | 2026 | 17.5 | 2.6 | 2041.2 |
+
+Each non-safe finding receives a continuous HNDL breach probability:
+
+```
+P_HNDL = F_Z(anchorYear + shelfLife + migrationLeadTime)
+```
+
+To verify that prioritisation is not an artefact of arbitrary scoring weights, `oatWeightSensitivity()` perturbs each of the five risk weights (`quantum`, `durability`, `breadth`, `classical`, `surface`) one-at-a-time by $\pm 20\%$ (re-normalising $\sum w_i = 1$) and reports mean-score swing and severity-band stability.
 
 A control is `pass` when no finding violates it, `fail` when one or more do,
 and `partial` when violations are limited to non-production surfaces. The

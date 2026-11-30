@@ -37,8 +37,8 @@ function finding(overrides = {}) {
 const control = (result, id) => result.controls.find((c) => c.id === id);
 const analyseFindings = (findings) => analyse({ findings, config, now: NOW });
 
-test('the four standards are registered with unique controls', () => {
-  assert.deepEqual(COMPLIANCE_IDS, ['cnsa2', 'nist-2030', 'pci-dss', 'hipaa']);
+test('the six standards are registered with unique controls', () => {
+  assert.deepEqual(COMPLIANCE_IDS, ['cnsa2', 'nist-2030', 'pci-dss', 'hipaa', 'bsi-tr-02102', 'eu-pqc-roadmap']);
   for (const id of COMPLIANCE_IDS) {
     const standard = COMPLIANCE_STANDARDS[id];
     assert.equal(standard.id, id);
@@ -83,6 +83,17 @@ test('a vulnerable estate fails every standard on named controls', () => {
   assert.equal(control(hipaa, 'hipaa-transit').status, 'fail');
   assert.equal(control(hipaa, 'hipaa-at-rest').status, 'fail');
   assert.equal(control(hipaa, 'hipaa-integrity').status, 'fail');
+
+  const bsi = evaluateCompliance(analysis, 'bsi-tr-02102');
+  assert.equal(control(bsi, 'bsi-tls-protocol').status, 'fail');
+  assert.equal(control(bsi, 'bsi-rsa-3000').status, 'fail');
+  assert.equal(control(bsi, 'bsi-symmetric').status, 'fail');
+  assert.equal(control(bsi, 'bsi-hash').status, 'fail');
+
+  const eu = evaluateCompliance(analysis, 'eu-pqc-roadmap');
+  assert.equal(control(eu, 'eu-no-broken-crypto').status, 'fail');
+  assert.equal(control(eu, 'eu-signature-transition').status, 'fail');
+  assert.equal(control(eu, 'eu-crypto-agility').status, 'fail');
 });
 
 test('a clean post-quantum estate passes all four gates', () => {
@@ -160,10 +171,37 @@ test('selection resolves all, one, or rejects an unknown standard', () => {
   const analysis = analyseFindings([finding({ algorithm: 'md5', primitive: 'hash' })]);
   assert.equal(resolveStandard('all'), 'all');
   assert.equal(resolveStandard('PCI-DSS'), 'pci-dss');
+  assert.equal(resolveStandard('bsi'), 'bsi-tr-02102');
+  assert.equal(resolveStandard('eu'), 'eu-pqc-roadmap');
   assert.equal(resolveStandard('unknown'), null);
-  assert.equal(evaluateAllCompliance(analysis).length, 4);
-  assert.equal(evaluateAllCompliance(analysis, 'all').length, 4);
+  assert.equal(evaluateAllCompliance(analysis).length, 6);
+  assert.equal(evaluateAllCompliance(analysis, 'all').length, 6);
   assert.deepEqual(evaluateAllCompliance(analysis, 'hipaa').map((r) => r.id), ['hipaa']);
   assert.throws(() => evaluateAllCompliance(analysis, 'fedramp'), /unknown compliance standard/);
   assert.throws(() => evaluateCompliance(analysis, 'fedramp'), /unknown compliance standard/);
+});
+
+test('BSI TR-02102 enforces the 3000-bit RSA minimum and hybrid KEX', () => {
+  const rsa2048 = analyseFindings([finding({ algorithm: 'rsa-2048', primitive: 'signature' })]);
+  const bsi2048 = evaluateCompliance(rsa2048, 'bsi-tr-02102');
+  assert.equal(control(bsi2048, 'bsi-rsa-3000').status, 'fail');
+  assert.equal(bsi2048.status, 'fail');
+
+  const rsa3072 = analyseFindings([finding({ algorithm: 'rsa-3072', primitive: 'signature' })]);
+  const bsi3072 = evaluateCompliance(rsa3072, 'bsi-tr-02102');
+  assert.equal(control(bsi3072, 'bsi-rsa-3000').status, 'pass');
+  assert.equal(control(bsi3072, 'bsi-pqc-signatures').status, 'fail');
+  assert.equal(bsi3072.status, 'partial');
+
+  const endpoint = analyseFindings([
+    finding({
+      id: 'endpoint-classical-kex',
+      kind: 'endpoint',
+      algorithm: 'x25519',
+      primitive: 'key-agreement',
+      location: { host: 'example.de', port: 443 },
+    }),
+  ]);
+  assert.equal(control(evaluateCompliance(endpoint, 'bsi-tr-02102'), 'bsi-hybrid-kex').status, 'fail');
+  assert.equal(control(evaluateCompliance(endpoint, 'eu-pqc-roadmap'), 'eu-high-risk-kex').status, 'fail');
 });

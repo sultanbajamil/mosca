@@ -83,3 +83,22 @@ test('v3 value flags parse without swallowing positionals', () => {
   assert.equal(bare.fix, true);
   assert.deepEqual(bare._, ['scan', '.']);
 });
+
+test('v4 eval value flags parse cleanly', () => {
+  const args = parseArgs([
+    'eval',
+    '--corpus',
+    'evaluation/corpus',
+    '--ground-truth',
+    'evaluation/ground-truth.json',
+    '--out',
+    'evaluation',
+    '--latex',
+    'evaluation/tables.tex',
+  ]);
+  assert.deepEqual(args._, ['eval']);
+  assert.equal(args.corpus, 'evaluation/corpus');
+  assert.equal(args['ground-truth'], 'evaluation/ground-truth.json');
+  assert.equal(args.out, 'evaluation');
+  assert.equal(args.latex, 'evaluation/tables.tex');
+});

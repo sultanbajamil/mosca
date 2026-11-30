@@ -1,0 +1,90 @@
+% MOSCA v4.0.0 - Evaluation Tables
+% Requires \usepackage{booktabs}
+
+\begin{table}[htbp]
+\centering
+\caption{MOSCA Static Detection Performance Across Repository Layers}
+\label{tab:mosca-detection-layers}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Layer & TP & FP & FN & TN & Precision & Recall & F1 \\
+\midrule
+source & 14 & 0 & 0 & 10 & 1.000 & 1.000 & 1.000 \\
+config & 5 & 0 & 0 & 5 & 1.000 & 1.000 & 1.000 \\
+artifact & 4 & 0 & 0 & 2 & 1.000 & 1.000 & 1.000 \\
+dependency & 2 & 0 & 0 & 2 & 1.000 & 1.000 & 1.000 \\
+\midrule
+\textbf{Overall} & 25 & 0 & 0 & 19 & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-Language Source Detection Accuracy on Labeled Ground-Truth Corpus}
+\label{tab:mosca-detection-languages}
+\begin{tabular}{lrrrrrr}
+\toprule
+Language & TP & FP & FN & TN & Accuracy & F1 \\
+\midrule
+javascript & 4 & 0 & 0 & 4 & 100.0\% & 1.000 \\
+typescript & 1 & 0 & 0 & 0 & 100.0\% & 1.000 \\
+python & 3 & 0 & 0 & 2 & 100.0\% & 1.000 \\
+go & 2 & 0 & 0 & 2 & 100.0\% & 1.000 \\
+java & 1 & 0 & 0 & 1 & 100.0\% & 1.000 \\
+rust & 1 & 0 & 0 & 0 & 100.0\% & 1.000 \\
+c & 1 & 0 & 0 & 1 & 100.0\% & 1.000 \\
+csharp & 1 & 0 & 0 & 0 & 100.0\% & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Stochastic Weibull CRQC Threat Models Evaluated on Reference Estate}
+\label{tab:mosca-stochastic-models}
+\begin{tabular}{lrrrrr}
+\toprule
+Threat Model & Median Year & $P(Z \le 2030)$ & $P(Z \le 2033)$ & Mean $P_{\text{HNDL}}$ & Max $P_{\text{HNDL}}$ \\
+\midrule
+aggressive & 2032.3 & 22.2\% & 57.6\% & 82.1\% & 99.8\% \\
+gri-consensus & 2037.0 & 5.9\% & 20.9\% & 43.0\% & 88.0\% \\
+conservative & 2041.2 & 2.1\% & 8.8\% & 22.6\% & 63.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{One-at-a-Time ($\pm 20\%$) Risk Weight Perturbation Sensitivity}
+\label{tab:mosca-oat-sensitivity}
+\begin{tabular}{lrrrrrc}
+\toprule
+Weight Factor & Base $w_i$ & Low Mean & Base Mean & High Mean & Max Swing & Crit/High Stable \\
+\midrule
+quantum & 0.40 & 53.0 & 55.4 & 57.4 & 2.4 & Yes \\
+durability & 0.20 & 56.6 & 55.4 & 54.3 & 1.2 & No \\
+breadth & 0.15 & 55.9 & 55.4 & 55.0 & 0.5 & Yes \\
+classical & 0.15 & 55.6 & 55.4 & 55.2 & 0.2 & Yes \\
+surface & 0.10 & 55.7 & 55.4 & 55.1 & 0.3 & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Compliance Gate Evaluation on Reference Estate (6 Standards; Mean Scan Latency 27.8 ms)}
+\label{tab:mosca-compliance}
+\begin{tabular}{llrrr}
+\toprule
+Standard & Authority & Status & Score & Violations \\
+\midrule
+CNSA 2.0 & NSA / CISA & FAIL & 25.0 & 28 \\
+NIST 2030 transition & NIST IR 8547 & FAIL & 0.0 & 37 \\
+PCI DSS v4.0 & PCI SSC & FAIL & 40.0 & 18 \\
+HIPAA Security Rule & HHS / OCR & FAIL & 0.0 & 38 \\
+BSI TR-02102 & BSI (Germany) & FAIL & 16.7 & 39 \\
+EU PQC Roadmap & European Commission / NIS Cooperation Group & FAIL & 20.0 & 52 \\
+\bottomrule
+\end{tabular}
+\end{table}

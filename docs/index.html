@@ -193,6 +193,13 @@ table.findings tbody tr:hover{background:rgba(255,255,255,.025)}
 .sens-value{font-size:28px;font-weight:700;line-height:1.15;margin:4px 0}
 .sens-sub{font-size:10.5px;color:var(--faint)}
 .sens-note{grid-column:1/-1;font-size:11px;color:var(--faint);padding:2px 2px 0}
+.stochastic-card{margin-top:20px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.stochastic-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.stochastic-head h3{margin:0 0 4px;font-size:15px}
+.stochastic-head p{margin:0;font-size:12.5px;max-width:68ch}
+.stochastic-stats{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--muted)}
+.stochastic-stats b{color:var(--accent)}
+.stochastic-svg{width:100%;height:auto;display:block}
 .repl{color:var(--green)}
 .empty{padding:40px;text-align:center;color:var(--faint);border:1px dashed var(--border-2);border-radius:14px;font-size:13px}
 
@@ -351,7 +358,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
       <h1>vulnerable-app is <em>critically exposed</em>.</h1>
       <p class="lede">Most of the cryptographic estate falls to a quantum computer, and some of it is already broken.</p>
       <div class="hero-meta">
-        <span>Generated <b>2026-11-10 01:54:17 UTC</b></span>
+        <span>Generated <b>2026-11-30 20:55:05 UTC</b></span>
         <span>Scope <b>53 code findings</b></span>
         <span>CRQC <b>2033</b></span>
         <span>Actionable <b>51</b></span>
@@ -427,11 +434,11 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
       <input type="range" id="crqc" min="2027" max="2045" step="1" value="2033">
     </div>
   </div>
-  <div class="timeline" data-maxyears="21.9" data-nowyear="2026">
+  <div class="timeline" data-maxyears="21.5" data-nowyear="2026">
     <div class="tl-axis">
       <span class="tl-axis-label">now</span>
       <span class="tl-axis-crqc" id="crqc-label">2033</span>
-      <span class="tl-axis-end">+21.9y</span>
+      <span class="tl-axis-end">+21.5y</span>
     </div>
     
       <div class="tl-row" data-shelf="15" data-lead="2.2">
@@ -441,8 +448,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </div>
         <div class="tl-track">
           <div class="tl-bar">
-            <div class="tl-seg tl-data" style="width:68.49%"></div>
-            <div class="tl-seg tl-migrate" style="width:10.05%"></div>
+            <div class="tl-seg tl-data" style="width:69.77%"></div>
+            <div class="tl-seg tl-migrate" style="width:10.23%"></div>
           </div>
           <div class="tl-crqc" style="left:0%"></div>
           <span class="tl-verdict"></span>
@@ -455,8 +462,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </div>
         <div class="tl-track">
           <div class="tl-bar">
-            <div class="tl-seg tl-data" style="width:31.96%"></div>
-            <div class="tl-seg tl-migrate" style="width:10.05%"></div>
+            <div class="tl-seg tl-data" style="width:32.56%"></div>
+            <div class="tl-seg tl-migrate" style="width:10.23%"></div>
           </div>
           <div class="tl-crqc" style="left:0%"></div>
           <span class="tl-verdict"></span>
@@ -469,8 +476,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </div>
         <div class="tl-track">
           <div class="tl-bar">
-            <div class="tl-seg tl-data" style="width:31.96%"></div>
-            <div class="tl-seg tl-migrate" style="width:6.85%"></div>
+            <div class="tl-seg tl-data" style="width:32.56%"></div>
+            <div class="tl-seg tl-migrate" style="width:6.98%"></div>
           </div>
           <div class="tl-crqc" style="left:0%"></div>
           <span class="tl-verdict"></span>
@@ -483,22 +490,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </div>
         <div class="tl-track">
           <div class="tl-bar">
-            <div class="tl-seg tl-data" style="width:31.96%"></div>
-            <div class="tl-seg tl-migrate" style="width:6.85%"></div>
-          </div>
-          <div class="tl-crqc" style="left:0%"></div>
-          <span class="tl-verdict"></span>
-        </div>
-      </div>
-      <div class="tl-row" data-shelf="15" data-lead="2.9">
-        <div class="tl-label">
-          <span class="tl-name">RSA</span>
-          <span class="tl-meta">15y data · 2.9y migration</span>
-        </div>
-        <div class="tl-track">
-          <div class="tl-bar">
-            <div class="tl-seg tl-data" style="width:68.49%"></div>
-            <div class="tl-seg tl-migrate" style="width:13.24%"></div>
+            <div class="tl-seg tl-data" style="width:32.56%"></div>
+            <div class="tl-seg tl-migrate" style="width:6.98%"></div>
           </div>
           <div class="tl-crqc" style="left:0%"></div>
           <span class="tl-verdict"></span>
@@ -511,22 +504,36 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </div>
         <div class="tl-track">
           <div class="tl-bar">
-            <div class="tl-seg tl-data" style="width:31.96%"></div>
-            <div class="tl-seg tl-migrate" style="width:6.85%"></div>
+            <div class="tl-seg tl-data" style="width:32.56%"></div>
+            <div class="tl-seg tl-migrate" style="width:6.98%"></div>
           </div>
           <div class="tl-crqc" style="left:0%"></div>
           <span class="tl-verdict"></span>
         </div>
       </div>
-      <div class="tl-row" data-shelf="7" data-lead="2.4">
+      <div class="tl-row" data-shelf="15" data-lead="2.5">
         <div class="tl-label">
           <span class="tl-name">RSA-2048</span>
-          <span class="tl-meta">7y data · 2.4y migration</span>
+          <span class="tl-meta">15y data · 2.5y migration</span>
         </div>
         <div class="tl-track">
           <div class="tl-bar">
-            <div class="tl-seg tl-data" style="width:31.96%"></div>
-            <div class="tl-seg tl-migrate" style="width:10.96%"></div>
+            <div class="tl-seg tl-data" style="width:69.77%"></div>
+            <div class="tl-seg tl-migrate" style="width:11.63%"></div>
+          </div>
+          <div class="tl-crqc" style="left:0%"></div>
+          <span class="tl-verdict"></span>
+        </div>
+      </div>
+      <div class="tl-row" data-shelf="7" data-lead="2.9">
+        <div class="tl-label">
+          <span class="tl-name">RSA</span>
+          <span class="tl-meta">7y data · 2.9y migration</span>
+        </div>
+        <div class="tl-track">
+          <div class="tl-bar">
+            <div class="tl-seg tl-data" style="width:32.56%"></div>
+            <div class="tl-seg tl-migrate" style="width:13.49%"></div>
           </div>
           <div class="tl-crqc" style="left:0%"></div>
           <span class="tl-verdict"></span>
@@ -539,8 +546,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </div>
         <div class="tl-track">
           <div class="tl-bar">
-            <div class="tl-seg tl-data" style="width:31.96%"></div>
-            <div class="tl-seg tl-migrate" style="width:6.85%"></div>
+            <div class="tl-seg tl-data" style="width:32.56%"></div>
+            <div class="tl-seg tl-migrate" style="width:6.98%"></div>
           </div>
           <div class="tl-crqc" style="left:0%"></div>
           <span class="tl-verdict"></span>
@@ -553,8 +560,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </div>
         <div class="tl-track">
           <div class="tl-bar">
-            <div class="tl-seg tl-data" style="width:68.49%"></div>
-            <div class="tl-seg tl-migrate" style="width:10.05%"></div>
+            <div class="tl-seg tl-data" style="width:69.77%"></div>
+            <div class="tl-seg tl-migrate" style="width:10.23%"></div>
           </div>
           <div class="tl-crqc" style="left:0%"></div>
           <span class="tl-verdict"></span>
@@ -584,6 +591,45 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         <div class="sens-value mono sev-safe">0</div>
         <div class="sens-sub">19 years · 0.0%</div>
       </div><div class="sens-note">Findings inside the Mosca window under each CRQC assumption.</div></div>
+    <div class="stochastic-card" id="stochastic">
+    <div class="stochastic-head">
+      <div>
+        <h3>Stochastic Weibull CRQC &amp; HNDL Risk Curve</h3>
+        <p class="muted">Continuous CRQC arrival distribution <code>F_Z(t)</code> calibrated to <b>GRI Consensus (Weibull)</b> vs. share of estate violating Mosca’s inequality across 2026–2045.</p>
+      </div>
+      <div class="stochastic-stats mono">
+        <span>Median CRQC <b>2037</b></span>
+        <span>Mean P(HNDL) <b>43.0%</b></span>
+        <span>Max P(HNDL) <b>88.0%</b></span>
+      </div>
+    </div>
+    <svg class="stochastic-svg" viewBox="0 0 760 200" role="img" aria-label="Stochastic Weibull CRQC cumulative probability curve">
+      <defs>
+        <linearGradient id="cdfFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.01"/>
+        </linearGradient>
+      </defs>
+      <line x1="46" y1="170.0" x2="740" y2="170.0" stroke="rgba(255,255,255,.07)" stroke-dasharray="3 4"/>
+        <text x="38" y="174" text-anchor="end" fill="#5d6a82" font-size="10" font-family="ui-monospace,monospace">0%</text><line x1="46" y1="132.0" x2="740" y2="132.0" stroke="rgba(255,255,255,.07)" stroke-dasharray="3 4"/>
+        <text x="38" y="136" text-anchor="end" fill="#5d6a82" font-size="10" font-family="ui-monospace,monospace">25%</text><line x1="46" y1="94.0" x2="740" y2="94.0" stroke="rgba(255,255,255,.07)" stroke-dasharray="3 4"/>
+        <text x="38" y="98" text-anchor="end" fill="#5d6a82" font-size="10" font-family="ui-monospace,monospace">50%</text><line x1="46" y1="56.0" x2="740" y2="56.0" stroke="rgba(255,255,255,.07)" stroke-dasharray="3 4"/>
+        <text x="38" y="60" text-anchor="end" fill="#5d6a82" font-size="10" font-family="ui-monospace,monospace">75%</text><line x1="46" y1="18.0" x2="740" y2="18.0" stroke="rgba(255,255,255,.07)" stroke-dasharray="3 4"/>
+        <text x="38" y="22" text-anchor="end" fill="#5d6a82" font-size="10" font-family="ui-monospace,monospace">100%</text>
+      <text x="46.0" y="192" text-anchor="middle" fill="#8b9ab5" font-size="10" font-family="ui-monospace,monospace">2026</text><text x="192.1" y="192" text-anchor="middle" fill="#8b9ab5" font-size="10" font-family="ui-monospace,monospace">2030</text><text x="374.7" y="192" text-anchor="middle" fill="#8b9ab5" font-size="10" font-family="ui-monospace,monospace">2035</text><text x="557.4" y="192" text-anchor="middle" fill="#8b9ab5" font-size="10" font-family="ui-monospace,monospace">2040</text><text x="740.0" y="192" text-anchor="middle" fill="#8b9ab5" font-size="10" font-family="ui-monospace,monospace">2045</text>
+      <polygon points="46,170 46.0,170.0 82.5,169.7 119.1,168.2 155.6,165.4 192.1,161.0 228.6,154.9 265.2,147.2 301.7,138.2 338.2,128.0 374.7,116.9 411.3,105.4 447.8,93.8 484.3,82.5 520.8,71.8 557.4,62.0 593.9,53.2 630.4,45.5 666.9,39.1 703.5,33.8 740.0,29.5 740.0,170" fill="url(#cdfFill)"/>
+      <polyline points="46.0,170.0 82.5,169.7 119.1,168.2 155.6,165.4 192.1,161.0 228.6,154.9 265.2,147.2 301.7,138.2 338.2,128.0 374.7,116.9 411.3,105.4 447.8,93.8 484.3,82.5 520.8,71.8 557.4,62.0 593.9,53.2 630.4,45.5 666.9,39.1 703.5,33.8 740.0,29.5" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linejoin="round"/>
+      <polyline points="46.0,18.0 82.5,18.0 119.1,18.0 155.6,18.0 192.1,18.0 228.6,18.0 265.2,18.0 301.7,18.0 338.2,18.0 374.7,59.7 411.3,146.2 447.8,146.2 484.3,146.2 520.8,155.1 557.4,155.1 593.9,155.1 630.4,155.1 666.9,161.1 703.5,170.0 740.0,170.0" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+      <line x1="447.8" y1="18" x2="447.8" y2="170" stroke="#34d399" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <line id="stochastic-crqc-line" x1="301.7" y1="18" x2="301.7" y2="170" stroke="#f87171" stroke-width="1.8" data-min="2026" data-max="2045" data-padl="46" data-plotw="694"/>
+    </svg>
+    <div class="timeline-legend">
+      <span><i class="sw" style="background:#22d3ee"></i> CRQC arrival CDF P(Z ≤ t)</span>
+      <span><i class="sw" style="background:#a78bfa"></i> Estate exposed share</span>
+      <span><i class="sw" style="background:#34d399"></i> Median CRQC (2037)</span>
+      <span><i class="sw sw-crqc"></i> Selected CRQC assumption</span>
+    </div>
+  </div>
   </section>
 
   <section id="simulator">
@@ -640,7 +686,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\identity\main.go:30</td>
         <td class="mono"><span class="repl">sha256</span></td>
-        <td class="num mono" title="Mosca inequality">15 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>15 + 2.2 &gt; 7</div><div class="f-note">87% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="sha-1 — digest policy sha-1 infra\openssl.cnf:6 shattered (2017) and chosen-prefix collisions (2020).">
         <td><span class="pill sev-critical">critical</span></td>
@@ -651,7 +697,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">infra\openssl.cnf:6</td>
         <td class="mono"><span class="repl">sha256</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="sha-1 — hashing sha-1 src\finance\treasury-report.js:12 shattered (2017) and chosen-prefix collisions (2020).">
         <td><span class="pill sev-critical">critical</span></td>
@@ -662,7 +708,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\finance\treasury-report.js:12</td>
         <td class="mono"><span class="repl">sha256</span></td>
-        <td class="num mono" title="Mosca inequality">10 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>10 + 2.2 &gt; 7</div><div class="f-note">59% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="sha-1 — hashing sha-1 deploy\tls.sh:27 shattered (2017) and chosen-prefix collisions (2020).">
         <td><span class="pill sev-critical">critical</span></td>
@@ -673,7 +719,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">deploy\tls.sh:27</td>
         <td class="mono"><span class="repl">sha256</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="md5 — hashing md5 services\gateway\signatureservice.java:36 practical collisions since 2004. never use for security.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -684,7 +730,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\gateway\SignatureService.java:36</td>
         <td class="mono"><span class="repl">sha256</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="md5 — hashing md5 services\ledger\main.py:29 practical collisions since 2004. never use for security.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -695,7 +741,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\ledger\main.py:29</td>
         <td class="mono"><span class="repl">sha256</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="md5 — hashing md5 src\api\auth.js:34 practical collisions since 2004. never use for security.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -706,7 +752,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\api\auth.js:34</td>
         <td class="mono"><span class="repl">sha256</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="md5 — hashing md5 src\crypto\legacy.js:9 practical collisions since 2004. never use for security.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -717,7 +763,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\crypto\legacy.js:9</td>
         <td class="mono"><span class="repl">sha256</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="rc4 — cipher policy rc4 infra\nginx.conf:18 biased keystream. prohibited by rfc 7465.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -728,18 +774,18 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">infra\nginx.conf:18</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.5 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.5 &gt; 7</div><div class="f-note">31% P(HNDL)</div></td>
       </tr>
-      <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="ssh-rsa (rsa/sha-1) — signature policy ssh-rsa (rsa/sha-1) infra\sshd_config:14 disabled by default in openssh 8.8+. sha-1 signature.">
+      <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="ssh-rsa (rsa/sha-1) — signature policy ssh-rsa (rsa/sha-1) infra\sshd_config:13 disabled by default in openssh 8.8+. sha-1 signature.">
         <td><span class="pill sev-critical">critical</span></td>
         <td class="mono prio">P0</td>
         <td>
           <div class="f-title">ssh-rsa (RSA/SHA-1) — signature policy</div>
           <div class="f-note">Disabled by default in OpenSSH 8.8+. SHA-1 signature.</div>
         </td>
-        <td class="mono loc">infra\sshd_config:14</td>
+        <td class="mono loc">infra\sshd_config:13</td>
         <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.5 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.5 &gt; 7</div><div class="f-note">31% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="hmac-md5 — message authentication hmac-md5 src\crypto\legacy.js:13 ">
         <td><span class="pill sev-critical">critical</span></td>
@@ -750,7 +796,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\crypto\legacy.js:13</td>
         <td class="mono"><span class="repl">hmac-sha256</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.5 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.5 &gt; 7</div><div class="f-note">31% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="tls 1.0 — protocol configuration tls 1.0 services\identity\main.go:41 tls 1.0/1.1 floor.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -761,7 +807,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\identity\main.go:41</td>
         <td class="mono"><span class="repl">tls-1.3</span></td>
-        <td class="num mono" title="Mosca inequality">15 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>15 + 2.2 &gt; 7</div><div class="f-note">87% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="tls 1.0 — protocol policy tls 1.0 infra\nginx.conf:17 legacy tls versions enabled in the server block.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -772,7 +818,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">infra\nginx.conf:17</td>
         <td class="mono"><span class="repl">tls-1.3</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="tls 1.0 — protocol policy tls 1.0 infra\openssl.cnf:23 a tls 1.0/1.1 floor. raise it to tls 1.2 and let the server prefer 1.3.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -783,7 +829,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">infra\openssl.cnf:23</td>
         <td class="mono"><span class="repl">tls-1.3</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="tls 1.0 — protocol configuration tls 1.0 services\gateway\signatureservice.java:42 rfc 8996 deprecates tls 1.0 and 1.1. beast, poodle-adjacent issues.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -794,7 +840,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\gateway\SignatureService.java:42</td>
         <td class="mono"><span class="repl">tls-1.3</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-critical" data-sev="critical" data-new="0" data-text="tls 1.1 — protocol configuration tls 1.1 src\crypto\legacy.js:28 a tls 1.0/1.1 floor. raise it to tls 1.2 and let the server prefer 1.3.">
         <td><span class="pill sev-critical">critical</span></td>
@@ -805,29 +851,29 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\crypto\legacy.js:28</td>
         <td class="mono"><span class="repl">tls-1.3</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.5 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.5 &gt; 7</div><div class="f-note">31% P(HNDL)</div></td>
       </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — public-key encryption rsa services\identity\main.go:20 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa-2048 — public-key encryption rsa-2048 services\identity\main.go:20 classically fine today, but nist deprecates it for new use after 2030 and disallows it after 2035.">
         <td><span class="pill sev-high">high</span></td>
         <td class="mono prio">P1</td>
         <td>
-          <div class="f-title">RSA — public-key encryption</div>
-          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
+          <div class="f-title">RSA-2048 — public-key encryption</div>
+          <div class="f-note">Classically fine today, but NIST deprecates it for new use after 2030 and disallows it after 2035.</div>
         </td>
         <td class="mono loc">services\identity\main.go:20</td>
         <td class="mono"><span class="repl">ml-kem-768</span></td>
-        <td class="num mono" title="Mosca inequality">15 + 2.9 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>15 + 2.5 &gt; 7</div><div class="f-note">88% P(HNDL)</div></td>
       </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — signature policy rsa infra\sshd_config:9 host key type. rsa and ecdsa host keys are quantum-vulnerable.">
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — signature policy rsa infra\sshd_config:8 host key type. rsa and ecdsa host keys are quantum-vulnerable.">
         <td><span class="pill sev-high">high</span></td>
         <td class="mono prio">P1</td>
         <td>
           <div class="f-title">RSA — signature policy</div>
           <div class="f-note">Host key type. RSA and ECDSA host keys are quantum-vulnerable.</div>
         </td>
-        <td class="mono loc">infra\sshd_config:9</td>
+        <td class="mono loc">infra\sshd_config:8</td>
         <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="node-forge@1.3.0 — rsa rsa package-lock.json:20 node-forge ships rsa, ecdsa and legacy tls primitives. audit which parts are used; the asymmetric surface is quantum-vulnerable.">
         <td><span class="pill sev-high">high</span></td>
@@ -838,7 +884,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">package-lock.json:20</td>
         <td class="mono"><span class="repl">ml-kem-768</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\billing\invoice.js:25 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
         <td><span class="pill sev-high">high</span></td>
@@ -849,7 +895,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\billing\invoice.js:25</td>
         <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">10 + 2.9 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>10 + 2.9 &gt; 7</div><div class="f-note">64% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\finance\treasury-report.js:13 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
         <td><span class="pill sev-high">high</span></td>
@@ -860,95 +906,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\finance\treasury-report.js:13</td>
         <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">10 + 2.9 &gt; 7</td>
-      </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa deploy\tls.sh:24 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
-        <td><span class="pill sev-high">high</span></td>
-        <td class="mono prio">P1</td>
-        <td>
-          <div class="f-title">RSA — digital signature</div>
-          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
-        </td>
-        <td class="mono loc">deploy\tls.sh:24</td>
-        <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
-      </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa services\gateway\signatureservice.java:22 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
-        <td><span class="pill sev-high">high</span></td>
-        <td class="mono prio">P1</td>
-        <td>
-          <div class="f-title">RSA — digital signature</div>
-          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
-        </td>
-        <td class="mono loc">services\gateway\SignatureService.java:22</td>
-        <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
-      </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa services\gateway\signatureservice.java:28 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
-        <td><span class="pill sev-high">high</span></td>
-        <td class="mono prio">P1</td>
-        <td>
-          <div class="f-title">RSA — digital signature</div>
-          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
-        </td>
-        <td class="mono loc">services\gateway\SignatureService.java:28</td>
-        <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
-      </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\api\auth.js:11 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
-        <td><span class="pill sev-high">high</span></td>
-        <td class="mono prio">P1</td>
-        <td>
-          <div class="f-title">RSA — digital signature</div>
-          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
-        </td>
-        <td class="mono loc">src\api\auth.js:11</td>
-        <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
-      </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\api\auth.js:21 jwt signing algorithm.">
-        <td><span class="pill sev-high">high</span></td>
-        <td class="mono prio">P1</td>
-        <td>
-          <div class="f-title">RSA — digital signature</div>
-          <div class="f-note">JWT signing algorithm.</div>
-        </td>
-        <td class="mono loc">src\api\auth.js:21</td>
-        <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
-      </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\api\auth.js:26 jwt signing algorithm.">
-        <td><span class="pill sev-high">high</span></td>
-        <td class="mono prio">P1</td>
-        <td>
-          <div class="f-title">RSA — digital signature</div>
-          <div class="f-note">JWT signing algorithm.</div>
-        </td>
-        <td class="mono loc">src\api\auth.js:26</td>
-        <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
-      </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\crypto\transport.js:23 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
-        <td><span class="pill sev-high">high</span></td>
-        <td class="mono prio">P1</td>
-        <td>
-          <div class="f-title">RSA — digital signature</div>
-          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
-        </td>
-        <td class="mono loc">src\crypto\transport.js:23</td>
-        <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
-      </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\crypto\transport.js:30 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
-        <td><span class="pill sev-high">high</span></td>
-        <td class="mono prio">P1</td>
-        <td>
-          <div class="f-title">RSA — digital signature</div>
-          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
-        </td>
-        <td class="mono loc">src\crypto\transport.js:30</td>
-        <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.9 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>10 + 2.9 &gt; 7</div><div class="f-note">64% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa-2048 public key (2048 bits) in legacy-public.pem rsa-2048 deploy\legacy-public.pem:1 public keys are not secret, but they fix the algorithm and size of every signature the corresponding private key will produce.">
         <td><span class="pill sev-high">high</span></td>
@@ -959,7 +917,95 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">deploy\legacy-public.pem:1</td>
         <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.4 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.5 &gt; 7</div><div class="f-note">39% P(HNDL)</div></td>
+      </tr>
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa deploy\tls.sh:24 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
+        <td><span class="pill sev-high">high</span></td>
+        <td class="mono prio">P1</td>
+        <td>
+          <div class="f-title">RSA — digital signature</div>
+          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
+        </td>
+        <td class="mono loc">deploy\tls.sh:24</td>
+        <td class="mono"><span class="repl">ml-dsa-65</span></td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
+      </tr>
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa services\gateway\signatureservice.java:22 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
+        <td><span class="pill sev-high">high</span></td>
+        <td class="mono prio">P1</td>
+        <td>
+          <div class="f-title">RSA — digital signature</div>
+          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
+        </td>
+        <td class="mono loc">services\gateway\SignatureService.java:22</td>
+        <td class="mono"><span class="repl">ml-dsa-65</span></td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
+      </tr>
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa services\gateway\signatureservice.java:28 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
+        <td><span class="pill sev-high">high</span></td>
+        <td class="mono prio">P1</td>
+        <td>
+          <div class="f-title">RSA — digital signature</div>
+          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
+        </td>
+        <td class="mono loc">services\gateway\SignatureService.java:28</td>
+        <td class="mono"><span class="repl">ml-dsa-65</span></td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
+      </tr>
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\api\auth.js:11 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
+        <td><span class="pill sev-high">high</span></td>
+        <td class="mono prio">P1</td>
+        <td>
+          <div class="f-title">RSA — digital signature</div>
+          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
+        </td>
+        <td class="mono loc">src\api\auth.js:11</td>
+        <td class="mono"><span class="repl">ml-dsa-65</span></td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
+      </tr>
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\api\auth.js:21 jwt signing algorithm.">
+        <td><span class="pill sev-high">high</span></td>
+        <td class="mono prio">P1</td>
+        <td>
+          <div class="f-title">RSA — digital signature</div>
+          <div class="f-note">JWT signing algorithm.</div>
+        </td>
+        <td class="mono loc">src\api\auth.js:21</td>
+        <td class="mono"><span class="repl">ml-dsa-65</span></td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
+      </tr>
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\api\auth.js:26 jwt signing algorithm.">
+        <td><span class="pill sev-high">high</span></td>
+        <td class="mono prio">P1</td>
+        <td>
+          <div class="f-title">RSA — digital signature</div>
+          <div class="f-note">JWT signing algorithm.</div>
+        </td>
+        <td class="mono loc">src\api\auth.js:26</td>
+        <td class="mono"><span class="repl">ml-dsa-65</span></td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
+      </tr>
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\crypto\transport.js:23 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
+        <td><span class="pill sev-high">high</span></td>
+        <td class="mono prio">P1</td>
+        <td>
+          <div class="f-title">RSA — digital signature</div>
+          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
+        </td>
+        <td class="mono loc">src\crypto\transport.js:23</td>
+        <td class="mono"><span class="repl">ml-dsa-65</span></td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
+      </tr>
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa — digital signature rsa src\crypto\transport.js:30 shor factors the modulus in polynomial time. key size is irrelevant: rsa-16384 falls as fast as rsa-2048.">
+        <td><span class="pill sev-high">high</span></td>
+        <td class="mono prio">P1</td>
+        <td>
+          <div class="f-title">RSA — digital signature</div>
+          <div class="f-note">Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.</div>
+        </td>
+        <td class="mono loc">src\crypto\transport.js:30</td>
+        <td class="mono"><span class="repl">ml-dsa-65</span></td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.9 &gt; 7</div><div class="f-note">42% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa-2048 — public-key encryption rsa-2048 deploy\tls.sh:12 classically fine today, but nist deprecates it for new use after 2030 and disallows it after 2035.">
         <td><span class="pill sev-high">high</span></td>
@@ -970,7 +1016,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">deploy\tls.sh:12</td>
         <td class="mono"><span class="repl">ml-kem-768</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.4 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.5 &gt; 7</div><div class="f-note">39% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa-2048 — public-key encryption rsa-2048 services\ledger\main.py:20 classically fine today, but nist deprecates it for new use after 2030 and disallows it after 2035.">
         <td><span class="pill sev-high">high</span></td>
@@ -981,7 +1027,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\ledger\main.py:20</td>
         <td class="mono"><span class="repl">ml-kem-768</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.4 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.5 &gt; 7</div><div class="f-note">39% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa-2048 — public-key encryption rsa-2048 src\api\auth.js:12 rsa modulus length declared in a key-generation options object.">
         <td><span class="pill sev-high">high</span></td>
@@ -992,7 +1038,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\api\auth.js:12</td>
         <td class="mono"><span class="repl">ml-kem-768</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.4 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.5 &gt; 7</div><div class="f-note">39% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="rsa-2048 — public-key encryption rsa-2048 src\crypto\transport.js:31 rsa modulus length declared in a key-generation options object.">
         <td><span class="pill sev-high">high</span></td>
@@ -1003,18 +1049,18 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\crypto\transport.js:31</td>
         <td class="mono"><span class="repl">ml-kem-768</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.4 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.5 &gt; 7</div><div class="f-note">39% P(HNDL)</div></td>
       </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="diffie-hellman (finite field) — key exchange policy diffie-hellman (finite field) infra\sshd_config:17 ssh key exchange list; hybrid sntrup761x25519 or mlkem768x25519 is the post-quantum option.">
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="diffie-hellman (finite field) — key exchange policy diffie-hellman (finite field) infra\sshd_config:16 ssh key exchange list; hybrid sntrup761x25519 or mlkem768x25519 is the post-quantum option.">
         <td><span class="pill sev-high">high</span></td>
         <td class="mono prio">P1</td>
         <td>
           <div class="f-title">Diffie-Hellman (finite field) — key exchange policy</div>
           <div class="f-note">SSH key exchange list; hybrid sntrup761x25519 or mlkem768x25519 is the post-quantum option.</div>
         </td>
-        <td class="mono loc">infra\sshd_config:17</td>
+        <td class="mono loc">infra\sshd_config:16</td>
         <td class="mono"><span class="repl">x25519mlkem768</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.5 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.5 &gt; 7</div><div class="f-note">31% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="ecdh — key exchange policy ecdh infra\nginx.conf:22 no hybrid post-quantum group configured.">
         <td><span class="pill sev-high">high</span></td>
@@ -1025,18 +1071,18 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">infra\nginx.conf:22</td>
         <td class="mono"><span class="repl">x25519mlkem768</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.5 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.5 &gt; 7</div><div class="f-note">31% P(HNDL)</div></td>
       </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="ecdsa — signature policy ecdsa infra\sshd_config:10 host key type. rsa and ecdsa host keys are quantum-vulnerable.">
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="ecdsa — signature policy ecdsa infra\sshd_config:9 host key type. rsa and ecdsa host keys are quantum-vulnerable.">
         <td><span class="pill sev-high">high</span></td>
         <td class="mono prio">P1</td>
         <td>
           <div class="f-title">ECDSA — signature policy</div>
           <div class="f-note">Host key type. RSA and ECDSA host keys are quantum-vulnerable.</div>
         </td>
-        <td class="mono loc">infra\sshd_config:10</td>
+        <td class="mono loc">infra\sshd_config:9</td>
         <td class="mono"><span class="repl">ml-dsa-65</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.5 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.5 &gt; 7</div><div class="f-note">31% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-high" data-sev="high" data-new="0" data-text="triple des — cipher policy triple des infra\nginx.conf:18 64-bit block: sweet32. nist disallowed after 2023.">
         <td><span class="pill sev-high">high</span></td>
@@ -1047,18 +1093,18 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">infra\nginx.conf:18</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
-      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="triple des — cipher policy triple des infra\sshd_config:20 64-bit block: sweet32. nist disallowed after 2023.">
+      <tr class="finding sev-high" data-sev="high" data-new="0" data-text="triple des — cipher policy triple des infra\sshd_config:19 64-bit block: sweet32. nist disallowed after 2023.">
         <td><span class="pill sev-high">high</span></td>
         <td class="mono prio">P1</td>
         <td>
           <div class="f-title">Triple DES — cipher policy</div>
           <div class="f-note">64-bit block: Sweet32. NIST disallowed after 2023.</div>
         </td>
-        <td class="mono loc">infra\sshd_config:20</td>
+        <td class="mono loc">infra\sshd_config:19</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="rsa-2048 — public-key encryption rsa-2048 services\gateway\signatureservice.java:23 integer key size; confirm it belongs to an rsa keypairgenerator.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1069,18 +1115,18 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\gateway\SignatureService.java:23</td>
         <td class="mono"><span class="repl">ml-kem-768</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.4 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.5 &gt; 7</div><div class="f-note">39% P(HNDL)</div></td>
       </tr>
-      <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="hmac-sha1 — mac policy hmac-sha1 infra\sshd_config:23 ">
+      <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="hmac-sha1 — mac policy hmac-sha1 infra\sshd_config:22 ">
         <td><span class="pill sev-medium">medium</span></td>
         <td class="mono prio">P2</td>
         <td>
           <div class="f-title">HMAC-SHA1 — MAC policy</div>
           <div class="f-note"></div>
         </td>
-        <td class="mono loc">infra\sshd_config:23</td>
+        <td class="mono loc">infra\sshd_config:22</td>
         <td class="mono"><span class="repl">hmac-sha256</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.8 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.8 &gt; 7</div><div class="f-note">33% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="triple des — symmetric encryption triple des src\api\payments.js:33 64-bit block: sweet32. nist disallowed after 2023.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1091,7 +1137,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\api\payments.js:33</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="triple des — symmetric encryption triple des src\crypto\legacy.js:17 64-bit block: sweet32. nist disallowed after 2023.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1102,7 +1148,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\crypto\legacy.js:17</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2.2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2.2 &gt; 7</div><div class="f-note">36% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="hmac-sha1 — message authentication hmac-sha1 src\api\auth.js:46 ">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1113,7 +1159,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\api\auth.js:46</td>
         <td class="mono"><span class="repl">hmac-sha256</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.8 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.8 &gt; 7</div><div class="f-note">33% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="tls 1.2 — protocol configuration tls 1.2 services\identity\main.go:42 capping the maximum version prevents tls 1.3 and therefore hybrid post-quantum key exchange.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1124,7 +1170,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\identity\main.go:42</td>
         <td class="mono"><span class="repl">tls-1.3</span></td>
-        <td class="num mono" title="Mosca inequality">15 + 1.8 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>15 + 1.8 &gt; 7</div><div class="f-note">85% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="tls 1.2 — protocol configuration tls 1.2 services\identity\main.go:44 static-rsa or legacy cipher suite.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1135,7 +1181,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\identity\main.go:44</td>
         <td class="mono"><span class="repl">tls-1.3</span></td>
-        <td class="num mono" title="Mosca inequality">15 + 1.8 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>15 + 1.8 &gt; 7</div><div class="f-note">85% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="aes-128-cbc — symmetric encryption aes-128-cbc services\ledger\main.py:40 grover&#39;s algorithm gives ~2^64 quantum work against aes-128. move to aes-256 for data that must outlive the machine.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1146,7 +1192,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\ledger\main.py:40</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2 &gt; 7</div><div class="f-note">35% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="aes-128-cbc — symmetric encryption aes-128-cbc src\api\payments.js:11 cbc without an aead is vulnerable to padding oracles when not authenticated.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1157,7 +1203,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\api\payments.js:11</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2 &gt; 7</div><div class="f-note">35% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="aes-128-cbc — symmetric encryption aes-128-cbc src\api\payments.js:16 cbc without an aead is vulnerable to padding oracles when not authenticated.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1168,7 +1214,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">src\api\payments.js:16</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 2 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 2 &gt; 7</div><div class="f-note">35% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="crypto-js@3.1.9 — aes-128 aes-128 package-lock.json:15 crypto-js is unmaintained, defaults to aes-128-cbc, and lacks modern aead and post-quantum primitives. replace with @noble/ciphers or the webcrypto api.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1179,7 +1225,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">package-lock.json:15</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.5 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.5 &gt; 7</div><div class="f-note">31% P(HNDL)</div></td>
       </tr>
       <tr class="finding sev-medium" data-sev="medium" data-new="0" data-text="fernet (aes-128-cbc + hmac-sha256) — symmetric encryption fernet (aes-128-cbc + hmac-sha256) services\ledger\main.py:34 python cryptography fernet uses a 128-bit aes key.">
         <td><span class="pill sev-medium">medium</span></td>
@@ -1190,7 +1236,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
         </td>
         <td class="mono loc">services\ledger\main.py:34</td>
         <td class="mono"><span class="repl">aes-256-gcm</span></td>
-        <td class="num mono" title="Mosca inequality">7 + 1.5 &gt; 7</td>
+        <td class="num mono" title="Mosca inequality"><div>7 + 1.5 &gt; 7</div><div class="f-note">31% P(HNDL)</div></td>
       </tr></tbody>
     </table>
   </div>
@@ -1228,133 +1274,133 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
   </div>
     <div class="algo-row">
       <div class="algo-name mono">SHA-1</div>
-      <div class="algo-bar"><span class="sev-critical" style="width:30.8%"></span></div>
+      <div class="algo-bar"><span class="sev-critical" style="width:33.3%"></span></div>
       <div class="algo-count mono">4</div>
       <div class="algo-repl mono">sha256</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">MD5</div>
-      <div class="algo-bar"><span class="sev-critical" style="width:30.8%"></span></div>
+      <div class="algo-bar"><span class="sev-critical" style="width:33.3%"></span></div>
       <div class="algo-count mono">4</div>
       <div class="algo-repl mono">sha256</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">TLS 1.0</div>
-      <div class="algo-bar"><span class="sev-critical" style="width:30.8%"></span></div>
+      <div class="algo-bar"><span class="sev-critical" style="width:33.3%"></span></div>
       <div class="algo-count mono">4</div>
       <div class="algo-repl mono">tls-1.3</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">RC4</div>
-      <div class="algo-bar"><span class="sev-critical" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-critical" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">aes-256-gcm</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">ssh-rsa (RSA/SHA-1)</div>
-      <div class="algo-bar"><span class="sev-critical" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-critical" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">ml-dsa-65</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">HMAC-MD5</div>
-      <div class="algo-bar"><span class="sev-critical" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-critical" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">hmac-sha256</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">TLS 1.1</div>
-      <div class="algo-bar"><span class="sev-critical" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-critical" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">tls-1.3</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">RSA</div>
       <div class="algo-bar"><span class="sev-high" style="width:100.0%"></span></div>
-      <div class="algo-count mono">13</div>
-      <div class="algo-repl mono">ml-kem-768</div>
-    </div>
-    <div class="algo-row">
-      <div class="algo-name mono">RSA-2048</div>
-      <div class="algo-bar"><span class="sev-high" style="width:46.2%"></span></div>
-      <div class="algo-count mono">6</div>
+      <div class="algo-count mono">12</div>
       <div class="algo-repl mono">ml-dsa-65</div>
     </div>
     <div class="algo-row">
+      <div class="algo-name mono">RSA-2048</div>
+      <div class="algo-bar"><span class="sev-high" style="width:58.3%"></span></div>
+      <div class="algo-count mono">7</div>
+      <div class="algo-repl mono">ml-kem-768</div>
+    </div>
+    <div class="algo-row">
       <div class="algo-name mono">Triple DES</div>
-      <div class="algo-bar"><span class="sev-high" style="width:30.8%"></span></div>
+      <div class="algo-bar"><span class="sev-high" style="width:33.3%"></span></div>
       <div class="algo-count mono">4</div>
       <div class="algo-repl mono">aes-256-gcm</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">Diffie-Hellman (finite field)</div>
-      <div class="algo-bar"><span class="sev-high" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-high" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">x25519mlkem768</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">ECDH</div>
-      <div class="algo-bar"><span class="sev-high" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-high" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">x25519mlkem768</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">ECDSA</div>
-      <div class="algo-bar"><span class="sev-high" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-high" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">ml-dsa-65</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">AES-128-CBC</div>
-      <div class="algo-bar"><span class="sev-medium" style="width:23.1%"></span></div>
+      <div class="algo-bar"><span class="sev-medium" style="width:25.0%"></span></div>
       <div class="algo-count mono">3</div>
       <div class="algo-repl mono">aes-256-gcm</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">HMAC-SHA1</div>
-      <div class="algo-bar"><span class="sev-medium" style="width:15.4%"></span></div>
+      <div class="algo-bar"><span class="sev-medium" style="width:16.7%"></span></div>
       <div class="algo-count mono">2</div>
       <div class="algo-repl mono">hmac-sha256</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">TLS 1.2</div>
-      <div class="algo-bar"><span class="sev-medium" style="width:15.4%"></span></div>
+      <div class="algo-bar"><span class="sev-medium" style="width:16.7%"></span></div>
       <div class="algo-count mono">2</div>
       <div class="algo-repl mono">tls-1.3</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">AES-128</div>
-      <div class="algo-bar"><span class="sev-medium" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-medium" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">aes-256-gcm</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">Fernet (AES-128-CBC + HMAC-SHA256)</div>
-      <div class="algo-bar"><span class="sev-medium" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-medium" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">aes-256-gcm</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">SHA-256</div>
-      <div class="algo-bar"><span class="sev-info" style="width:15.4%"></span></div>
+      <div class="algo-bar"><span class="sev-info" style="width:16.7%"></span></div>
       <div class="algo-count mono">2</div>
       <div class="algo-repl mono"><span class="muted">—</span></div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">HMAC-SHA256</div>
-      <div class="algo-bar"><span class="sev-info" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-info" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono"><span class="muted">—</span></div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">AES-256-CBC</div>
-      <div class="algo-bar"><span class="sev-info" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-info" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono">aes-256-gcm</div>
     </div>
     <div class="algo-row">
       <div class="algo-name mono">PBKDF2</div>
-      <div class="algo-bar"><span class="sev-info" style="width:7.7%"></span></div>
+      <div class="algo-bar"><span class="sev-info" style="width:8.3%"></span></div>
       <div class="algo-count mono">1</div>
       <div class="algo-repl mono"><span class="muted">—</span></div>
     </div>
@@ -1447,6 +1493,55 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
           </li><li class="ctl fail">
             <span class="ctl-mark">✕</span>
             <span><b>Long-lived ePHI is not exposed to HNDL</b><span class="ctl-count mono">19</span><br><span class="muted">Treat every quantum-vulnerable confidentiality primitive as an active disclosure and prioritise hybrid KEM.</span></span>
+          </li></ul>
+      </article><article class="comp-card bad">
+        <header>
+          <div><h3>BSI TR-02102</h3><span class="muted">BSI (Germany)</span></div>
+          <span class="pill sev-critical">FAIL</span>
+        </header>
+        <div class="comp-score mono">16.7<span>/100</span> · 39 violations</div>
+        <p class="muted">RSA &lt; 3000-bit deprecated after 2025; hybrid PQC transition active; critical PQC migration by 2030</p>
+        <ul class="ctl-list"><li class="ctl fail">
+            <span class="ctl-mark">✕</span>
+            <span><b>TLS 1.2 or TLS 1.3 only (BSI TR-02102-2)</b><span class="ctl-count mono">5</span><br><span class="muted">Enforce TLS 1.3 (preferred) or TLS 1.2 with PFS-only cipher suites.</span></span>
+          </li><li class="ctl pass">
+            <span class="ctl-mark">✓</span>
+            <span><b>Hybrid PQC key exchange on endpoints</b></span>
+          </li><li class="ctl fail">
+            <span class="ctl-mark">✕</span>
+            <span><b>Classical RSA keys are at least 3000 bits</b><span class="ctl-count mono">7</span><br><span class="muted">Upgrade RSA-2048/1024/512 keys and certificates to &gt;= 3072-bit RSA during transition and migrate to ML-DSA-65 / ML-KEM-768.</span></span>
+          </li><li class="ctl fail">
+            <span class="ctl-mark">✕</span>
+            <span><b>Symmetric encryption excludes DES, 3DES, RC4 and NULL</b><span class="ctl-count mono">5</span><br><span class="muted">Replace DES, 3DES, RC4 and export ciphers with AES-256-GCM or ChaCha20-Poly1305.</span></span>
+          </li><li class="ctl fail">
+            <span class="ctl-mark">✕</span>
+            <span><b>Collision-resistant hashing (no MD5 or SHA-1)</b><span class="ctl-count mono">8</span><br><span class="muted">Replace MD5 and SHA-1 with SHA-256 or SHA-384 and re-issue affected signatures.</span></span>
+          </li><li class="ctl fail">
+            <span class="ctl-mark">✕</span>
+            <span><b>Digital signatures transition to ML-DSA / XMSS / LMS</b><span class="ctl-count mono">14</span><br><span class="muted">Plan dual-signing with ML-DSA-65 or stateful hash-based signatures (XMSS/LMS) for firmware.</span></span>
+          </li></ul>
+      </article><article class="comp-card bad">
+        <header>
+          <div><h3>EU PQC Roadmap</h3><span class="muted">European Commission / NIS Cooperation Group</span></div>
+          <span class="pill sev-critical">FAIL</span>
+        </header>
+        <div class="comp-score mono">20<span>/100</span> · 52 violations</div>
+        <p class="muted">Inventory by 2026; high-risk infrastructure by 2030; broad transition by 2035</p>
+        <ul class="ctl-list"><li class="ctl fail">
+            <span class="ctl-mark">✕</span>
+            <span><b>Eliminate classically broken primitives</b><span class="ctl-count mono">18</span><br><span class="muted">Upgrade legacy hashes, symmetric ciphers, TLS versions and weak RSA keys before PQC rollout.</span></span>
+          </li><li class="ctl pass">
+            <span class="ctl-mark">✓</span>
+            <span><b>High-risk key exchange protected against HNDL</b></span>
+          </li><li class="ctl fail">
+            <span class="ctl-mark">✕</span>
+            <span><b>Long-lived confidential data is not inside the Mosca window</b><span class="ctl-count mono">19</span><br><span class="muted">Prioritise confidential data stores and external endpoints violating Mosca’s inequality.</span></span>
+          </li><li class="ctl fail">
+            <span class="ctl-mark">✕</span>
+            <span><b>Asymmetric signatures have a PQC migration path</b><span class="ctl-count mono">14</span><br><span class="muted">Introduce ML-DSA-65 or SLH-DSA alongside classical signatures during the transition period.</span></span>
+          </li><li class="ctl fail">
+            <span class="ctl-mark">✕</span>
+            <span><b>Cryptographic agility demonstrated in the estate</b><span class="ctl-count mono">1</span><br><span class="muted">Deploy @noble/post-quantum, liboqs, or hybrid ML-KEM TLS groups to prove upgrade readiness.</span></span>
           </li></ul>
       </article></div>
   </section>
@@ -1595,6 +1690,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
           <li><b>draft-ietf-tls-ecdhe-mlkem</b> — Hybrid ECDHE-MLKEM key agreement for TLS 1.3</li>
           <li><b>CycloneDX 1.6</b> — Cryptography Bill of Materials</li>
           <li><b>CNSA 2.0</b> — NSA Commercial National Security Algorithm Suite</li>
+          <li><b>BSI TR-02102-1/-2</b>: German Federal Office for Information Security Cryptographic Guidelines</li>
+          <li><b>EU PQC Roadmap</b>: European Commission Coordinated PQC Transition (2024/1101)</li>
         </ul>
       </div>
     </div>
@@ -1602,13 +1699,13 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
 
   <footer>
     <div class="footer-brand"><span class="brand-mark" style="width:16px;height:16px"></span> MOSCA</div>
-    <div>Generated by MOSCA v3.1.0 · 56 findings · scan completed in 68 ms</div>
+    <div>Generated by MOSCA v4.0.0 · 56 findings · scan completed in 78 ms</div>
     <div><a href="#" id="download-cbom">Download CBOM (CycloneDX 1.6)</a></div>
   </footer>
 </main>
 
-<script id="mosca-data" type="application/json">{"summary":{"generatedAt":"2026-11-10T01:54:17.149Z","crqcYear":2033,"yearsToCRQC":7,"currentYear":2026,"totalFindings":56,"actionable":51,"bySeverity":{"critical":16,"high":23,"medium":12,"low":0,"info":5},"byPrimitive":{"hash":10,"symmetric":11,"signature":14,"mac":4,"protocol":7,"pke":7,"key-agreement":2,"kdf":1},"byKind":{"source":41,"config":12,"endpoint":0,"captured-session":0,"chain":0,"artifact":1,"dependency":2},"quantumReadinessIndex":23.9,"hndlExposure":0,"hndlApplicable":false,"capturedSessions":0,"capturedHndlApplicable":false,"hndlCapturedRatio":0,"capturedHybridSessions":0,"capturedClassicalSessions":0,"capturedServers":[],"endpointsInspected":0,"tlsEndpoints":0,"sshEndpoints":0,"endpointsWithPqc":0,"exposedItems":51,"effortDays":27,"rawOccurrences":51,"uniqueMigrationSites":51,"duplicateOccurrences":0,"migrationSpread":1,"sensitivity":[{"year":2029,"yearsToCRQC":3,"exposedItems":51,"exposedShare":100,"totalActionable":51},{"year":2033,"yearsToCRQC":7,"exposedItems":51,"exposedShare":100,"totalActionable":51},{"year":2038,"yearsToCRQC":12,"exposedItems":8,"exposedShare":15.7,"totalActionable":51},{"year":2045,"yearsToCRQC":19,"exposedItems":0,"exposedShare":0,"totalActionable":51}],"topRisk":{"id":"go-hash","kind":"source","title":"SHA-1 — hashing","algorithm":"sha1","algorithmLabel":"SHA-1","primitive":"hash","location":{"file":"services\\identity\\main.go","line":30,"column":7},"snippet":"h := sha1.New()","matched":"sha1.New(","confidence":"high","note":"SHAttered (2017) and chosen-prefix collisions (2020).","language":"go","quantum":"broken","classical":"broken","replacement":"sha256","standard":null,"hybrid":null,"count":4,"shelfLife":15,"dataClass":"identity data","leadTime":2.2,"yearsToCRQC":7,"mosca":{"exposed":true,"shelfLife":15,"leadTime":2.2,"yearsToCRQC":7,"anchorYear":2026,"inequality":"15 + 2.2 > 7","kind":"integrity"},"fingerprint":"38943edea0d97880a20840f45819c64e","positive":false,"score":73.8,"severity":"critical","priority":"P0","replacementLabel":"SHA-256"}},"items":[{"algorithm":"sha1","algorithmLabel":"SHA-1","quantum":"broken","classical":"broken","severity":"critical","score":73.8,"shelfLife":15,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"services\\identity\\main.go","line":30,"column":7},"fingerprint":"38943edea0d97880a20840f45819c64e","baselineStatus":null,"isNew":false},{"algorithm":"sha1","algorithmLabel":"SHA-1","quantum":"broken","classical":"broken","severity":"critical","score":71.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"config","location":{"file":"infra\\openssl.cnf","line":6,"column":1},"fingerprint":"04a6d22c129f3207c24fc9bff1e85ce8","baselineStatus":null,"isNew":false},{"algorithm":"sha1","algorithmLabel":"SHA-1","quantum":"broken","classical":"broken","severity":"critical","score":70.5,"shelfLife":10,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"src\\finance\\treasury-report.js","line":12,"column":25},"fingerprint":"cbedc23e6c98bbe9f95d363c47423b4b","baselineStatus":null,"isNew":false},{"algorithm":"sha1","algorithmLabel":"SHA-1","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"deploy\\tls.sh","line":27,"column":1},"fingerprint":"1a347b7971d81bd006bf7b1e0cee1c58","baselineStatus":null,"isNew":false},{"algorithm":"md5","algorithmLabel":"MD5","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":36,"column":32},"fingerprint":"e1c49811a98027444149ec0571273454","baselineStatus":null,"isNew":false},{"algorithm":"md5","algorithmLabel":"MD5","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"services\\ledger\\main.py","line":29,"column":12},"fingerprint":"6bb4893ff17279850ee4f3542755d277","baselineStatus":null,"isNew":false},{"algorithm":"md5","algorithmLabel":"MD5","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"src\\api\\auth.js","line":34,"column":17},"fingerprint":"1257a2047a8062f7461ab2e3fd92d510","baselineStatus":null,"isNew":false},{"algorithm":"md5","algorithmLabel":"MD5","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"src\\crypto\\legacy.js","line":9,"column":17},"fingerprint":"4f47facdf6a6b30bd03ff23b7456f61f","baselineStatus":null,"isNew":false},{"algorithm":"rc4","algorithmLabel":"RC4","quantum":"broken","classical":"broken","severity":"critical","score":68.2,"shelfLife":7,"leadTime":1.5,"priority":"P0","primitive":"symmetric","kind":"config","location":{"file":"infra\\nginx.conf","line":18,"column":1},"fingerprint":"517c73b8c80d161e3f035ecef70a38be","baselineStatus":null,"isNew":false},{"algorithm":"ssh-rsa","algorithmLabel":"ssh-rsa (RSA/SHA-1)","quantum":"broken","classical":"broken","severity":"critical","score":68.2,"shelfLife":7,"leadTime":1.5,"priority":"P0","primitive":"signature","kind":"config","location":{"file":"infra\\sshd_config","line":14,"column":1},"fingerprint":"5e78cc0bb105f22f0628eb62ff28c12c","baselineStatus":null,"isNew":false},{"algorithm":"hmac-md5","algorithmLabel":"HMAC-MD5","quantum":"broken","classical":"broken","severity":"critical","score":65.2,"shelfLife":7,"leadTime":1.5,"priority":"P0","primitive":"mac","kind":"source","location":{"file":"src\\crypto\\legacy.js","line":13,"column":17},"fingerprint":"0dfacb06e30932c7c56a202f5f80fe57","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.0","algorithmLabel":"TLS 1.0","quantum":"weakened","classical":"broken","severity":"critical","score":53.8,"shelfLife":15,"leadTime":2.2,"priority":"P0","primitive":"protocol","kind":"source","location":{"file":"services\\identity\\main.go","line":41,"column":3},"fingerprint":"e801bf49fc5a23375cc8ff346b11cb07","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.0","algorithmLabel":"TLS 1.0","quantum":"weakened","classical":"broken","severity":"critical","score":51.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"protocol","kind":"config","location":{"file":"infra\\nginx.conf","line":17,"column":1},"fingerprint":"246096352456a884144df6e2156bbaf4","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.0","algorithmLabel":"TLS 1.0","quantum":"weakened","classical":"broken","severity":"critical","score":51.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"protocol","kind":"config","location":{"file":"infra\\openssl.cnf","line":23,"column":1},"fingerprint":"d50cc506d96e51294e6c6468b6001013","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.0","algorithmLabel":"TLS 1.0","quantum":"weakened","classical":"broken","severity":"critical","score":48.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"protocol","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":42,"column":16},"fingerprint":"fcc9e01f5ef8a01c29052c4986b85312","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.1","algorithmLabel":"TLS 1.1","quantum":"weakened","classical":"broken","severity":"critical","score":45.2,"shelfLife":7,"leadTime":1.5,"priority":"P0","primitive":"protocol","kind":"source","location":{"file":"src\\crypto\\legacy.js","line":28,"column":3},"fingerprint":"0f2c50b12876aa32771e3b0d85e749dc","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":65.5,"shelfLife":15,"leadTime":2.9,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"services\\identity\\main.go","line":20,"column":14},"fingerprint":"d76c9884a4903f43c3586cb614d6c3de","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":63.2,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"config","location":{"file":"infra\\sshd_config","line":9,"column":1},"fingerprint":"eb1c3ef52d959c77641a98c1be59d2ea","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":62.7,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"pke","kind":"dependency","location":{"file":"package-lock.json","line":20,"column":1},"fingerprint":"55848f51a25f50ecfb4b4ec16c75b17b","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":62.2,"shelfLife":10,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\billing\\invoice.js","line":25,"column":25},"fingerprint":"6aa1462ccf0a286f6ed8b7b0be022b80","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":62.2,"shelfLife":10,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\finance\\treasury-report.js","line":13,"column":28},"fingerprint":"87d1e9f0f1966ee9a569ea5b6614b4cb","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":60.2,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"deploy\\tls.sh","line":24,"column":1},"fingerprint":"f962520f5f0844a1fc4dd795cfcf37fe","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":60.2,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":22,"column":38},"fingerprint":"22e550332b3a7f224ad8339d23ecfdae","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":60.2,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":28,"column":31},"fingerprint":"eec7600e52abf3d09c6e408bfc5ffc94","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":60.2,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\api\\auth.js","line":11,"column":42},"fingerprint":"9869163a2eaaf65c0c08d60bc98fe9f5","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":60.2,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\api\\auth.js","line":21,"column":7},"fingerprint":"4f2d636cf4db67fd45bbc6a65d662d5d","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":60.2,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\api\\auth.js","line":26,"column":41},"fingerprint":"af1eba15f83e52fef0f3d6430c63033d","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":60.2,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\crypto\\transport.js","line":23,"column":25},"fingerprint":"f1cd7be274ca34678043dc4ca1869f7d","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":60.2,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\crypto\\transport.js","line":30,"column":17},"fingerprint":"482faedf15d9f4b65eaef1c5f3d169bd","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":59.7,"shelfLife":7,"leadTime":2.4,"priority":"P1","primitive":"signature","kind":"artifact","location":{"file":"deploy\\legacy-public.pem","line":1,"column":1},"fingerprint":"74ee739303b67cac4fb5d0b71e401b47","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":57.7,"shelfLife":7,"leadTime":2.4,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"deploy\\tls.sh","line":12,"column":1},"fingerprint":"1c30fd3350744f1cda79d3832bd61802","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":57.7,"shelfLife":7,"leadTime":2.4,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"services\\ledger\\main.py","line":20,"column":12},"fingerprint":"c3bcb54682a3437c8997a847fa2377b6","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":57.7,"shelfLife":7,"leadTime":2.4,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"src\\api\\auth.js","line":12,"column":3},"fingerprint":"a0301d48cf572c93660c892c5ca2d834","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":57.7,"shelfLife":7,"leadTime":2.4,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"src\\crypto\\transport.js","line":31,"column":5},"fingerprint":"6b8e897d9db7ed6b8be8ef51714c2baa","baselineStatus":null,"isNew":false},{"algorithm":"dh","algorithmLabel":"Diffie-Hellman (finite field)","quantum":"broken","classical":"acceptable","severity":"high","score":56.2,"shelfLife":7,"leadTime":1.5,"priority":"P1","primitive":"key-agreement","kind":"config","location":{"file":"infra\\sshd_config","line":17,"column":1},"fingerprint":"52b9b0e5d069b56547f70afd4b583908","baselineStatus":null,"isNew":false},{"algorithm":"ecdh","algorithmLabel":"ECDH","quantum":"broken","classical":"strong","severity":"high","score":53.2,"shelfLife":7,"leadTime":1.5,"priority":"P1","primitive":"key-agreement","kind":"config","location":{"file":"infra\\nginx.conf","line":22,"column":1},"fingerprint":"4aec6258cfc1d8006e70cd6584ffadf1","baselineStatus":null,"isNew":false},{"algorithm":"ecdsa","algorithmLabel":"ECDSA","quantum":"broken","classical":"strong","severity":"high","score":53.2,"shelfLife":7,"leadTime":1.5,"priority":"P1","primitive":"signature","kind":"config","location":{"file":"infra\\sshd_config","line":10,"column":1},"fingerprint":"6e148143096775a226bbb4545f19e2cb","baselineStatus":null,"isNew":false},{"algorithm":"3des","algorithmLabel":"Triple DES","quantum":"weakened","classical":"weak","severity":"high","score":45.5,"shelfLife":7,"leadTime":2.2,"priority":"P1","primitive":"symmetric","kind":"config","location":{"file":"infra\\nginx.conf","line":18,"column":1},"fingerprint":"59de8c6d6449844d7a114d981c0f2ab0","baselineStatus":null,"isNew":false},{"algorithm":"3des","algorithmLabel":"Triple DES","quantum":"weakened","classical":"weak","severity":"high","score":45.5,"shelfLife":7,"leadTime":2.2,"priority":"P1","primitive":"symmetric","kind":"config","location":{"file":"infra\\sshd_config","line":20,"column":1},"fingerprint":"3968a2f2ec345589782f5c58c3806e12","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"medium","score":57.7,"shelfLife":7,"leadTime":2.4,"priority":"P2","primitive":"pke","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":23,"column":19},"fingerprint":"4a5b236626084a213a5fa8965500d1a8","baselineStatus":null,"isNew":false},{"algorithm":"hmac-sha1","algorithmLabel":"HMAC-SHA1","quantum":"weakened","classical":"weak","severity":"medium","score":43.6,"shelfLife":7,"leadTime":1.8,"priority":"P2","primitive":"mac","kind":"config","location":{"file":"infra\\sshd_config","line":23,"column":1},"fingerprint":"e3c2d949003ae7dfc128e8b25a981a4d","baselineStatus":null,"isNew":false},{"algorithm":"3des","algorithmLabel":"Triple DES","quantum":"weakened","classical":"weak","severity":"medium","score":42.5,"shelfLife":7,"leadTime":2.2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"src\\api\\payments.js","line":33,"column":25},"fingerprint":"ac3cb27e89f147e88301e142c09f85dc","baselineStatus":null,"isNew":false},{"algorithm":"3des","algorithmLabel":"Triple DES","quantum":"weakened","classical":"weak","severity":"medium","score":42.5,"shelfLife":7,"leadTime":2.2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"src\\crypto\\legacy.js","line":17,"column":25},"fingerprint":"5041aeef754519e2b3ec42caa73ae9c4","baselineStatus":null,"isNew":false},{"algorithm":"hmac-sha1","algorithmLabel":"HMAC-SHA1","quantum":"weakened","classical":"weak","severity":"medium","score":40.6,"shelfLife":7,"leadTime":1.8,"priority":"P2","primitive":"mac","kind":"source","location":{"file":"src\\api\\auth.js","line":46,"column":17},"fingerprint":"3597c976be610e012428dc4809871276","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.2","algorithmLabel":"TLS 1.2","quantum":"weakened","classical":"acceptable","severity":"medium","score":40,"shelfLife":15,"leadTime":1.8,"priority":"P2","primitive":"protocol","kind":"source","location":{"file":"services\\identity\\main.go","line":42,"column":3},"fingerprint":"7a7a62b79564649bb8d47f5ffe016ff6","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.2","algorithmLabel":"TLS 1.2","quantum":"weakened","classical":"acceptable","severity":"medium","score":40,"shelfLife":15,"leadTime":1.8,"priority":"P2","primitive":"protocol","kind":"source","location":{"file":"services\\identity\\main.go","line":44,"column":4},"fingerprint":"8367e72848d5a1388acbc3121d99b7ef","baselineStatus":null,"isNew":false},{"algorithm":"aes-128-cbc","algorithmLabel":"AES-128-CBC","quantum":"weakened","classical":"acceptable","severity":"medium","score":35.7,"shelfLife":7,"leadTime":2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"services\\ledger\\main.py","line":40,"column":21},"fingerprint":"3ec11336d449056077df2c1a76522f2a","baselineStatus":null,"isNew":false},{"algorithm":"aes-128-cbc","algorithmLabel":"AES-128-CBC","quantum":"weakened","classical":"acceptable","severity":"medium","score":35.7,"shelfLife":7,"leadTime":2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"src\\api\\payments.js","line":11,"column":25},"fingerprint":"be5af587d2d38c02a145be0c9bd31122","baselineStatus":null,"isNew":false},{"algorithm":"aes-128-cbc","algorithmLabel":"AES-128-CBC","quantum":"weakened","classical":"acceptable","severity":"medium","score":35.7,"shelfLife":7,"leadTime":2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"src\\api\\payments.js","line":16,"column":27},"fingerprint":"9f5267b6d5c1cb895fda1bc83ace8d1c","baselineStatus":null,"isNew":false},{"algorithm":"aes-128","algorithmLabel":"AES-128","quantum":"weakened","classical":"strong","severity":"medium","score":32.7,"shelfLife":7,"leadTime":1.5,"priority":"P2","primitive":"symmetric","kind":"dependency","location":{"file":"package-lock.json","line":15,"column":1},"fingerprint":"c059d51eef863fcc195e34d19edb40fc","baselineStatus":null,"isNew":false},{"algorithm":"fernet","algorithmLabel":"Fernet (AES-128-CBC + HMAC-SHA256)","quantum":"weakened","classical":"strong","severity":"medium","score":30.2,"shelfLife":7,"leadTime":1.5,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"services\\ledger\\main.py","line":34,"column":12},"fingerprint":"a14b9340c4315430fff21cc37cc276af","baselineStatus":null,"isNew":false},{"algorithm":"sha256","algorithmLabel":"SHA-256","quantum":"safe","classical":"strong","severity":"info","score":0,"shelfLife":7,"leadTime":1.8,"priority":"—","primitive":"hash","kind":"source","location":{"file":"services\\ledger\\main.py","line":24,"column":50},"fingerprint":"bf545acbd204fe8414aca6671670bb70","baselineStatus":null,"isNew":false},{"algorithm":"hmac-sha256","algorithmLabel":"HMAC-SHA256","quantum":"safe","classical":"strong","severity":"info","score":0,"shelfLife":7,"leadTime":1.5,"priority":"—","primitive":"mac","kind":"source","location":{"file":"src\\api\\payments.js","line":24,"column":17},"fingerprint":"9cdd4324513e31f8bb0058fb8483ae9b","baselineStatus":null,"isNew":false},{"algorithm":"sha256","algorithmLabel":"SHA-256","quantum":"safe","classical":"strong","severity":"info","score":0,"shelfLife":10,"leadTime":1.8,"priority":"—","primitive":"hash","kind":"source","location":{"file":"src\\billing\\invoice.js","line":17,"column":17},"fingerprint":"81b360f242b6d00ee5a04b917ac5414d","baselineStatus":null,"isNew":false},{"algorithm":"aes-256-cbc","algorithmLabel":"AES-256-CBC","quantum":"safe","classical":"acceptable","severity":"info","score":0,"shelfLife":10,"leadTime":1.5,"priority":"—","primitive":"symmetric","kind":"source","location":{"file":"src\\billing\\invoice.js","line":11,"column":25},"fingerprint":"d13bead2b2c657d8fc5132b4f9f4a090","baselineStatus":null,"isNew":false},{"algorithm":"pbkdf2","algorithmLabel":"PBKDF2","quantum":"safe","classical":"acceptable","severity":"info","score":0,"shelfLife":7,"leadTime":1.5,"priority":"—","primitive":"kdf","kind":"source","location":{"file":"src\\crypto\\transport.js","line":41,"column":17},"fingerprint":"f34bbfb5efd65c86fa6fabe026be2155","baselineStatus":null,"isNew":false}]}</script>
-<script id="mosca-cbom" type="application/json">{"bomFormat":"CycloneDX","specVersion":"1.6","serialNumber":"urn:uuid:038ca8ea-2363-4435-9b48-122fc2756470","version":1,"metadata":{"timestamp":"2026-11-10T01:54:17.149Z","tools":{"components":[{"type":"application","name":"mosca","version":"3.1.0","description":"Post-quantum cryptography exposure scanner"}]},"component":{"type":"application","bom-ref":"application","name":"vulnerable-app","version":"1.0.0"},"properties":[{"name":"mosca:quantumReadinessIndex","value":"23.9"},{"name":"mosca:crqcYear","value":"2033"},{"name":"mosca:harvestNowDecryptLaterExposure","value":"n/a"},{"name":"mosca:hndlCapturedRatio","value":"n/a"}]},"components":[{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/sha1","name":"SHA-1","description":"SHAttered (2017) and chosen-prefix collisions (2020).","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"hash","executionEnvironment":"software-plain-software","implementationPlatform":"go","certificationLevel":[],"padding":"none","cryptoFunctions":["digest"],"classicalSecurityLevel":0,"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"hash"},{"name":"mosca:replacement","value":"sha256"},{"name":"mosca:moscaInequality","value":"15 + 2.2 > 7"},{"name":"mosca:location","value":"services\\identity\\main.go"},{"name":"mosca:location","value":"infra\\openssl.cnf"},{"name":"mosca:location","value":"src\\finance\\treasury-report.js"},{"name":"mosca:location","value":"deploy\\tls.sh"}],"evidence":{"occurrences":4,"identity":{"field":"name","confidence":0.9,"concludedValue":"SHA-1"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/md5","name":"MD5","description":"Practical collisions since 2004. Never use for security.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"hash","executionEnvironment":"software-plain-software","implementationPlatform":"java","certificationLevel":[],"padding":"none","cryptoFunctions":["digest"],"classicalSecurityLevel":0,"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"hash"},{"name":"mosca:replacement","value":"sha256"},{"name":"mosca:moscaInequality","value":"7 + 2.2 > 7"},{"name":"mosca:location","value":"services\\gateway\\SignatureService.java"},{"name":"mosca:location","value":"services\\ledger\\main.py"},{"name":"mosca:location","value":"src\\api\\auth.js"},{"name":"mosca:location","value":"src\\crypto\\legacy.js"}],"evidence":{"occurrences":4,"identity":{"field":"name","confidence":0.9,"concludedValue":"MD5"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/rc4","name":"RC4","description":"Biased keystream. Prohibited by RFC 7465.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\nginx.conf"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"RC4"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/ssh-rsa","name":"ssh-rsa (RSA/SHA-1)","description":"Disabled by default in OpenSSH 8.8+. SHA-1 signature.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"signature","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"signature"},{"name":"mosca:replacement","value":"ml-dsa-65"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\sshd_config"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"ssh-rsa (RSA/SHA-1)"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/hmac-md5","name":"HMAC-MD5","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"mac","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"mac"},{"name":"mosca:replacement","value":"hmac-sha256"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"src\\crypto\\legacy.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"HMAC-MD5"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/tls-1.0","name":"TLS 1.0","description":"RFC 8996 deprecates TLS 1.0 and 1.1. BEAST, POODLE-adjacent issues.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"other","executionEnvironment":"software-plain-software","implementationPlatform":"go","certificationLevel":[],"padding":"none","cryptoFunctions":[],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"protocol"},{"name":"mosca:replacement","value":"tls-1.3"},{"name":"mosca:moscaInequality","value":"15 + 2.2 > 7"},{"name":"mosca:location","value":"services\\identity\\main.go"},{"name":"mosca:location","value":"infra\\nginx.conf"},{"name":"mosca:location","value":"infra\\openssl.cnf"},{"name":"mosca:location","value":"services\\gateway\\SignatureService.java"}],"evidence":{"occurrences":4,"identity":{"field":"name","confidence":0.9,"concludedValue":"TLS 1.0"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/tls-1.1","name":"TLS 1.1","description":"RFC 8996 deprecates TLS 1.1.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"other","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"padding":"none","cryptoFunctions":[],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"protocol"},{"name":"mosca:replacement","value":"tls-1.3"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"src\\crypto\\legacy.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"TLS 1.1"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/rsa","name":"RSA","description":"Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"pke","executionEnvironment":"software-plain-software","implementationPlatform":"go","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"pke"},{"name":"mosca:replacement","value":"ml-kem-768"},{"name":"mosca:standard","value":"FIPS 203 (ML-KEM) / FIPS 204 (ML-DSA)"},{"name":"mosca:moscaInequality","value":"15 + 2.9 > 7"},{"name":"mosca:location","value":"services\\identity\\main.go"},{"name":"mosca:location","value":"infra\\sshd_config"},{"name":"mosca:location","value":"package-lock.json"},{"name":"mosca:location","value":"src\\billing\\invoice.js"},{"name":"mosca:location","value":"src\\finance\\treasury-report.js"},{"name":"mosca:location","value":"deploy\\tls.sh"},{"name":"mosca:location","value":"services\\gateway\\SignatureService.java"},{"name":"mosca:location","value":"src\\api\\auth.js"},{"name":"mosca:location","value":"src\\crypto\\transport.js"}],"evidence":{"occurrences":13,"identity":{"field":"name","confidence":0.9,"concludedValue":"RSA"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/rsa-2048","name":"RSA-2048","description":"Classically fine today, but NIST deprecates it for new use after 2030 and disallows it after 2035.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"signature","parameterSetIdentifier":"2048","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"signature"},{"name":"mosca:replacement","value":"ml-dsa-65"},{"name":"mosca:standard","value":"FIPS 203"},{"name":"mosca:moscaInequality","value":"7 + 2.4 > 7"},{"name":"mosca:location","value":"deploy\\legacy-public.pem"},{"name":"mosca:location","value":"deploy\\tls.sh"},{"name":"mosca:location","value":"services\\ledger\\main.py"},{"name":"mosca:location","value":"src\\api\\auth.js"},{"name":"mosca:location","value":"src\\crypto\\transport.js"},{"name":"mosca:location","value":"services\\gateway\\SignatureService.java"}],"evidence":{"occurrences":6,"identity":{"field":"name","confidence":0.9,"concludedValue":"RSA-2048"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/dh","name":"Diffie-Hellman (finite field)","description":"Shor solves the discrete logarithm problem over finite fields.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"key-agreement","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["keygen","derive"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"key-agreement"},{"name":"mosca:replacement","value":"x25519mlkem768"},{"name":"mosca:standard","value":"FIPS 203"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\sshd_config"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"Diffie-Hellman (finite field)"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/ecdh","name":"ECDH","description":"Shor solves ECDLP. Curve size does not help; P-521 is as dead as P-256.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"key-agreement","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["keygen","derive"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"key-agreement"},{"name":"mosca:replacement","value":"x25519mlkem768"},{"name":"mosca:standard","value":"FIPS 203 + draft-ietf-tls-ecdhe-mlkem"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\nginx.conf"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"ECDH"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/ecdsa","name":"ECDSA","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"signature","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"signature"},{"name":"mosca:replacement","value":"ml-dsa-65"},{"name":"mosca:standard","value":"FIPS 204"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\sshd_config"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"ECDSA"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/3des","name":"Triple DES","description":"64-bit block: Sweet32. NIST disallowed after 2023.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"weak"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 2.2 > 7"},{"name":"mosca:location","value":"infra\\nginx.conf"},{"name":"mosca:location","value":"infra\\sshd_config"},{"name":"mosca:location","value":"src\\api\\payments.js"},{"name":"mosca:location","value":"src\\crypto\\legacy.js"}],"evidence":{"occurrences":4,"identity":{"field":"name","confidence":0.9,"concludedValue":"Triple DES"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/hmac-sha1","name":"HMAC-SHA1","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"mac","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"weak"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"mac"},{"name":"mosca:replacement","value":"hmac-sha256"},{"name":"mosca:moscaInequality","value":"7 + 1.8 > 7"},{"name":"mosca:location","value":"infra\\sshd_config"},{"name":"mosca:location","value":"src\\api\\auth.js"}],"evidence":{"occurrences":2,"identity":{"field":"name","confidence":0.9,"concludedValue":"HMAC-SHA1"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/tls-1.2","name":"TLS 1.2","description":"Acceptable if the cipher suite is AEAD and the key exchange is hybrid.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"other","executionEnvironment":"software-plain-software","implementationPlatform":"go","certificationLevel":[],"padding":"none","cryptoFunctions":[],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"protocol"},{"name":"mosca:replacement","value":"tls-1.3"},{"name":"mosca:moscaInequality","value":"15 + 1.8 > 7"},{"name":"mosca:location","value":"services\\identity\\main.go"}],"evidence":{"occurrences":2,"identity":{"field":"name","confidence":0.9,"concludedValue":"TLS 1.2"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/aes-128-cbc","name":"AES-128-CBC","description":"CBC without an AEAD is vulnerable to padding oracles when not authenticated.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","parameterSetIdentifier":"128","executionEnvironment":"software-plain-software","implementationPlatform":"python","certificationLevel":[],"mode":"cbc","padding":"pkcs7","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":1}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 2 > 7"},{"name":"mosca:location","value":"services\\ledger\\main.py"},{"name":"mosca:location","value":"src\\api\\payments.js"}],"evidence":{"occurrences":3,"identity":{"field":"name","confidence":0.9,"concludedValue":"AES-128-CBC"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/aes-128","name":"AES-128","description":"Grover's algorithm gives ~2^64 quantum work against AES-128. Move to AES-256 for data that must outlive the machine.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","parameterSetIdentifier":"128","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"classicalSecurityLevel":128,"nistQuantumSecurityLevel":1}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"package-lock.json"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"AES-128"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/fernet","name":"Fernet (AES-128-CBC + HMAC-SHA256)","description":"Python cryptography Fernet uses a 128-bit AES key.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","executionEnvironment":"software-plain-software","implementationPlatform":"python","certificationLevel":[],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"services\\ledger\\main.py"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"Fernet (AES-128-CBC + HMAC-SHA256)"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/sha256","name":"SHA-256","description":"~128-bit post-quantum preimage security.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"hash","executionEnvironment":"software-plain-software","implementationPlatform":"python","certificationLevel":[],"padding":"none","cryptoFunctions":["digest"],"classicalSecurityLevel":128,"nistQuantumSecurityLevel":1}},"properties":[{"name":"mosca:quantumStatus","value":"safe"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"info"},{"name":"mosca:primitive","value":"hash"},{"name":"mosca:moscaInequality","value":"7 + 1.8 > 7"},{"name":"mosca:location","value":"services\\ledger\\main.py"},{"name":"mosca:location","value":"src\\billing\\invoice.js"}],"evidence":{"occurrences":2,"identity":{"field":"name","confidence":0.9,"concludedValue":"SHA-256"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/hmac-sha256","name":"HMAC-SHA256","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"mac","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"safe"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"info"},{"name":"mosca:primitive","value":"mac"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"src\\api\\payments.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"HMAC-SHA256"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/aes-256-cbc","name":"AES-256-CBC","description":"Prefer an AEAD mode (GCM or ChaCha20-Poly1305).","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","parameterSetIdentifier":"256","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"mode":"cbc","padding":"pkcs7","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":5}},"properties":[{"name":"mosca:quantumStatus","value":"safe"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"info"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"10 + 1.5 > 7"},{"name":"mosca:location","value":"src\\billing\\invoice.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"AES-256-CBC"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/pbkdf2","name":"PBKDF2","description":"Weak if the iteration count is low. Prefer Argon2id for passwords.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"key-derivation","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"padding":"none","cryptoFunctions":["derive"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"safe"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"info"},{"name":"mosca:primitive","value":"kdf"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"src\\crypto\\transport.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"PBKDF2"}}},{"type":"library","bom-ref":"pkg/npm/crypto-js@3.1.9","name":"crypto-js","version":"3.1.9","properties":[{"name":"mosca:cryptoPackageStatus","value":"deprecated"},{"name":"mosca:algorithm","value":"aes-128"},{"name":"mosca:lockfile","value":"package-lock.json"},{"name":"mosca:ecosystem","value":"npm"}]},{"type":"library","bom-ref":"pkg/npm/node-forge@1.3.0","name":"node-forge","version":"1.3.0","properties":[{"name":"mosca:cryptoPackageStatus","value":"quantum-vulnerable"},{"name":"mosca:algorithm","value":"rsa"},{"name":"mosca:lockfile","value":"package-lock.json"},{"name":"mosca:ecosystem","value":"npm"}]}],"dependencies":[{"ref":"application","dependsOn":["pkg/npm/crypto-js@3.1.9","pkg/npm/node-forge@1.3.0"]}]}</script>
+<script id="mosca-data" type="application/json">{"summary":{"generatedAt":"2026-11-30T20:55:05.334Z","crqcYear":2033,"yearsToCRQC":7,"currentYear":2026,"totalFindings":56,"actionable":51,"bySeverity":{"critical":16,"high":23,"medium":12,"low":0,"info":5},"byPrimitive":{"hash":10,"symmetric":11,"signature":14,"mac":4,"protocol":7,"pke":7,"key-agreement":2,"kdf":1},"byKind":{"source":41,"config":12,"endpoint":0,"captured-session":0,"chain":0,"artifact":1,"dependency":2},"quantumReadinessIndex":23.9,"hndlExposure":0,"hndlApplicable":false,"capturedSessions":0,"capturedHndlApplicable":false,"hndlCapturedRatio":0,"capturedHybridSessions":0,"capturedClassicalSessions":0,"capturedServers":[],"endpointsInspected":0,"tlsEndpoints":0,"sshEndpoints":0,"endpointsWithPqc":0,"exposedItems":51,"effortDays":27,"rawOccurrences":51,"uniqueMigrationSites":51,"duplicateOccurrences":0,"migrationSpread":1,"sensitivity":[{"year":2029,"yearsToCRQC":3,"exposedItems":51,"exposedShare":100,"totalActionable":51},{"year":2033,"yearsToCRQC":7,"exposedItems":51,"exposedShare":100,"totalActionable":51},{"year":2038,"yearsToCRQC":12,"exposedItems":8,"exposedShare":15.7,"totalActionable":51},{"year":2045,"yearsToCRQC":19,"exposedItems":0,"exposedShare":0,"totalActionable":51}],"stochastic":{"model":"gri-consensus","label":"GRI Consensus (Weibull)","medianCrqcYear":2037,"meanHndlProbability":0.4303,"maxHndlProbability":0.8798,"curve":[{"year":2026,"crqcProbability":0,"crqcAnnualDensity":0,"exposedConfidentialityCount":19,"exposedTotalCount":51,"expectedHndlLossIndex":0.384},{"year":2027,"crqcProbability":0.0022,"crqcAnnualDensity":0.0022,"exposedConfidentialityCount":19,"exposedTotalCount":51,"expectedHndlLossIndex":0.384},{"year":2028,"crqcProbability":0.0116,"crqcAnnualDensity":0.0094,"exposedConfidentialityCount":19,"exposedTotalCount":51,"expectedHndlLossIndex":0.384},{"year":2029,"crqcProbability":0.0303,"crqcAnnualDensity":0.0187,"exposedConfidentialityCount":19,"exposedTotalCount":51,"expectedHndlLossIndex":0.384},{"year":2030,"crqcProbability":0.0595,"crqcAnnualDensity":0.0292,"exposedConfidentialityCount":19,"exposedTotalCount":51,"expectedHndlLossIndex":0.384},{"year":2031,"crqcProbability":0.0995,"crqcAnnualDensity":0.04,"exposedConfidentialityCount":19,"exposedTotalCount":51,"expectedHndlLossIndex":0.384},{"year":2032,"crqcProbability":0.1498,"crqcAnnualDensity":0.0503,"exposedConfidentialityCount":19,"exposedTotalCount":51,"expectedHndlLossIndex":0.384},{"year":2033,"crqcProbability":0.2094,"crqcAnnualDensity":0.0596,"exposedConfidentialityCount":19,"exposedTotalCount":51,"expectedHndlLossIndex":0.384},{"year":2034,"crqcProbability":0.2765,"crqcAnnualDensity":0.0671,"exposedConfidentialityCount":19,"exposedTotalCount":51,"expectedHndlLossIndex":0.384},{"year":2035,"crqcProbability":0.3491,"crqcAnnualDensity":0.0726,"exposedConfidentialityCount":11,"exposedTotalCount":37,"expectedHndlLossIndex":0.384},{"year":2036,"crqcProbability":0.4248,"crqcAnnualDensity":0.0757,"exposedConfidentialityCount":1,"exposedTotalCount":8,"expectedHndlLossIndex":0.384},{"year":2037,"crqcProbability":0.501,"crqcAnnualDensity":0.0762,"exposedConfidentialityCount":1,"exposedTotalCount":8,"expectedHndlLossIndex":0.384},{"year":2038,"crqcProbability":0.5754,"crqcAnnualDensity":0.0744,"exposedConfidentialityCount":1,"exposedTotalCount":8,"expectedHndlLossIndex":0.384},{"year":2039,"crqcProbability":0.6458,"crqcAnnualDensity":0.0704,"exposedConfidentialityCount":1,"exposedTotalCount":5,"expectedHndlLossIndex":0.384},{"year":2040,"crqcProbability":0.7106,"crqcAnnualDensity":0.0648,"exposedConfidentialityCount":1,"exposedTotalCount":5,"expectedHndlLossIndex":0.384},{"year":2041,"crqcProbability":0.7685,"crqcAnnualDensity":0.0579,"exposedConfidentialityCount":1,"exposedTotalCount":5,"expectedHndlLossIndex":0.384},{"year":2042,"crqcProbability":0.8188,"crqcAnnualDensity":0.0503,"exposedConfidentialityCount":1,"exposedTotalCount":5,"expectedHndlLossIndex":0.384},{"year":2043,"crqcProbability":0.8614,"crqcAnnualDensity":0.0426,"exposedConfidentialityCount":1,"exposedTotalCount":3,"expectedHndlLossIndex":0.384},{"year":2044,"crqcProbability":0.8963,"crqcAnnualDensity":0.0349,"exposedConfidentialityCount":0,"exposedTotalCount":0,"expectedHndlLossIndex":0.384},{"year":2045,"crqcProbability":0.9243,"crqcAnnualDensity":0.028,"exposedConfidentialityCount":0,"exposedTotalCount":0,"expectedHndlLossIndex":0.384}]},"topRisk":{"id":"go-hash","kind":"source","title":"SHA-1 — hashing","algorithm":"sha1","algorithmLabel":"SHA-1","primitive":"hash","location":{"file":"services\\identity\\main.go","line":30,"column":7},"snippet":"h := sha1.New()","matched":"sha1.New(","confidence":"high","note":"SHAttered (2017) and chosen-prefix collisions (2020).","language":"go","quantum":"broken","classical":"broken","replacement":"sha256","standard":null,"hybrid":null,"count":4,"shelfLife":15,"dataClass":"identity data","leadTime":2.2,"yearsToCRQC":7,"mosca":{"exposed":true,"shelfLife":15,"leadTime":2.2,"yearsToCRQC":7,"anchorYear":2026,"inequality":"15 + 2.2 > 7","kind":"integrity","hndlProbability":0.869},"fingerprint":"38943edea0d97880a20840f45819c64e","positive":false,"score":73.8,"severity":"critical","priority":"P0","replacementLabel":"SHA-256"}},"items":[{"algorithm":"sha1","algorithmLabel":"SHA-1","quantum":"broken","classical":"broken","severity":"critical","score":73.8,"shelfLife":15,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"services\\identity\\main.go","line":30,"column":7},"fingerprint":"38943edea0d97880a20840f45819c64e","baselineStatus":null,"isNew":false},{"algorithm":"sha1","algorithmLabel":"SHA-1","quantum":"broken","classical":"broken","severity":"critical","score":71.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"config","location":{"file":"infra\\openssl.cnf","line":6,"column":1},"fingerprint":"04a6d22c129f3207c24fc9bff1e85ce8","baselineStatus":null,"isNew":false},{"algorithm":"sha1","algorithmLabel":"SHA-1","quantum":"broken","classical":"broken","severity":"critical","score":70.5,"shelfLife":10,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"src\\finance\\treasury-report.js","line":12,"column":25},"fingerprint":"cbedc23e6c98bbe9f95d363c47423b4b","baselineStatus":null,"isNew":false},{"algorithm":"sha1","algorithmLabel":"SHA-1","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"deploy\\tls.sh","line":27,"column":1},"fingerprint":"1a347b7971d81bd006bf7b1e0cee1c58","baselineStatus":null,"isNew":false},{"algorithm":"md5","algorithmLabel":"MD5","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":36,"column":32},"fingerprint":"e1c49811a98027444149ec0571273454","baselineStatus":null,"isNew":false},{"algorithm":"md5","algorithmLabel":"MD5","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"services\\ledger\\main.py","line":29,"column":12},"fingerprint":"6bb4893ff17279850ee4f3542755d277","baselineStatus":null,"isNew":false},{"algorithm":"md5","algorithmLabel":"MD5","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"src\\api\\auth.js","line":34,"column":17},"fingerprint":"1257a2047a8062f7461ab2e3fd92d510","baselineStatus":null,"isNew":false},{"algorithm":"md5","algorithmLabel":"MD5","quantum":"broken","classical":"broken","severity":"critical","score":68.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"hash","kind":"source","location":{"file":"src\\crypto\\legacy.js","line":9,"column":17},"fingerprint":"4f47facdf6a6b30bd03ff23b7456f61f","baselineStatus":null,"isNew":false},{"algorithm":"rc4","algorithmLabel":"RC4","quantum":"broken","classical":"broken","severity":"critical","score":68.2,"shelfLife":7,"leadTime":1.5,"priority":"P0","primitive":"symmetric","kind":"config","location":{"file":"infra\\nginx.conf","line":18,"column":1},"fingerprint":"517c73b8c80d161e3f035ecef70a38be","baselineStatus":null,"isNew":false},{"algorithm":"ssh-rsa","algorithmLabel":"ssh-rsa (RSA/SHA-1)","quantum":"broken","classical":"broken","severity":"critical","score":68.2,"shelfLife":7,"leadTime":1.5,"priority":"P0","primitive":"signature","kind":"config","location":{"file":"infra\\sshd_config","line":13,"column":1},"fingerprint":"6c930fac7249932da1d53fdd5cdca062","baselineStatus":null,"isNew":false},{"algorithm":"hmac-md5","algorithmLabel":"HMAC-MD5","quantum":"broken","classical":"broken","severity":"critical","score":65.2,"shelfLife":7,"leadTime":1.5,"priority":"P0","primitive":"mac","kind":"source","location":{"file":"src\\crypto\\legacy.js","line":13,"column":17},"fingerprint":"0dfacb06e30932c7c56a202f5f80fe57","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.0","algorithmLabel":"TLS 1.0","quantum":"weakened","classical":"broken","severity":"critical","score":53.8,"shelfLife":15,"leadTime":2.2,"priority":"P0","primitive":"protocol","kind":"source","location":{"file":"services\\identity\\main.go","line":41,"column":3},"fingerprint":"e801bf49fc5a23375cc8ff346b11cb07","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.0","algorithmLabel":"TLS 1.0","quantum":"weakened","classical":"broken","severity":"critical","score":51.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"protocol","kind":"config","location":{"file":"infra\\nginx.conf","line":17,"column":1},"fingerprint":"246096352456a884144df6e2156bbaf4","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.0","algorithmLabel":"TLS 1.0","quantum":"weakened","classical":"broken","severity":"critical","score":51.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"protocol","kind":"config","location":{"file":"infra\\openssl.cnf","line":23,"column":1},"fingerprint":"d50cc506d96e51294e6c6468b6001013","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.0","algorithmLabel":"TLS 1.0","quantum":"weakened","classical":"broken","severity":"critical","score":48.5,"shelfLife":7,"leadTime":2.2,"priority":"P0","primitive":"protocol","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":42,"column":16},"fingerprint":"fcc9e01f5ef8a01c29052c4986b85312","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.1","algorithmLabel":"TLS 1.1","quantum":"weakened","classical":"broken","severity":"critical","score":45.2,"shelfLife":7,"leadTime":1.5,"priority":"P0","primitive":"protocol","kind":"source","location":{"file":"src\\crypto\\legacy.js","line":28,"column":3},"fingerprint":"0f2c50b12876aa32771e3b0d85e749dc","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":63.5,"shelfLife":15,"leadTime":2.5,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"services\\identity\\main.go","line":20,"column":14},"fingerprint":"501598d53fd8f7303fd76e71e366d765","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":62.9,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"config","location":{"file":"infra\\sshd_config","line":8,"column":1},"fingerprint":"1f08d3afc4be92f0845bc67f002e06bc","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":62.4,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"pke","kind":"dependency","location":{"file":"package-lock.json","line":20,"column":1},"fingerprint":"55848f51a25f50ecfb4b4ec16c75b17b","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":61.9,"shelfLife":10,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\billing\\invoice.js","line":25,"column":25},"fingerprint":"6aa1462ccf0a286f6ed8b7b0be022b80","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":61.9,"shelfLife":10,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\finance\\treasury-report.js","line":13,"column":28},"fingerprint":"87d1e9f0f1966ee9a569ea5b6614b4cb","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":60.2,"shelfLife":7,"leadTime":2.5,"priority":"P1","primitive":"signature","kind":"artifact","location":{"file":"deploy\\legacy-public.pem","line":1,"column":1},"fingerprint":"74ee739303b67cac4fb5d0b71e401b47","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":59.9,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"deploy\\tls.sh","line":24,"column":1},"fingerprint":"f962520f5f0844a1fc4dd795cfcf37fe","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":59.9,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":22,"column":38},"fingerprint":"22e550332b3a7f224ad8339d23ecfdae","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":59.9,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":28,"column":31},"fingerprint":"eec7600e52abf3d09c6e408bfc5ffc94","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":59.9,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\api\\auth.js","line":11,"column":42},"fingerprint":"9869163a2eaaf65c0c08d60bc98fe9f5","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":59.9,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\api\\auth.js","line":21,"column":7},"fingerprint":"4f2d636cf4db67fd45bbc6a65d662d5d","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":59.9,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\api\\auth.js","line":26,"column":41},"fingerprint":"af1eba15f83e52fef0f3d6430c63033d","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":59.9,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\crypto\\transport.js","line":23,"column":25},"fingerprint":"f1cd7be274ca34678043dc4ca1869f7d","baselineStatus":null,"isNew":false},{"algorithm":"rsa","algorithmLabel":"RSA","quantum":"broken","classical":"acceptable","severity":"high","score":59.9,"shelfLife":7,"leadTime":2.9,"priority":"P1","primitive":"signature","kind":"source","location":{"file":"src\\crypto\\transport.js","line":30,"column":17},"fingerprint":"482faedf15d9f4b65eaef1c5f3d169bd","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":58.2,"shelfLife":7,"leadTime":2.5,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"deploy\\tls.sh","line":12,"column":1},"fingerprint":"1c30fd3350744f1cda79d3832bd61802","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":58.2,"shelfLife":7,"leadTime":2.5,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"services\\ledger\\main.py","line":20,"column":12},"fingerprint":"c3bcb54682a3437c8997a847fa2377b6","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":58.2,"shelfLife":7,"leadTime":2.5,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"src\\api\\auth.js","line":12,"column":3},"fingerprint":"a0301d48cf572c93660c892c5ca2d834","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"high","score":58.2,"shelfLife":7,"leadTime":2.5,"priority":"P1","primitive":"pke","kind":"source","location":{"file":"src\\crypto\\transport.js","line":31,"column":5},"fingerprint":"6b8e897d9db7ed6b8be8ef51714c2baa","baselineStatus":null,"isNew":false},{"algorithm":"dh","algorithmLabel":"Diffie-Hellman (finite field)","quantum":"broken","classical":"acceptable","severity":"high","score":56.2,"shelfLife":7,"leadTime":1.5,"priority":"P1","primitive":"key-agreement","kind":"config","location":{"file":"infra\\sshd_config","line":16,"column":1},"fingerprint":"0be4c6b266126b88a9262a4ba233030d","baselineStatus":null,"isNew":false},{"algorithm":"ecdh","algorithmLabel":"ECDH","quantum":"broken","classical":"strong","severity":"high","score":53.2,"shelfLife":7,"leadTime":1.5,"priority":"P1","primitive":"key-agreement","kind":"config","location":{"file":"infra\\nginx.conf","line":22,"column":1},"fingerprint":"4aec6258cfc1d8006e70cd6584ffadf1","baselineStatus":null,"isNew":false},{"algorithm":"ecdsa","algorithmLabel":"ECDSA","quantum":"broken","classical":"strong","severity":"high","score":53.2,"shelfLife":7,"leadTime":1.5,"priority":"P1","primitive":"signature","kind":"config","location":{"file":"infra\\sshd_config","line":9,"column":1},"fingerprint":"f98b472c1fd21e91d9fa3cc538cf2d6b","baselineStatus":null,"isNew":false},{"algorithm":"3des","algorithmLabel":"Triple DES","quantum":"weakened","classical":"weak","severity":"high","score":45.5,"shelfLife":7,"leadTime":2.2,"priority":"P1","primitive":"symmetric","kind":"config","location":{"file":"infra\\nginx.conf","line":18,"column":1},"fingerprint":"59de8c6d6449844d7a114d981c0f2ab0","baselineStatus":null,"isNew":false},{"algorithm":"3des","algorithmLabel":"Triple DES","quantum":"weakened","classical":"weak","severity":"high","score":45.5,"shelfLife":7,"leadTime":2.2,"priority":"P1","primitive":"symmetric","kind":"config","location":{"file":"infra\\sshd_config","line":19,"column":1},"fingerprint":"96a0153b3531e8aaaebbb9cf998fca05","baselineStatus":null,"isNew":false},{"algorithm":"rsa-2048","algorithmLabel":"RSA-2048","quantum":"broken","classical":"acceptable","severity":"medium","score":58.2,"shelfLife":7,"leadTime":2.5,"priority":"P2","primitive":"pke","kind":"source","location":{"file":"services\\gateway\\SignatureService.java","line":23,"column":19},"fingerprint":"4a5b236626084a213a5fa8965500d1a8","baselineStatus":null,"isNew":false},{"algorithm":"hmac-sha1","algorithmLabel":"HMAC-SHA1","quantum":"weakened","classical":"weak","severity":"medium","score":43.6,"shelfLife":7,"leadTime":1.8,"priority":"P2","primitive":"mac","kind":"config","location":{"file":"infra\\sshd_config","line":22,"column":1},"fingerprint":"8814bcb3f1f3ab261e1158b9958fc760","baselineStatus":null,"isNew":false},{"algorithm":"3des","algorithmLabel":"Triple DES","quantum":"weakened","classical":"weak","severity":"medium","score":42.5,"shelfLife":7,"leadTime":2.2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"src\\api\\payments.js","line":33,"column":25},"fingerprint":"ac3cb27e89f147e88301e142c09f85dc","baselineStatus":null,"isNew":false},{"algorithm":"3des","algorithmLabel":"Triple DES","quantum":"weakened","classical":"weak","severity":"medium","score":42.5,"shelfLife":7,"leadTime":2.2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"src\\crypto\\legacy.js","line":17,"column":25},"fingerprint":"5041aeef754519e2b3ec42caa73ae9c4","baselineStatus":null,"isNew":false},{"algorithm":"hmac-sha1","algorithmLabel":"HMAC-SHA1","quantum":"weakened","classical":"weak","severity":"medium","score":40.6,"shelfLife":7,"leadTime":1.8,"priority":"P2","primitive":"mac","kind":"source","location":{"file":"src\\api\\auth.js","line":46,"column":17},"fingerprint":"3597c976be610e012428dc4809871276","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.2","algorithmLabel":"TLS 1.2","quantum":"weakened","classical":"acceptable","severity":"medium","score":40,"shelfLife":15,"leadTime":1.8,"priority":"P2","primitive":"protocol","kind":"source","location":{"file":"services\\identity\\main.go","line":42,"column":3},"fingerprint":"7a7a62b79564649bb8d47f5ffe016ff6","baselineStatus":null,"isNew":false},{"algorithm":"tls-1.2","algorithmLabel":"TLS 1.2","quantum":"weakened","classical":"acceptable","severity":"medium","score":40,"shelfLife":15,"leadTime":1.8,"priority":"P2","primitive":"protocol","kind":"source","location":{"file":"services\\identity\\main.go","line":44,"column":4},"fingerprint":"8367e72848d5a1388acbc3121d99b7ef","baselineStatus":null,"isNew":false},{"algorithm":"aes-128-cbc","algorithmLabel":"AES-128-CBC","quantum":"weakened","classical":"acceptable","severity":"medium","score":35.7,"shelfLife":7,"leadTime":2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"services\\ledger\\main.py","line":40,"column":21},"fingerprint":"3ec11336d449056077df2c1a76522f2a","baselineStatus":null,"isNew":false},{"algorithm":"aes-128-cbc","algorithmLabel":"AES-128-CBC","quantum":"weakened","classical":"acceptable","severity":"medium","score":35.7,"shelfLife":7,"leadTime":2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"src\\api\\payments.js","line":11,"column":25},"fingerprint":"be5af587d2d38c02a145be0c9bd31122","baselineStatus":null,"isNew":false},{"algorithm":"aes-128-cbc","algorithmLabel":"AES-128-CBC","quantum":"weakened","classical":"acceptable","severity":"medium","score":35.7,"shelfLife":7,"leadTime":2,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"src\\api\\payments.js","line":16,"column":27},"fingerprint":"9f5267b6d5c1cb895fda1bc83ace8d1c","baselineStatus":null,"isNew":false},{"algorithm":"aes-128","algorithmLabel":"AES-128","quantum":"weakened","classical":"strong","severity":"medium","score":32.7,"shelfLife":7,"leadTime":1.5,"priority":"P2","primitive":"symmetric","kind":"dependency","location":{"file":"package-lock.json","line":15,"column":1},"fingerprint":"c059d51eef863fcc195e34d19edb40fc","baselineStatus":null,"isNew":false},{"algorithm":"fernet","algorithmLabel":"Fernet (AES-128-CBC + HMAC-SHA256)","quantum":"weakened","classical":"strong","severity":"medium","score":30.2,"shelfLife":7,"leadTime":1.5,"priority":"P2","primitive":"symmetric","kind":"source","location":{"file":"services\\ledger\\main.py","line":34,"column":12},"fingerprint":"a14b9340c4315430fff21cc37cc276af","baselineStatus":null,"isNew":false},{"algorithm":"sha256","algorithmLabel":"SHA-256","quantum":"safe","classical":"strong","severity":"info","score":0,"shelfLife":7,"leadTime":1.8,"priority":"—","primitive":"hash","kind":"source","location":{"file":"services\\ledger\\main.py","line":24,"column":50},"fingerprint":"bf545acbd204fe8414aca6671670bb70","baselineStatus":null,"isNew":false},{"algorithm":"hmac-sha256","algorithmLabel":"HMAC-SHA256","quantum":"safe","classical":"strong","severity":"info","score":0,"shelfLife":7,"leadTime":1.5,"priority":"—","primitive":"mac","kind":"source","location":{"file":"src\\api\\payments.js","line":24,"column":17},"fingerprint":"9cdd4324513e31f8bb0058fb8483ae9b","baselineStatus":null,"isNew":false},{"algorithm":"sha256","algorithmLabel":"SHA-256","quantum":"safe","classical":"strong","severity":"info","score":0,"shelfLife":10,"leadTime":1.8,"priority":"—","primitive":"hash","kind":"source","location":{"file":"src\\billing\\invoice.js","line":17,"column":17},"fingerprint":"81b360f242b6d00ee5a04b917ac5414d","baselineStatus":null,"isNew":false},{"algorithm":"aes-256-cbc","algorithmLabel":"AES-256-CBC","quantum":"safe","classical":"acceptable","severity":"info","score":0,"shelfLife":10,"leadTime":1.5,"priority":"—","primitive":"symmetric","kind":"source","location":{"file":"src\\billing\\invoice.js","line":11,"column":25},"fingerprint":"d13bead2b2c657d8fc5132b4f9f4a090","baselineStatus":null,"isNew":false},{"algorithm":"pbkdf2","algorithmLabel":"PBKDF2","quantum":"safe","classical":"acceptable","severity":"info","score":0,"shelfLife":7,"leadTime":1.5,"priority":"—","primitive":"kdf","kind":"source","location":{"file":"src\\crypto\\transport.js","line":41,"column":17},"fingerprint":"f34bbfb5efd65c86fa6fabe026be2155","baselineStatus":null,"isNew":false}]}</script>
+<script id="mosca-cbom" type="application/json">{"bomFormat":"CycloneDX","specVersion":"1.6","serialNumber":"urn:uuid:61dc1174-c2cf-4876-9b00-4a423a373a2b","version":1,"metadata":{"timestamp":"2026-11-30T20:55:05.334Z","tools":{"components":[{"type":"application","name":"mosca","version":"4.0.0","description":"Post-quantum cryptography exposure scanner"}]},"component":{"type":"application","bom-ref":"application","name":"vulnerable-app","version":"1.0.0"},"properties":[{"name":"mosca:quantumReadinessIndex","value":"23.9"},{"name":"mosca:crqcYear","value":"2033"},{"name":"mosca:harvestNowDecryptLaterExposure","value":"n/a"},{"name":"mosca:hndlCapturedRatio","value":"n/a"}]},"components":[{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/sha1","name":"SHA-1","description":"SHAttered (2017) and chosen-prefix collisions (2020).","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"hash","executionEnvironment":"software-plain-software","implementationPlatform":"go","certificationLevel":[],"padding":"none","cryptoFunctions":["digest"],"classicalSecurityLevel":0,"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"hash"},{"name":"mosca:replacement","value":"sha256"},{"name":"mosca:moscaInequality","value":"15 + 2.2 > 7"},{"name":"mosca:location","value":"services\\identity\\main.go"},{"name":"mosca:location","value":"infra\\openssl.cnf"},{"name":"mosca:location","value":"src\\finance\\treasury-report.js"},{"name":"mosca:location","value":"deploy\\tls.sh"}],"evidence":{"occurrences":4,"identity":{"field":"name","confidence":0.9,"concludedValue":"SHA-1"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/md5","name":"MD5","description":"Practical collisions since 2004. Never use for security.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"hash","executionEnvironment":"software-plain-software","implementationPlatform":"java","certificationLevel":[],"padding":"none","cryptoFunctions":["digest"],"classicalSecurityLevel":0,"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"hash"},{"name":"mosca:replacement","value":"sha256"},{"name":"mosca:moscaInequality","value":"7 + 2.2 > 7"},{"name":"mosca:location","value":"services\\gateway\\SignatureService.java"},{"name":"mosca:location","value":"services\\ledger\\main.py"},{"name":"mosca:location","value":"src\\api\\auth.js"},{"name":"mosca:location","value":"src\\crypto\\legacy.js"}],"evidence":{"occurrences":4,"identity":{"field":"name","confidence":0.9,"concludedValue":"MD5"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/rc4","name":"RC4","description":"Biased keystream. Prohibited by RFC 7465.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\nginx.conf"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"RC4"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/ssh-rsa","name":"ssh-rsa (RSA/SHA-1)","description":"Disabled by default in OpenSSH 8.8+. SHA-1 signature.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"signature","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"signature"},{"name":"mosca:replacement","value":"ml-dsa-65"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\sshd_config"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"ssh-rsa (RSA/SHA-1)"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/hmac-md5","name":"HMAC-MD5","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"mac","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"mac"},{"name":"mosca:replacement","value":"hmac-sha256"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"src\\crypto\\legacy.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"HMAC-MD5"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/tls-1.0","name":"TLS 1.0","description":"RFC 8996 deprecates TLS 1.0 and 1.1. BEAST, POODLE-adjacent issues.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"other","executionEnvironment":"software-plain-software","implementationPlatform":"go","certificationLevel":[],"padding":"none","cryptoFunctions":[],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"protocol"},{"name":"mosca:replacement","value":"tls-1.3"},{"name":"mosca:moscaInequality","value":"15 + 2.2 > 7"},{"name":"mosca:location","value":"services\\identity\\main.go"},{"name":"mosca:location","value":"infra\\nginx.conf"},{"name":"mosca:location","value":"infra\\openssl.cnf"},{"name":"mosca:location","value":"services\\gateway\\SignatureService.java"}],"evidence":{"occurrences":4,"identity":{"field":"name","confidence":0.9,"concludedValue":"TLS 1.0"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/tls-1.1","name":"TLS 1.1","description":"RFC 8996 deprecates TLS 1.1.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"other","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"padding":"none","cryptoFunctions":[],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"broken"},{"name":"mosca:severity","value":"critical"},{"name":"mosca:primitive","value":"protocol"},{"name":"mosca:replacement","value":"tls-1.3"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"src\\crypto\\legacy.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"TLS 1.1"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/rsa-2048","name":"RSA-2048","description":"Classically fine today, but NIST deprecates it for new use after 2030 and disallows it after 2035.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"pke","parameterSetIdentifier":"2048","executionEnvironment":"software-plain-software","implementationPlatform":"go","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"pke"},{"name":"mosca:replacement","value":"ml-kem-768"},{"name":"mosca:standard","value":"FIPS 203"},{"name":"mosca:moscaInequality","value":"15 + 2.5 > 7"},{"name":"mosca:location","value":"services\\identity\\main.go"},{"name":"mosca:location","value":"deploy\\legacy-public.pem"},{"name":"mosca:location","value":"deploy\\tls.sh"},{"name":"mosca:location","value":"services\\ledger\\main.py"},{"name":"mosca:location","value":"src\\api\\auth.js"},{"name":"mosca:location","value":"src\\crypto\\transport.js"},{"name":"mosca:location","value":"services\\gateway\\SignatureService.java"}],"evidence":{"occurrences":7,"identity":{"field":"name","confidence":0.9,"concludedValue":"RSA-2048"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/rsa","name":"RSA","description":"Shor factors the modulus in polynomial time. Key size is irrelevant: RSA-16384 falls as fast as RSA-2048.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"signature","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"signature"},{"name":"mosca:replacement","value":"ml-dsa-65"},{"name":"mosca:standard","value":"FIPS 203 (ML-KEM) / FIPS 204 (ML-DSA)"},{"name":"mosca:moscaInequality","value":"7 + 2.9 > 7"},{"name":"mosca:location","value":"infra\\sshd_config"},{"name":"mosca:location","value":"package-lock.json"},{"name":"mosca:location","value":"src\\billing\\invoice.js"},{"name":"mosca:location","value":"src\\finance\\treasury-report.js"},{"name":"mosca:location","value":"deploy\\tls.sh"},{"name":"mosca:location","value":"services\\gateway\\SignatureService.java"},{"name":"mosca:location","value":"src\\api\\auth.js"},{"name":"mosca:location","value":"src\\crypto\\transport.js"}],"evidence":{"occurrences":12,"identity":{"field":"name","confidence":0.9,"concludedValue":"RSA"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/dh","name":"Diffie-Hellman (finite field)","description":"Shor solves the discrete logarithm problem over finite fields.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"key-agreement","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["keygen","derive"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"key-agreement"},{"name":"mosca:replacement","value":"x25519mlkem768"},{"name":"mosca:standard","value":"FIPS 203"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\sshd_config"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"Diffie-Hellman (finite field)"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/ecdh","name":"ECDH","description":"Shor solves ECDLP. Curve size does not help; P-521 is as dead as P-256.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"key-agreement","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["keygen","derive"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"key-agreement"},{"name":"mosca:replacement","value":"x25519mlkem768"},{"name":"mosca:standard","value":"FIPS 203 + draft-ietf-tls-ecdhe-mlkem"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\nginx.conf"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"ECDH"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/ecdsa","name":"ECDSA","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"signature","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":["fips140-2"],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"broken"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"signature"},{"name":"mosca:replacement","value":"ml-dsa-65"},{"name":"mosca:standard","value":"FIPS 204"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"infra\\sshd_config"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"ECDSA"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/3des","name":"Triple DES","description":"64-bit block: Sweet32. NIST disallowed after 2023.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"weak"},{"name":"mosca:severity","value":"high"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 2.2 > 7"},{"name":"mosca:location","value":"infra\\nginx.conf"},{"name":"mosca:location","value":"infra\\sshd_config"},{"name":"mosca:location","value":"src\\api\\payments.js"},{"name":"mosca:location","value":"src\\crypto\\legacy.js"}],"evidence":{"occurrences":4,"identity":{"field":"name","confidence":0.9,"concludedValue":"Triple DES"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/hmac-sha1","name":"HMAC-SHA1","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"mac","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"weak"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"mac"},{"name":"mosca:replacement","value":"hmac-sha256"},{"name":"mosca:moscaInequality","value":"7 + 1.8 > 7"},{"name":"mosca:location","value":"infra\\sshd_config"},{"name":"mosca:location","value":"src\\api\\auth.js"}],"evidence":{"occurrences":2,"identity":{"field":"name","confidence":0.9,"concludedValue":"HMAC-SHA1"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/tls-1.2","name":"TLS 1.2","description":"Acceptable if the cipher suite is AEAD and the key exchange is hybrid.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"other","executionEnvironment":"software-plain-software","implementationPlatform":"go","certificationLevel":[],"padding":"none","cryptoFunctions":[],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"protocol"},{"name":"mosca:replacement","value":"tls-1.3"},{"name":"mosca:moscaInequality","value":"15 + 1.8 > 7"},{"name":"mosca:location","value":"services\\identity\\main.go"}],"evidence":{"occurrences":2,"identity":{"field":"name","confidence":0.9,"concludedValue":"TLS 1.2"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/aes-128-cbc","name":"AES-128-CBC","description":"CBC without an AEAD is vulnerable to padding oracles when not authenticated.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","parameterSetIdentifier":"128","executionEnvironment":"software-plain-software","implementationPlatform":"python","certificationLevel":[],"mode":"cbc","padding":"pkcs7","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":1}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 2 > 7"},{"name":"mosca:location","value":"services\\ledger\\main.py"},{"name":"mosca:location","value":"src\\api\\payments.js"}],"evidence":{"occurrences":3,"identity":{"field":"name","confidence":0.9,"concludedValue":"AES-128-CBC"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/aes-128","name":"AES-128","description":"Grover's algorithm gives ~2^64 quantum work against AES-128. Move to AES-256 for data that must outlive the machine.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","parameterSetIdentifier":"128","executionEnvironment":"software-plain-software","implementationPlatform":"unknown","certificationLevel":[],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"classicalSecurityLevel":128,"nistQuantumSecurityLevel":1}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"package-lock.json"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"AES-128"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/fernet","name":"Fernet (AES-128-CBC + HMAC-SHA256)","description":"Python cryptography Fernet uses a 128-bit AES key.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","executionEnvironment":"software-plain-software","implementationPlatform":"python","certificationLevel":[],"padding":"none","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"weakened"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"medium"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"services\\ledger\\main.py"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"Fernet (AES-128-CBC + HMAC-SHA256)"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/sha256","name":"SHA-256","description":"~128-bit post-quantum preimage security.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"hash","executionEnvironment":"software-plain-software","implementationPlatform":"python","certificationLevel":[],"padding":"none","cryptoFunctions":["digest"],"classicalSecurityLevel":128,"nistQuantumSecurityLevel":1}},"properties":[{"name":"mosca:quantumStatus","value":"safe"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"info"},{"name":"mosca:primitive","value":"hash"},{"name":"mosca:moscaInequality","value":"7 + 1.8 > 7"},{"name":"mosca:location","value":"services\\ledger\\main.py"},{"name":"mosca:location","value":"src\\billing\\invoice.js"}],"evidence":{"occurrences":2,"identity":{"field":"name","confidence":0.9,"concludedValue":"SHA-256"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/hmac-sha256","name":"HMAC-SHA256","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"mac","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"padding":"none","cryptoFunctions":["sign","verify"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"safe"},{"name":"mosca:classicalStatus","value":"strong"},{"name":"mosca:severity","value":"info"},{"name":"mosca:primitive","value":"mac"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"src\\api\\payments.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"HMAC-SHA256"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/aes-256-cbc","name":"AES-256-CBC","description":"Prefer an AEAD mode (GCM or ChaCha20-Poly1305).","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"block-cipher","parameterSetIdentifier":"256","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"mode":"cbc","padding":"pkcs7","cryptoFunctions":["encrypt","decrypt"],"nistQuantumSecurityLevel":5}},"properties":[{"name":"mosca:quantumStatus","value":"safe"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"info"},{"name":"mosca:primitive","value":"symmetric"},{"name":"mosca:replacement","value":"aes-256-gcm"},{"name":"mosca:moscaInequality","value":"10 + 1.5 > 7"},{"name":"mosca:location","value":"src\\billing\\invoice.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"AES-256-CBC"}}},{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/pbkdf2","name":"PBKDF2","description":"Weak if the iteration count is low. Prefer Argon2id for passwords.","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"key-derivation","executionEnvironment":"software-plain-software","implementationPlatform":"javascript","certificationLevel":[],"padding":"none","cryptoFunctions":["derive"],"nistQuantumSecurityLevel":0}},"properties":[{"name":"mosca:quantumStatus","value":"safe"},{"name":"mosca:classicalStatus","value":"acceptable"},{"name":"mosca:severity","value":"info"},{"name":"mosca:primitive","value":"kdf"},{"name":"mosca:moscaInequality","value":"7 + 1.5 > 7"},{"name":"mosca:location","value":"src\\crypto\\transport.js"}],"evidence":{"occurrences":1,"identity":{"field":"name","confidence":0.9,"concludedValue":"PBKDF2"}}},{"type":"library","bom-ref":"pkg/npm/crypto-js@3.1.9","name":"crypto-js","version":"3.1.9","properties":[{"name":"mosca:cryptoPackageStatus","value":"deprecated"},{"name":"mosca:algorithm","value":"aes-128"},{"name":"mosca:lockfile","value":"package-lock.json"},{"name":"mosca:ecosystem","value":"npm"}]},{"type":"library","bom-ref":"pkg/npm/node-forge@1.3.0","name":"node-forge","version":"1.3.0","properties":[{"name":"mosca:cryptoPackageStatus","value":"quantum-vulnerable"},{"name":"mosca:algorithm","value":"rsa"},{"name":"mosca:lockfile","value":"package-lock.json"},{"name":"mosca:ecosystem","value":"npm"}]}],"dependencies":[{"ref":"application","dependsOn":["pkg/npm/crypto-js@3.1.9","pkg/npm/node-forge@1.3.0"]}]}</script>
 <script>
 (function(){
   var data = JSON.parse(document.getElementById('mosca-data').textContent);
@@ -1630,6 +1727,13 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:34px 0;color:v
       document.querySelectorAll('.tl-crqc').forEach(function(el){ el.style.left = pct + '%'; });
       if (axisLabel) axisLabel.style.left = pct + '%';
       if (yearLabel) yearLabel.textContent = year;
+      var sLine = document.getElementById('stochastic-crqc-line');
+      if (sLine) {
+        var sMin = Number(sLine.dataset.min), sMax = Number(sLine.dataset.max), sPadL = Number(sLine.dataset.padl), sPlotW = Number(sLine.dataset.plotw);
+        var sx = sPadL + ((Math.min(sMax, Math.max(sMin, year)) - sMin) / Math.max(1, sMax - sMin)) * sPlotW;
+        sLine.setAttribute('x1', sx.toFixed(1));
+        sLine.setAttribute('x2', sx.toFixed(1));
+      }
       var exposed = 0;
       rows.forEach(function(row){
         var shelf = Number(row.dataset.shelf);

@@ -8,3 +8,4 @@
 # product, so the CI self-scan excludes them.
 examples/
 test/
+evaluation/corpus/

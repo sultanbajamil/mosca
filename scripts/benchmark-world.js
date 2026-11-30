@@ -28,7 +28,7 @@ import { buildBenchmarkHtml, buildBenchmarkCardSvg } from '../src/report/benchma
 import { c, padEnd } from '../src/util/log.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const VERSION = '3.1.0';
+const VERSION = '4.0.0';
 
 function parseArgs(argv) {
   const out = { _: [] };
